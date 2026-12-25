@@ -1,0 +1,3299 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-25T19:30:27.111067+00:00",
+  "tracks": [
+    "agentic-ai",
+    "ai-models",
+    "azure-aws-data-ai",
+    "genai"
+  ],
+  "concepts": [
+    {
+      "id": "workflow-vs-agent",
+      "track": "agentic-ai",
+      "name": "Workflows vs. Autonomous Agents",
+      "prerequisites": [],
+      "order": 0
+    },
+    {
+      "id": "system-prompt-design",
+      "track": "agentic-ai",
+      "name": "System Prompts and Role Instructions",
+      "prerequisites": [
+        "workflow-vs-agent"
+      ],
+      "order": 1
+    },
+    {
+      "id": "structured-outputs",
+      "track": "agentic-ai",
+      "name": "Structured Outputs and JSON Schema Enforcement",
+      "prerequisites": [
+        "system-prompt-design"
+      ],
+      "order": 2
+    },
+    {
+      "id": "function-calling-basics",
+      "track": "agentic-ai",
+      "name": "Function Calling and Tool Use",
+      "prerequisites": [
+        "structured-outputs"
+      ],
+      "order": 3
+    },
+    {
+      "id": "tool-schema-definition",
+      "track": "agentic-ai",
+      "name": "Tool Input Schema Definition",
+      "prerequisites": [
+        "function-calling-basics"
+      ],
+      "order": 4
+    },
+    {
+      "id": "tool-result-handling",
+      "track": "agentic-ai",
+      "name": "Tool Execution and Result Injection",
+      "prerequisites": [
+        "function-calling-basics"
+      ],
+      "order": 5
+    },
+    {
+      "id": "react-agent-loop",
+      "track": "agentic-ai",
+      "name": "ReAct (Reason + Act) Agent Loop",
+      "prerequisites": [
+        "tool-result-handling"
+      ],
+      "order": 6
+    },
+    {
+      "id": "multi-turn-message-history",
+      "track": "agentic-ai",
+      "name": "Multi-Turn Conversation and State History",
+      "prerequisites": [
+        "react-agent-loop"
+      ],
+      "order": 7
+    },
+    {
+      "id": "parallel-tool-calling",
+      "track": "agentic-ai",
+      "name": "Parallel Tool Calling",
+      "prerequisites": [
+        "tool-result-handling"
+      ],
+      "order": 8
+    },
+    {
+      "id": "stop-conditions-and-budgets",
+      "track": "agentic-ai",
+      "name": "Stop Conditions and Step Budgets",
+      "prerequisites": [
+        "react-agent-loop"
+      ],
+      "order": 9
+    },
+    {
+      "id": "prompt-chaining-pattern",
+      "track": "agentic-ai",
+      "name": "Prompt Chaining Workflow",
+      "prerequisites": [
+        "workflow-vs-agent"
+      ],
+      "order": 10
+    },
+    {
+      "id": "routing-workflow-pattern",
+      "track": "agentic-ai",
+      "name": "Intent Routing Workflow",
+      "prerequisites": [
+        "prompt-chaining-pattern",
+        "structured-outputs"
+      ],
+      "order": 11
+    },
+    {
+      "id": "parallelization-pattern",
+      "track": "agentic-ai",
+      "name": "Sectioning and Voting Parallelization",
+      "prerequisites": [
+        "prompt-chaining-pattern"
+      ],
+      "order": 12
+    },
+    {
+      "id": "orchestrator-workers-pattern",
+      "track": "agentic-ai",
+      "name": "Orchestrator-Workers Pattern",
+      "prerequisites": [
+        "routing-workflow-pattern",
+        "parallelization-pattern"
+      ],
+      "order": 13
+    },
+    {
+      "id": "evaluator-optimizer-pattern",
+      "track": "agentic-ai",
+      "name": "Evaluator-Optimizer Loop",
+      "prerequisites": [
+        "prompt-chaining-pattern"
+      ],
+      "order": 14
+    },
+    {
+      "id": "streaming-agent-events",
+      "track": "agentic-ai",
+      "name": "Streaming Agent Events and Intermediate Steps",
+      "prerequisites": [
+        "react-agent-loop"
+      ],
+      "order": 15
+    },
+    {
+      "id": "tool-error-recovery",
+      "track": "agentic-ai",
+      "name": "Tool Error Recovery and Self-Correction",
+      "prerequisites": [
+        "tool-result-handling",
+        "stop-conditions-and-budgets"
+      ],
+      "order": 16
+    },
+    {
+      "id": "context-window-budgeting",
+      "track": "agentic-ai",
+      "name": "Context Window Budgeting for Agents",
+      "prerequisites": [
+        "multi-turn-message-history"
+      ],
+      "order": 17
+    },
+    {
+      "id": "token-and-latency-accounting",
+      "track": "agentic-ai",
+      "name": "Token and Latency Cost Accounting",
+      "prerequisites": [
+        "context-window-budgeting"
+      ],
+      "order": 18
+    },
+    {
+      "id": "agent-sdk-abstractions",
+      "track": "agentic-ai",
+      "name": "Agent Runtime and Runner Abstractions",
+      "prerequisites": [
+        "react-agent-loop",
+        "stop-conditions-and-budgets"
+      ],
+      "order": 19
+    },
+    {
+      "id": "tool-description-engineering",
+      "track": "agentic-ai",
+      "name": "Tool Description Engineering (ACI)",
+      "prerequisites": [
+        "tool-schema-definition"
+      ],
+      "order": 20
+    },
+    {
+      "id": "tool-namespacing",
+      "track": "agentic-ai",
+      "name": "Tool Namespacing and Disambiguation",
+      "prerequisites": [
+        "tool-description-engineering"
+      ],
+      "order": 21
+    },
+    {
+      "id": "thin-vs-thick-tool-surfaces",
+      "track": "agentic-ai",
+      "name": "Thin vs. Consolidated Tool Surfaces",
+      "prerequisites": [
+        "tool-description-engineering"
+      ],
+      "order": 22
+    },
+    {
+      "id": "idempotent-tool-design",
+      "track": "agentic-ai",
+      "name": "Idempotent Tool Design",
+      "prerequisites": [
+        "tool-error-recovery"
+      ],
+      "order": 23
+    },
+    {
+      "id": "read-only-vs-mutating-tools",
+      "track": "agentic-ai",
+      "name": "Read-Only vs. Mutating Tool Classification",
+      "prerequisites": [
+        "tool-schema-definition"
+      ],
+      "order": 24
+    },
+    {
+      "id": "dry-run-and-confirmation-gates",
+      "track": "agentic-ai",
+      "name": "Dry-Run Modes and Confirmation Gates",
+      "prerequisites": [
+        "read-only-vs-mutating-tools"
+      ],
+      "order": 25
+    },
+    {
+      "id": "code-execution-sandboxes",
+      "track": "agentic-ai",
+      "name": "Code Execution Sandboxes for Agents",
+      "prerequisites": [
+        "function-calling-basics"
+      ],
+      "order": 26
+    },
+    {
+      "id": "sql-and-pyspark-agent-tools",
+      "track": "agentic-ai",
+      "name": "SQL and PySpark Execution Tools",
+      "prerequisites": [
+        "code-execution-sandboxes",
+        "read-only-vs-mutating-tools"
+      ],
+      "order": 27
+    },
+    {
+      "id": "api-wrapper-tools",
+      "track": "agentic-ai",
+      "name": "REST and GraphQL API Wrapper Tools",
+      "prerequisites": [
+        "tool-schema-definition"
+      ],
+      "order": 28
+    },
+    {
+      "id": "computer-use-and-browser-tools",
+      "track": "agentic-ai",
+      "name": "Browser and Computer-Use Tools",
+      "prerequisites": [
+        "react-agent-loop"
+      ],
+      "order": 29
+    },
+    {
+      "id": "filesystem-and-workspace-tools",
+      "track": "agentic-ai",
+      "name": "Workspace-Scoped File System Tools",
+      "prerequisites": [
+        "read-only-vs-mutating-tools"
+      ],
+      "order": 30
+    },
+    {
+      "id": "tool-output-truncation-and-pagination",
+      "track": "agentic-ai",
+      "name": "Tool Output Truncation and Pagination",
+      "prerequisites": [
+        "context-window-budgeting",
+        "thin-vs-thick-tool-surfaces"
+      ],
+      "order": 31
+    },
+    {
+      "id": "tool-output-caching",
+      "track": "agentic-ai",
+      "name": "Deterministic Tool Output Caching",
+      "prerequisites": [
+        "idempotent-tool-design"
+      ],
+      "order": 32
+    },
+    {
+      "id": "dynamic-tool-selection",
+      "track": "agentic-ai",
+      "name": "Dynamic Tool Discovery and Retrieval",
+      "prerequisites": [
+        "tool-namespacing",
+        "context-window-budgeting"
+      ],
+      "order": 33
+    },
+    {
+      "id": "tool-rate-limiting-and-circuit-breakers",
+      "track": "agentic-ai",
+      "name": "Tool Rate Limiting and Circuit Breakers",
+      "prerequisites": [
+        "tool-error-recovery"
+      ],
+      "order": 34
+    },
+    {
+      "id": "secrets-isolation-in-tools",
+      "track": "agentic-ai",
+      "name": "Credential and Secrets Isolation in Tools",
+      "prerequisites": [
+        "api-wrapper-tools"
+      ],
+      "order": 35
+    },
+    {
+      "id": "ephemeral-vs-persistent-sandboxes",
+      "track": "agentic-ai",
+      "name": "Ephemeral vs. Persistent Execution Sandboxes",
+      "prerequisites": [
+        "code-execution-sandboxes"
+      ],
+      "order": 36
+    },
+    {
+      "id": "container-and-microvm-isolation",
+      "track": "agentic-ai",
+      "name": "Container and MicroVM Sandbox Isolation",
+      "prerequisites": [
+        "ephemeral-vs-persistent-sandboxes"
+      ],
+      "order": 37
+    },
+    {
+      "id": "tool-io-validation",
+      "track": "agentic-ai",
+      "name": "Runtime Tool Input and Output Validation",
+      "prerequisites": [
+        "tool-schema-definition"
+      ],
+      "order": 38
+    },
+    {
+      "id": "tool-versioning-and-deprecation",
+      "track": "agentic-ai",
+      "name": "Tool Versioning and Backward Compatibility",
+      "prerequisites": [
+        "tool-io-validation"
+      ],
+      "order": 39
+    },
+    {
+      "id": "chain-of-thought-in-agents",
+      "track": "agentic-ai",
+      "name": "Chain-of-Thought Reasoning in Agents",
+      "prerequisites": [
+        "react-agent-loop"
+      ],
+      "order": 40
+    },
+    {
+      "id": "tree-of-thoughts",
+      "track": "agentic-ai",
+      "name": "Tree of Thoughts (ToT) Search",
+      "prerequisites": [
+        "chain-of-thought-in-agents"
+      ],
+      "order": 41
+    },
+    {
+      "id": "graph-of-thoughts",
+      "track": "agentic-ai",
+      "name": "Graph of Thoughts (GoT)",
+      "prerequisites": [
+        "tree-of-thoughts"
+      ],
+      "order": 42
+    },
+    {
+      "id": "plan-and-execute-pattern",
+      "track": "agentic-ai",
+      "name": "Plan-and-Execute Architecture",
+      "prerequisites": [
+        "react-agent-loop",
+        "prompt-chaining-pattern"
+      ],
+      "order": 43
+    },
+    {
+      "id": "hierarchical-task-decomposition",
+      "track": "agentic-ai",
+      "name": "Hierarchical Task Decomposition",
+      "prerequisites": [
+        "plan-and-execute-pattern"
+      ],
+      "order": 44
+    },
+    {
+      "id": "dynamic-replanning",
+      "track": "agentic-ai",
+      "name": "Dynamic Replanning on Observation Drift",
+      "prerequisites": [
+        "plan-and-execute-pattern",
+        "tool-error-recovery"
+      ],
+      "order": 45
+    },
+    {
+      "id": "self-critique-and-reflection",
+      "track": "agentic-ai",
+      "name": "Self-Critique and Reflection Loops",
+      "prerequisites": [
+        "evaluator-optimizer-pattern"
+      ],
+      "order": 46
+    },
+    {
+      "id": "reflexion-verbal-reinforcement",
+      "track": "agentic-ai",
+      "name": "Reflexion (Verbal Reinforcement Learning)",
+      "prerequisites": [
+        "self-critique-and-reflection"
+      ],
+      "order": 47
+    },
+    {
+      "id": "lats-agent-tree-search",
+      "track": "agentic-ai",
+      "name": "Language Agent Tree Search (LATS)",
+      "prerequisites": [
+        "tree-of-thoughts",
+        "reflexion-verbal-reinforcement"
+      ],
+      "order": 48
+    },
+    {
+      "id": "mcts-for-code-and-planning",
+      "track": "agentic-ai",
+      "name": "Monte Carlo Tree Search for Agentic Planning",
+      "prerequisites": [
+        "lats-agent-tree-search"
+      ],
+      "order": 49
+    },
+    {
+      "id": "backtracking-and-state-rollback",
+      "track": "agentic-ai",
+      "name": "Backtracking and State Rollback",
+      "prerequisites": [
+        "dynamic-replanning"
+      ],
+      "order": 50
+    },
+    {
+      "id": "human-in-the-loop-checkpoints",
+      "track": "agentic-ai",
+      "name": "Human-in-the-Loop (HITL) Approval Checkpoints",
+      "prerequisites": [
+        "dry-run-and-confirmation-gates"
+      ],
+      "order": 51
+    },
+    {
+      "id": "interruptible-resumable-execution",
+      "track": "agentic-ai",
+      "name": "Interruptible and Resumable Agent Execution",
+      "prerequisites": [
+        "human-in-the-loop-checkpoints"
+      ],
+      "order": 52
+    },
+    {
+      "id": "speculative-execution-in-agents",
+      "track": "agentic-ai",
+      "name": "Speculative Execution in Agent Pipelines",
+      "prerequisites": [
+        "parallel-tool-calling"
+      ],
+      "order": 53
+    },
+    {
+      "id": "goal-drift-detection",
+      "track": "agentic-ai",
+      "name": "Goal Drift Detection in Long-Horizon Runs",
+      "prerequisites": [
+        "stop-conditions-and-budgets",
+        "dynamic-replanning"
+      ],
+      "order": 54
+    },
+    {
+      "id": "invariant-and-constraint-checking",
+      "track": "agentic-ai",
+      "name": "Deterministic Invariant and Constraint Checking",
+      "prerequisites": [
+        "tool-io-validation"
+      ],
+      "order": 55
+    },
+    {
+      "id": "reasoning-effort-budgeting",
+      "track": "agentic-ai",
+      "name": "Adaptive Reasoning-Effort Budgeting",
+      "prerequisites": [
+        "token-and-latency-accounting",
+        "chain-of-thought-in-agents"
+      ],
+      "order": 56
+    },
+    {
+      "id": "test-time-compute-scaling",
+      "track": "agentic-ai",
+      "name": "Test-Time Compute Scaling for Agents",
+      "prerequisites": [
+        "reasoning-effort-budgeting",
+        "tree-of-thoughts"
+      ],
+      "order": 57
+    },
+    {
+      "id": "confidence-estimation-and-abstention",
+      "track": "agentic-ai",
+      "name": "Confidence Estimation and Agent Abstention",
+      "prerequisites": [
+        "self-critique-and-reflection"
+      ],
+      "order": 58
+    },
+    {
+      "id": "uncertainty-triggered-escalation",
+      "track": "agentic-ai",
+      "name": "Uncertainty-Triggered Human Escalation",
+      "prerequisites": [
+        "confidence-estimation-and-abstention",
+        "human-in-the-loop-checkpoints"
+      ],
+      "order": 59
+    },
+    {
+      "id": "short-term-working-memory",
+      "track": "agentic-ai",
+      "name": "Short-Term Working Memory in Context",
+      "prerequisites": [
+        "multi-turn-message-history",
+        "context-window-budgeting"
+      ],
+      "order": 60
+    },
+    {
+      "id": "context-compaction-and-summarization",
+      "track": "agentic-ai",
+      "name": "Context Compaction and Progressive Summarization",
+      "prerequisites": [
+        "short-term-working-memory"
+      ],
+      "order": 61
+    },
+    {
+      "id": "sliding-window-memory",
+      "track": "agentic-ai",
+      "name": "Sliding Window vs. Selective Retention Memory",
+      "prerequisites": [
+        "short-term-working-memory"
+      ],
+      "order": 62
+    },
+    {
+      "id": "episodic-memory-for-agents",
+      "track": "agentic-ai",
+      "name": "Episodic Memory (Past Trajectories)",
+      "prerequisites": [
+        "short-term-working-memory",
+        "reflexion-verbal-reinforcement"
+      ],
+      "order": 63
+    },
+    {
+      "id": "semantic-long-term-memory",
+      "track": "agentic-ai",
+      "name": "Semantic Long-Term Memory (Facts & Knowledge)",
+      "prerequisites": [
+        "short-term-working-memory"
+      ],
+      "order": 64
+    },
+    {
+      "id": "procedural-memory-for-agents",
+      "track": "agentic-ai",
+      "name": "Procedural Memory (Learned Skills & Rules)",
+      "prerequisites": [
+        "episodic-memory-for-agents"
+      ],
+      "order": 65
+    },
+    {
+      "id": "vector-memory-and-hybrid-retrieval",
+      "track": "agentic-ai",
+      "name": "Vector Memory Stores and Hybrid Retrieval",
+      "prerequisites": [
+        "semantic-long-term-memory"
+      ],
+      "order": 66
+    },
+    {
+      "id": "temporal-memory-decay",
+      "track": "agentic-ai",
+      "name": "Temporal Relevance and Memory Decay",
+      "prerequisites": [
+        "vector-memory-and-hybrid-retrieval"
+      ],
+      "order": 67
+    },
+    {
+      "id": "memory-extraction-and-consolidation",
+      "track": "agentic-ai",
+      "name": "Background Memory Extraction and Consolidation",
+      "prerequisites": [
+        "semantic-long-term-memory",
+        "context-compaction-and-summarization"
+      ],
+      "order": 68
+    },
+    {
+      "id": "memory-conflict-resolution",
+      "track": "agentic-ai",
+      "name": "Memory Conflict Resolution and Forgetting",
+      "prerequisites": [
+        "memory-extraction-and-consolidation"
+      ],
+      "order": 69
+    },
+    {
+      "id": "entity-and-profile-memory",
+      "track": "agentic-ai",
+      "name": "Entity and User-Profile Memory",
+      "prerequisites": [
+        "semantic-long-term-memory"
+      ],
+      "order": 70
+    },
+    {
+      "id": "shared-vs-private-agent-memory",
+      "track": "agentic-ai",
+      "name": "Shared vs. Private Agent Memory Scopes",
+      "prerequisites": [
+        "semantic-long-term-memory"
+      ],
+      "order": 71
+    },
+    {
+      "id": "durable-thread-and-session-state",
+      "track": "agentic-ai",
+      "name": "Durable Thread and Session State Persistence",
+      "prerequisites": [
+        "multi-turn-message-history"
+      ],
+      "order": 72
+    },
+    {
+      "id": "checkpointing-and-time-travel",
+      "track": "agentic-ai",
+      "name": "Execution Checkpointing and Time-Travel Debugging",
+      "prerequisites": [
+        "durable-thread-and-session-state",
+        "backtracking-and-state-rollback"
+      ],
+      "order": 73
+    },
+    {
+      "id": "state-machines-for-agents",
+      "track": "agentic-ai",
+      "name": "Finite-State Machines for Agent Control",
+      "prerequisites": [
+        "workflow-vs-agent",
+        "durable-thread-and-session-state"
+      ],
+      "order": 74
+    },
+    {
+      "id": "graph-based-agent-state",
+      "track": "agentic-ai",
+      "name": "Graph-Based Cyclic Agent State",
+      "prerequisites": [
+        "state-machines-for-agents"
+      ],
+      "order": 75
+    },
+    {
+      "id": "event-sourced-agent-state",
+      "track": "agentic-ai",
+      "name": "Event-Sourced Agent State Logs",
+      "prerequisites": [
+        "durable-thread-and-session-state"
+      ],
+      "order": 76
+    },
+    {
+      "id": "transactional-state-updates",
+      "track": "agentic-ai",
+      "name": "Atomic and Transactional State Updates",
+      "prerequisites": [
+        "graph-based-agent-state"
+      ],
+      "order": 77
+    },
+    {
+      "id": "long-horizon-task-state",
+      "track": "agentic-ai",
+      "name": "Long-Horizon Task State (Hours to Days)",
+      "prerequisites": [
+        "checkpointing-and-time-travel",
+        "context-compaction-and-summarization"
+      ],
+      "order": 78
+    },
+    {
+      "id": "cross-session-personalization",
+      "track": "agentic-ai",
+      "name": "Cross-Session Agent Personalization",
+      "prerequisites": [
+        "entity-and-profile-memory"
+      ],
+      "order": 79
+    },
+    {
+      "id": "naive-rag-vs-agentic-rag",
+      "track": "agentic-ai",
+      "name": "Naive RAG vs. Agentic RAG",
+      "prerequisites": [
+        "react-agent-loop"
+      ],
+      "order": 80
+    },
+    {
+      "id": "query-rewriting-and-decomposition",
+      "track": "agentic-ai",
+      "name": "Query Rewriting and Sub-Query Decomposition",
+      "prerequisites": [
+        "naive-rag-vs-agentic-rag"
+      ],
+      "order": 81
+    },
+    {
+      "id": "hyde-hypothetical-documents",
+      "track": "agentic-ai",
+      "name": "HyDE (Hypothetical Document Embeddings)",
+      "prerequisites": [
+        "query-rewriting-and-decomposition"
+      ],
+      "order": 82
+    },
+    {
+      "id": "adaptive-retrieval-routing",
+      "track": "agentic-ai",
+      "name": "Adaptive Retrieval Routing",
+      "prerequisites": [
+        "naive-rag-vs-agentic-rag",
+        "routing-workflow-pattern"
+      ],
+      "order": 83
+    },
+    {
+      "id": "corrective-rag-crag",
+      "track": "agentic-ai",
+      "name": "Corrective RAG (CRAG)",
+      "prerequisites": [
+        "adaptive-retrieval-routing"
+      ],
+      "order": 84
+    },
+    {
+      "id": "self-rag-reflection",
+      "track": "agentic-ai",
+      "name": "Self-RAG (Self-Reflective Retrieval)",
+      "prerequisites": [
+        "corrective-rag-crag",
+        "self-critique-and-reflection"
+      ],
+      "order": 85
+    },
+    {
+      "id": "multi-hop-agentic-retrieval",
+      "track": "agentic-ai",
+      "name": "Multi-Hop Iterative Retrieval",
+      "prerequisites": [
+        "query-rewriting-and-decomposition"
+      ],
+      "order": 86
+    },
+    {
+      "id": "hybrid-search-bm25-dense-rrf",
+      "track": "agentic-ai",
+      "name": "Hybrid Search (BM25 + Vector + RRF)",
+      "prerequisites": [
+        "naive-rag-vs-agentic-rag"
+      ],
+      "order": 87
+    },
+    {
+      "id": "metadata-filtering-and-acl-rag",
+      "track": "agentic-ai",
+      "name": "Metadata Filtering and ACL-Aware Retrieval",
+      "prerequisites": [
+        "hybrid-search-bm25-dense-rrf"
+      ],
+      "order": 88
+    },
+    {
+      "id": "cross-encoder-reranking",
+      "track": "agentic-ai",
+      "name": "Cross-Encoder and Semantic Reranking",
+      "prerequisites": [
+        "hybrid-search-bm25-dense-rrf"
+      ],
+      "order": 89
+    },
+    {
+      "id": "hierarchical-parent-document-chunking",
+      "track": "agentic-ai",
+      "name": "Hierarchical and Parent-Document Chunking",
+      "prerequisites": [
+        "naive-rag-vs-agentic-rag"
+      ],
+      "order": 90
+    },
+    {
+      "id": "structured-and-table-rag",
+      "track": "agentic-ai",
+      "name": "Table and Structured-Data RAG",
+      "prerequisites": [
+        "hierarchical-parent-document-chunking"
+      ],
+      "order": 91
+    },
+    {
+      "id": "text-to-sql-agents",
+      "track": "agentic-ai",
+      "name": "Text-to-SQL Agent Architectures",
+      "prerequisites": [
+        "sql-and-pyspark-agent-tools",
+        "structured-and-table-rag"
+      ],
+      "order": 92
+    },
+    {
+      "id": "schema-linking-for-sql-agents",
+      "track": "agentic-ai",
+      "name": "Schema Linking and Catalog Grounding for SQL Agents",
+      "prerequisites": [
+        "text-to-sql-agents"
+      ],
+      "order": 93
+    },
+    {
+      "id": "graphrag-for-agents",
+      "track": "agentic-ai",
+      "name": "GraphRAG and Knowledge-Graph Agents",
+      "prerequisites": [
+        "multi-hop-agentic-retrieval"
+      ],
+      "order": 94
+    },
+    {
+      "id": "citation-and-claim-grounding",
+      "track": "agentic-ai",
+      "name": "Citation Verification and Claim Grounding",
+      "prerequisites": [
+        "corrective-rag-crag"
+      ],
+      "order": 95
+    },
+    {
+      "id": "context-stuffing-vs-iterative-search",
+      "track": "agentic-ai",
+      "name": "Long-Context Stuffing vs. Agentic Search",
+      "prerequisites": [
+        "context-window-budgeting",
+        "naive-rag-vs-agentic-rag"
+      ],
+      "order": 96
+    },
+    {
+      "id": "incremental-index-sync-for-rag",
+      "track": "agentic-ai",
+      "name": "Incremental Knowledge Index Synchronization",
+      "prerequisites": [
+        "metadata-filtering-and-acl-rag"
+      ],
+      "order": 97
+    },
+    {
+      "id": "multimodal-document-retrieval",
+      "track": "agentic-ai",
+      "name": "Multimodal Document and PDF Retrieval",
+      "prerequisites": [
+        "hierarchical-parent-document-chunking"
+      ],
+      "order": 98
+    },
+    {
+      "id": "retrieval-evaluation-metrics",
+      "track": "agentic-ai",
+      "name": "Agentic Retrieval Evaluation (Recall, Faithfulness)",
+      "prerequisites": [
+        "citation-and-claim-grounding"
+      ],
+      "order": 99
+    },
+    {
+      "id": "mcp-architecture-overview",
+      "track": "agentic-ai",
+      "name": "Model Context Protocol (MCP) Architecture",
+      "prerequisites": [
+        "function-calling-basics"
+      ],
+      "order": 100
+    },
+    {
+      "id": "mcp-tools-primitive",
+      "track": "agentic-ai",
+      "name": "MCP Tools Primitive",
+      "prerequisites": [
+        "mcp-architecture-overview",
+        "tool-schema-definition"
+      ],
+      "order": 101
+    },
+    {
+      "id": "mcp-resources-primitive",
+      "track": "agentic-ai",
+      "name": "MCP Resources Primitive",
+      "prerequisites": [
+        "mcp-architecture-overview"
+      ],
+      "order": 102
+    },
+    {
+      "id": "mcp-prompts-primitive",
+      "track": "agentic-ai",
+      "name": "MCP Prompts Primitive",
+      "prerequisites": [
+        "mcp-architecture-overview"
+      ],
+      "order": 103
+    },
+    {
+      "id": "mcp-sampling-primitive",
+      "track": "agentic-ai",
+      "name": "MCP Sampling (Server-Initiated LLM Calls)",
+      "prerequisites": [
+        "mcp-architecture-overview"
+      ],
+      "order": 104
+    },
+    {
+      "id": "mcp-transports-stdio-http",
+      "track": "agentic-ai",
+      "name": "MCP Transports (stdio vs. Streamable HTTP)",
+      "prerequisites": [
+        "mcp-architecture-overview"
+      ],
+      "order": 105
+    },
+    {
+      "id": "mcp-oauth-authorization",
+      "track": "agentic-ai",
+      "name": "MCP OAuth 2.1 Authorization",
+      "prerequisites": [
+        "mcp-transports-stdio-http",
+        "secrets-isolation-in-tools"
+      ],
+      "order": 106
+    },
+    {
+      "id": "mcp-server-discovery-and-registries",
+      "track": "agentic-ai",
+      "name": "MCP Server Discovery and Registries",
+      "prerequisites": [
+        "mcp-tools-primitive"
+      ],
+      "order": 107
+    },
+    {
+      "id": "mcp-with-code-execution",
+      "track": "agentic-ai",
+      "name": "Code Execution with MCP (Programmatic Tool Calling)",
+      "prerequisites": [
+        "mcp-tools-primitive",
+        "code-execution-sandboxes",
+        "dynamic-tool-selection"
+      ],
+      "order": 108
+    },
+    {
+      "id": "a2a-protocol-overview",
+      "track": "agentic-ai",
+      "name": "Agent2Agent (A2A) Protocol",
+      "prerequisites": [
+        "mcp-architecture-overview"
+      ],
+      "order": 109
+    },
+    {
+      "id": "a2a-agent-cards",
+      "track": "agentic-ai",
+      "name": "A2A Agent Cards and Capability Discovery",
+      "prerequisites": [
+        "a2a-protocol-overview"
+      ],
+      "order": 110
+    },
+    {
+      "id": "a2a-task-lifecycle-and-artifacts",
+      "track": "agentic-ai",
+      "name": "A2A Task Lifecycle and Artifacts",
+      "prerequisites": [
+        "a2a-agent-cards"
+      ],
+      "order": 111
+    },
+    {
+      "id": "openapi-to-tool-generation",
+      "track": "agentic-ai",
+      "name": "OpenAPI-to-Tool Schema Generation",
+      "prerequisites": [
+        "api-wrapper-tools"
+      ],
+      "order": 112
+    },
+    {
+      "id": "opentelemetry-genai-conventions",
+      "track": "agentic-ai",
+      "name": "OpenTelemetry GenAI Semantic Conventions",
+      "prerequisites": [
+        "token-and-latency-accounting"
+      ],
+      "order": 113
+    },
+    {
+      "id": "structured-agent-event-schemas",
+      "track": "agentic-ai",
+      "name": "Standardized Agent Event Streams (AG-UI / SSE)",
+      "prerequisites": [
+        "streaming-agent-events"
+      ],
+      "order": 114
+    },
+    {
+      "id": "capability-negotiation-between-agents",
+      "track": "agentic-ai",
+      "name": "Capability Negotiation and Protocol Handshakes",
+      "prerequisites": [
+        "a2a-agent-cards",
+        "tool-versioning-and-deprecation"
+      ],
+      "order": 115
+    },
+    {
+      "id": "cross-framework-tool-portability",
+      "track": "agentic-ai",
+      "name": "Cross-Framework Tool Portability",
+      "prerequisites": [
+        "mcp-tools-primitive"
+      ],
+      "order": 116
+    },
+    {
+      "id": "webhook-and-event-driven-triggers",
+      "track": "agentic-ai",
+      "name": "Webhook and Event-Driven Agent Triggers",
+      "prerequisites": [
+        "agent-sdk-abstractions"
+      ],
+      "order": 117
+    },
+    {
+      "id": "async-long-running-callbacks",
+      "track": "agentic-ai",
+      "name": "Asynchronous Long-Running Tool Callbacks",
+      "prerequisites": [
+        "interruptible-resumable-execution",
+        "webhook-and-event-driven-triggers"
+      ],
+      "order": 118
+    },
+    {
+      "id": "federated-tool-gateways",
+      "track": "agentic-ai",
+      "name": "Enterprise MCP and Tool Gateways",
+      "prerequisites": [
+        "mcp-server-discovery-and-registries",
+        "mcp-oauth-authorization"
+      ],
+      "order": 119
+    },
+    {
+      "id": "single-vs-multi-agent-tradeoffs",
+      "track": "agentic-ai",
+      "name": "Single-Agent vs. Multi-Agent Tradeoffs",
+      "prerequisites": [
+        "orchestrator-workers-pattern"
+      ],
+      "order": 120
+    },
+    {
+      "id": "supervisor-worker-pattern",
+      "track": "agentic-ai",
+      "name": "Supervisor-Worker Multi-Agent Pattern",
+      "prerequisites": [
+        "single-vs-multi-agent-tradeoffs",
+        "graph-based-agent-state"
+      ],
+      "order": 121
+    },
+    {
+      "id": "hierarchical-agent-teams",
+      "track": "agentic-ai",
+      "name": "Hierarchical Multi-Agent Teams",
+      "prerequisites": [
+        "supervisor-worker-pattern"
+      ],
+      "order": 122
+    },
+    {
+      "id": "peer-to-peer-handoffs",
+      "track": "agentic-ai",
+      "name": "Peer-to-Peer Agent Handoffs",
+      "prerequisites": [
+        "single-vs-multi-agent-tradeoffs"
+      ],
+      "order": 123
+    },
+    {
+      "id": "decentralized-swarm-coordination",
+      "track": "agentic-ai",
+      "name": "Decentralized Swarm Coordination",
+      "prerequisites": [
+        "peer-to-peer-handoffs"
+      ],
+      "order": 124
+    },
+    {
+      "id": "multi-agent-debate-and-consensus",
+      "track": "agentic-ai",
+      "name": "Multi-Agent Debate and Consensus",
+      "prerequisites": [
+        "evaluator-optimizer-pattern",
+        "single-vs-multi-agent-tradeoffs"
+      ],
+      "order": 125
+    },
+    {
+      "id": "generator-critic-pairs",
+      "track": "agentic-ai",
+      "name": "Generator-Critic Agent Pairs",
+      "prerequisites": [
+        "self-critique-and-reflection",
+        "supervisor-worker-pattern"
+      ],
+      "order": 126
+    },
+    {
+      "id": "router-specialist-architecture",
+      "track": "agentic-ai",
+      "name": "Router-Specialist Agent Architecture",
+      "prerequisites": [
+        "routing-workflow-pattern",
+        "peer-to-peer-handoffs"
+      ],
+      "order": 127
+    },
+    {
+      "id": "shared-blackboard-pattern",
+      "track": "agentic-ai",
+      "name": "Shared Blackboard and Message Board Pattern",
+      "prerequisites": [
+        "shared-vs-private-agent-memory",
+        "supervisor-worker-pattern"
+      ],
+      "order": 128
+    },
+    {
+      "id": "role-and-persona-specialization",
+      "track": "agentic-ai",
+      "name": "Role Specialization and Scoped Toolsets",
+      "prerequisites": [
+        "system-prompt-design",
+        "supervisor-worker-pattern"
+      ],
+      "order": 129
+    },
+    {
+      "id": "context-isolation-across-subagents",
+      "track": "agentic-ai",
+      "name": "Context Isolation Across Subagents",
+      "prerequisites": [
+        "context-window-budgeting",
+        "supervisor-worker-pattern"
+      ],
+      "order": 130
+    },
+    {
+      "id": "multi-agent-token-amplification",
+      "track": "agentic-ai",
+      "name": "Token and Cost Amplification in Multi-Agent Systems",
+      "prerequisites": [
+        "token-and-latency-accounting",
+        "context-isolation-across-subagents"
+      ],
+      "order": 131
+    },
+    {
+      "id": "deadlock-and-loop-prevention",
+      "track": "agentic-ai",
+      "name": "Deadlock and Ping-Pong Loop Prevention",
+      "prerequisites": [
+        "stop-conditions-and-budgets",
+        "peer-to-peer-handoffs"
+      ],
+      "order": 132
+    },
+    {
+      "id": "multi-agent-conflict-resolution",
+      "track": "agentic-ai",
+      "name": "Conflict Resolution and Tie-Breaking",
+      "prerequisites": [
+        "multi-agent-debate-and-consensus"
+      ],
+      "order": 133
+    },
+    {
+      "id": "map-reduce-fanout-agents",
+      "track": "agentic-ai",
+      "name": "Map-Reduce and Fan-Out/Fan-In Agents",
+      "prerequisites": [
+        "orchestrator-workers-pattern",
+        "graph-based-agent-state"
+      ],
+      "order": 134
+    },
+    {
+      "id": "pipelined-agent-workflows",
+      "track": "agentic-ai",
+      "name": "Staged Pipeline Agent Workflows",
+      "prerequisites": [
+        "prompt-chaining-pattern",
+        "role-and-persona-specialization"
+      ],
+      "order": 135
+    },
+    {
+      "id": "dynamic-subagent-spawning",
+      "track": "agentic-ai",
+      "name": "Dynamic Subagent Spawning at Runtime",
+      "prerequisites": [
+        "map-reduce-fanout-agents",
+        "context-isolation-across-subagents"
+      ],
+      "order": 136
+    },
+    {
+      "id": "workspace-isolation-for-parallel-agents",
+      "track": "agentic-ai",
+      "name": "Branched Workspaces for Parallel Coding Agents",
+      "prerequisites": [
+        "filesystem-and-workspace-tools",
+        "map-reduce-fanout-agents"
+      ],
+      "order": 137
+    },
+    {
+      "id": "multi-agent-termination-criteria",
+      "track": "agentic-ai",
+      "name": "Multi-Agent Termination Criteria",
+      "prerequisites": [
+        "deadlock-and-loop-prevention",
+        "shared-blackboard-pattern"
+      ],
+      "order": 138
+    },
+    {
+      "id": "multi-agent-failure-modes",
+      "track": "agentic-ai",
+      "name": "Emergent Failure Modes in Multi-Agent Systems",
+      "prerequisites": [
+        "multi-agent-token-amplification",
+        "multi-agent-termination-criteria"
+      ],
+      "order": 139
+    },
+    {
+      "id": "direct-prompt-injection",
+      "track": "agentic-ai",
+      "name": "Direct Prompt Injection in Agents",
+      "prerequisites": [
+        "system-prompt-design"
+      ],
+      "order": 140
+    },
+    {
+      "id": "indirect-prompt-injection",
+      "track": "agentic-ai",
+      "name": "Indirect Prompt Injection via Retrieved Data",
+      "prerequisites": [
+        "direct-prompt-injection",
+        "naive-rag-vs-agentic-rag"
+      ],
+      "order": 141
+    },
+    {
+      "id": "untrusted-data-isolation",
+      "track": "agentic-ai",
+      "name": "Untrusted Data Isolation and Delimiter Fencing",
+      "prerequisites": [
+        "indirect-prompt-injection"
+      ],
+      "order": 142
+    },
+    {
+      "id": "tool-parameter-injection",
+      "track": "agentic-ai",
+      "name": "Tool-Call Parameter Injection",
+      "prerequisites": [
+        "indirect-prompt-injection",
+        "tool-io-validation"
+      ],
+      "order": 143
+    },
+    {
+      "id": "confused-deputy-in-agents",
+      "track": "agentic-ai",
+      "name": "The Confused Deputy Problem in Agents",
+      "prerequisites": [
+        "tool-parameter-injection",
+        "metadata-filtering-and-acl-rag"
+      ],
+      "order": 144
+    },
+    {
+      "id": "least-privilege-tool-permissions",
+      "track": "agentic-ai",
+      "name": "Least-Privilege Tool Permissions",
+      "prerequisites": [
+        "read-only-vs-mutating-tools",
+        "confused-deputy-in-agents"
+      ],
+      "order": 145
+    },
+    {
+      "id": "pii-detection-and-redaction",
+      "track": "agentic-ai",
+      "name": "PII Detection and Redaction in Agent Pipelines",
+      "prerequisites": [
+        "invariant-and-constraint-checking"
+      ],
+      "order": 146
+    },
+    {
+      "id": "content-and-topic-guardrails",
+      "track": "agentic-ai",
+      "name": "Input/Output Content and Denied-Topic Guardrails",
+      "prerequisites": [
+        "invariant-and-constraint-checking"
+      ],
+      "order": 147
+    },
+    {
+      "id": "data-exfiltration-prevention",
+      "track": "agentic-ai",
+      "name": "Preventing Data Exfiltration via Agent Tools",
+      "prerequisites": [
+        "indirect-prompt-injection",
+        "least-privilege-tool-permissions"
+      ],
+      "order": 148
+    },
+    {
+      "id": "sandbox-egress-filtering",
+      "track": "agentic-ai",
+      "name": "Network Egress Filtering for Agent Sandboxes",
+      "prerequisites": [
+        "container-and-microvm-isolation",
+        "data-exfiltration-prevention"
+      ],
+      "order": 149
+    },
+    {
+      "id": "ssrf-prevention-in-agents",
+      "track": "agentic-ai",
+      "name": "SSRF Prevention in Web-Fetching Agents",
+      "prerequisites": [
+        "api-wrapper-tools",
+        "sandbox-egress-filtering"
+      ],
+      "order": 150
+    },
+    {
+      "id": "mcp-supply-chain-security",
+      "track": "agentic-ai",
+      "name": "Supply-Chain Security for MCP Servers and Skills",
+      "prerequisites": [
+        "mcp-server-discovery-and-registries",
+        "indirect-prompt-injection"
+      ],
+      "order": 151
+    },
+    {
+      "id": "immutable-agent-audit-trails",
+      "track": "agentic-ai",
+      "name": "Immutable Audit Logging for Agent Actions",
+      "prerequisites": [
+        "event-sourced-agent-state"
+      ],
+      "order": 152
+    },
+    {
+      "id": "identity-propagation-obo",
+      "track": "agentic-ai",
+      "name": "User Identity Propagation (On-Behalf-Of Auth)",
+      "prerequisites": [
+        "confused-deputy-in-agents",
+        "mcp-oauth-authorization"
+      ],
+      "order": 153
+    },
+    {
+      "id": "rbac-abac-for-agent-data",
+      "track": "agentic-ai",
+      "name": "RBAC and ABAC for Agentic Data Access",
+      "prerequisites": [
+        "identity-propagation-obo",
+        "metadata-filtering-and-acl-rag"
+      ],
+      "order": 154
+    },
+    {
+      "id": "risk-tiered-human-approval",
+      "track": "agentic-ai",
+      "name": "Risk-Tiered Human Approval Policies",
+      "prerequisites": [
+        "human-in-the-loop-checkpoints",
+        "least-privilege-tool-permissions"
+      ],
+      "order": 155
+    },
+    {
+      "id": "agent-kill-switches",
+      "track": "agentic-ai",
+      "name": "Agent Kill Switches and Emergency Circuit Breakers",
+      "prerequisites": [
+        "stop-conditions-and-budgets",
+        "tool-rate-limiting-and-circuit-breakers"
+      ],
+      "order": 156
+    },
+    {
+      "id": "ai-governance-frameworks",
+      "track": "agentic-ai",
+      "name": "Agentic Risk Governance (NIST AI RMF)",
+      "prerequisites": [
+        "immutable-agent-audit-trails"
+      ],
+      "order": 157
+    },
+    {
+      "id": "red-teaming-agentic-systems",
+      "track": "agentic-ai",
+      "name": "Red-Teaming Agentic Systems",
+      "prerequisites": [
+        "indirect-prompt-injection",
+        "data-exfiltration-prevention"
+      ],
+      "order": 158
+    },
+    {
+      "id": "owasp-agentic-top-10",
+      "track": "agentic-ai",
+      "name": "OWASP Top 10 Risks for LLM and Agentic Apps",
+      "prerequisites": [
+        "direct-prompt-injection"
+      ],
+      "order": 159
+    },
+    {
+      "id": "offline-vs-online-agent-eval",
+      "track": "agentic-ai",
+      "name": "Offline vs. Online Agent Evaluation",
+      "prerequisites": [
+        "agent-sdk-abstractions"
+      ],
+      "order": 160
+    },
+    {
+      "id": "trajectory-evaluation",
+      "track": "agentic-ai",
+      "name": "Trajectory and Step-Level Evaluation",
+      "prerequisites": [
+        "offline-vs-online-agent-eval",
+        "react-agent-loop"
+      ],
+      "order": 161
+    },
+    {
+      "id": "tool-call-accuracy-eval",
+      "track": "agentic-ai",
+      "name": "Tool-Call Selection and Argument Accuracy",
+      "prerequisites": [
+        "trajectory-evaluation",
+        "tool-io-validation"
+      ],
+      "order": 162
+    },
+    {
+      "id": "task-completion-and-pass-at-k",
+      "track": "agentic-ai",
+      "name": "Task Completion Rate and Pass@k Metrics",
+      "prerequisites": [
+        "offline-vs-online-agent-eval"
+      ],
+      "order": 163
+    },
+    {
+      "id": "llm-as-a-judge-for-agents",
+      "track": "agentic-ai",
+      "name": "LLM-as-a-Judge for Agent Outputs",
+      "prerequisites": [
+        "offline-vs-online-agent-eval"
+      ],
+      "order": 164
+    },
+    {
+      "id": "deterministic-eval-assertions",
+      "track": "agentic-ai",
+      "name": "Deterministic Assertions and Golden Datasets",
+      "prerequisites": [
+        "offline-vs-online-agent-eval"
+      ],
+      "order": 165
+    },
+    {
+      "id": "user-simulation-environments",
+      "track": "agentic-ai",
+      "name": "Simulated Users and Sandbox Eval Environments",
+      "prerequisites": [
+        "trajectory-evaluation",
+        "deterministic-eval-assertions"
+      ],
+      "order": 166
+    },
+    {
+      "id": "prompt-and-tool-regression-testing",
+      "track": "agentic-ai",
+      "name": "CI Regression Testing for Prompts and Tools",
+      "prerequisites": [
+        "deterministic-eval-assertions"
+      ],
+      "order": 167
+    },
+    {
+      "id": "agent-latency-profiling",
+      "track": "agentic-ai",
+      "name": "End-to-End Agent Latency Profiling",
+      "prerequisites": [
+        "token-and-latency-accounting",
+        "opentelemetry-genai-conventions"
+      ],
+      "order": 168
+    },
+    {
+      "id": "cost-per-task-telemetry",
+      "track": "agentic-ai",
+      "name": "Cost-per-Successful-Task Telemetry",
+      "prerequisites": [
+        "token-and-latency-accounting",
+        "task-completion-and-pass-at-k"
+      ],
+      "order": 169
+    },
+    {
+      "id": "distributed-tracing-for-agents",
+      "track": "agentic-ai",
+      "name": "Distributed Tracing for Multi-Step Agents",
+      "prerequisites": [
+        "opentelemetry-genai-conventions"
+      ],
+      "order": 170
+    },
+    {
+      "id": "trace-visualization-and-debugging",
+      "track": "agentic-ai",
+      "name": "Trace Visualization and Root-Cause Debugging",
+      "prerequisites": [
+        "distributed-tracing-for-agents"
+      ],
+      "order": 171
+    },
+    {
+      "id": "agent-error-taxonomy",
+      "track": "agentic-ai",
+      "name": "Agent Error Taxonomy (Tool vs. Reasoning vs. Retrieval)",
+      "prerequisites": [
+        "trace-visualization-and-debugging"
+      ],
+      "order": 172
+    },
+    {
+      "id": "shadow-and-canary-rollouts",
+      "track": "agentic-ai",
+      "name": "Shadow Deployment and Canary Rollouts for Agents",
+      "prerequisites": [
+        "prompt-and-tool-regression-testing"
+      ],
+      "order": 173
+    },
+    {
+      "id": "ab-testing-agent-versions",
+      "track": "agentic-ai",
+      "name": "Online A/B Testing of Agent Configurations",
+      "prerequisites": [
+        "shadow-and-canary-rollouts",
+        "cost-per-task-telemetry"
+      ],
+      "order": 174
+    },
+    {
+      "id": "production-drift-detection",
+      "track": "agentic-ai",
+      "name": "Production Drift Detection in Agent Behavior",
+      "prerequisites": [
+        "agent-error-taxonomy"
+      ],
+      "order": 175
+    },
+    {
+      "id": "human-feedback-capture-loops",
+      "track": "agentic-ai",
+      "name": "Human Feedback Capture and Flywheel Loops",
+      "prerequisites": [
+        "agent-error-taxonomy"
+      ],
+      "order": 176
+    },
+    {
+      "id": "agentic-benchmarks-overview",
+      "track": "agentic-ai",
+      "name": "Agentic Benchmarks (SWE-bench, GAIA, Tau-bench)",
+      "prerequisites": [
+        "task-completion-and-pass-at-k"
+      ],
+      "order": 177
+    },
+    {
+      "id": "reproducibility-and-version-pinning",
+      "track": "agentic-ai",
+      "name": "Reproducibility and Model/Prompt Version Pinning",
+      "prerequisites": [
+        "prompt-and-tool-regression-testing"
+      ],
+      "order": 178
+    },
+    {
+      "id": "agent-slo-and-sla-design",
+      "track": "agentic-ai",
+      "name": "SLO and SLA Design for Agentic Workloads",
+      "prerequisites": [
+        "agent-latency-profiling",
+        "cost-per-task-telemetry"
+      ],
+      "order": 179
+    },
+    {
+      "id": "serverless-vs-long-running-runtimes",
+      "track": "agentic-ai",
+      "name": "Serverless vs. Long-Running Agent Runtimes",
+      "prerequisites": [
+        "durable-thread-and-session-state"
+      ],
+      "order": 180
+    },
+    {
+      "id": "queue-based-async-agent-workers",
+      "track": "agentic-ai",
+      "name": "Queue-Based Asynchronous Agent Workers",
+      "prerequisites": [
+        "serverless-vs-long-running-runtimes",
+        "webhook-and-event-driven-triggers"
+      ],
+      "order": 181
+    },
+    {
+      "id": "event-driven-data-pipeline-agents",
+      "track": "agentic-ai",
+      "name": "Event-Driven Agents in Data Pipelines",
+      "prerequisites": [
+        "queue-based-async-agent-workers",
+        "sql-and-pyspark-agent-tools"
+      ],
+      "order": 182
+    },
+    {
+      "id": "azure-ai-foundry-agent-service",
+      "track": "agentic-ai",
+      "name": "Azure AI Foundry Agent Service",
+      "prerequisites": [
+        "agent-sdk-abstractions",
+        "durable-thread-and-session-state"
+      ],
+      "order": 183
+    },
+    {
+      "id": "azure-ai-search-agentic-retrieval",
+      "track": "agentic-ai",
+      "name": "Azure AI Search for Agentic Retrieval",
+      "prerequisites": [
+        "azure-ai-foundry-agent-service",
+        "hybrid-search-bm25-dense-rrf",
+        "cross-encoder-reranking"
+      ],
+      "order": 184
+    },
+    {
+      "id": "semantic-kernel-agent-framework",
+      "track": "agentic-ai",
+      "name": "Semantic Kernel Agent Framework",
+      "prerequisites": [
+        "azure-ai-foundry-agent-service"
+      ],
+      "order": 185
+    },
+    {
+      "id": "microsoft-autogen-framework",
+      "track": "agentic-ai",
+      "name": "Microsoft AutoGen Multi-Agent Framework",
+      "prerequisites": [
+        "supervisor-worker-pattern",
+        "shared-blackboard-pattern"
+      ],
+      "order": 186
+    },
+    {
+      "id": "azure-container-apps-dynamic-sessions",
+      "track": "agentic-ai",
+      "name": "Azure Container Apps Dynamic Sessions",
+      "prerequisites": [
+        "container-and-microvm-isolation",
+        "azure-ai-foundry-agent-service"
+      ],
+      "order": 187
+    },
+    {
+      "id": "azure-durable-functions-agents",
+      "track": "agentic-ai",
+      "name": "Azure Durable Functions for Agent Orchestration",
+      "prerequisites": [
+        "serverless-vs-long-running-runtimes",
+        "interruptible-resumable-execution"
+      ],
+      "order": 188
+    },
+    {
+      "id": "aws-bedrock-agents",
+      "track": "agentic-ai",
+      "name": "Amazon Bedrock Agents",
+      "prerequisites": [
+        "agent-sdk-abstractions",
+        "api-wrapper-tools"
+      ],
+      "order": 189
+    },
+    {
+      "id": "aws-bedrock-knowledge-bases",
+      "track": "agentic-ai",
+      "name": "Amazon Bedrock Knowledge Bases",
+      "prerequisites": [
+        "aws-bedrock-agents",
+        "incremental-index-sync-for-rag"
+      ],
+      "order": 190
+    },
+    {
+      "id": "aws-bedrock-guardrails",
+      "track": "agentic-ai",
+      "name": "Amazon Bedrock Guardrails for Agents",
+      "prerequisites": [
+        "aws-bedrock-agents",
+        "content-and-topic-guardrails",
+        "pii-detection-and-redaction"
+      ],
+      "order": 191
+    },
+    {
+      "id": "aws-bedrock-multi-agent-collaboration",
+      "track": "agentic-ai",
+      "name": "Amazon Bedrock Multi-Agent Collaboration",
+      "prerequisites": [
+        "aws-bedrock-agents",
+        "supervisor-worker-pattern"
+      ],
+      "order": 192
+    },
+    {
+      "id": "aws-strands-agents-sdk",
+      "track": "agentic-ai",
+      "name": "AWS Strands Agents SDK",
+      "prerequisites": [
+        "agent-sdk-abstractions",
+        "mcp-tools-primitive"
+      ],
+      "order": 193
+    },
+    {
+      "id": "aws-bedrock-agentcore",
+      "track": "agentic-ai",
+      "name": "Amazon Bedrock AgentCore Runtime",
+      "prerequisites": [
+        "aws-strands-agents-sdk",
+        "serverless-vs-long-running-runtimes"
+      ],
+      "order": 194
+    },
+    {
+      "id": "aws-step-functions-for-agents",
+      "track": "agentic-ai",
+      "name": "AWS Step Functions for Agent Orchestration",
+      "prerequisites": [
+        "state-machines-for-agents",
+        "aws-bedrock-agents"
+      ],
+      "order": 195
+    },
+    {
+      "id": "lakehouse-data-agents",
+      "track": "agentic-ai",
+      "name": "Lakehouse Data Agents (Fabric, Databricks, Glue)",
+      "prerequisites": [
+        "text-to-sql-agents",
+        "rbac-abac-for-agent-data"
+      ],
+      "order": 196
+    },
+    {
+      "id": "pyspark-sql-triage-agents",
+      "track": "agentic-ai",
+      "name": "PySpark and SQL Data-Quality Triage Agents",
+      "prerequisites": [
+        "lakehouse-data-agents",
+        "event-driven-data-pipeline-agents"
+      ],
+      "order": 197
+    },
+    {
+      "id": "prompt-and-semantic-caching",
+      "track": "agentic-ai",
+      "name": "Prompt Caching and Semantic Caching for Agents",
+      "prerequisites": [
+        "token-and-latency-accounting",
+        "tool-output-caching"
+      ],
+      "order": 198
+    },
+    {
+      "id": "cicd-and-llmops-for-agents",
+      "track": "agentic-ai",
+      "name": "CI/CD and LLMOps for Production Agents",
+      "prerequisites": [
+        "prompt-and-tool-regression-testing",
+        "shadow-and-canary-rollouts"
+      ],
+      "order": 199
+    },
+    {
+      "id": "self-attention-mechanism",
+      "track": "ai-models",
+      "name": "Scaled Dot-Product and Multi-Head Self-Attention",
+      "prerequisites": [],
+      "order": 0
+    },
+    {
+      "id": "positional-encodings-rope-alibi",
+      "track": "ai-models",
+      "name": "Positional Encodings (Sinusoidal, RoPE, ALiBi)",
+      "prerequisites": [
+        "self-attention-mechanism"
+      ],
+      "order": 1
+    },
+    {
+      "id": "encoder-decoder-vs-decoder-only",
+      "track": "ai-models",
+      "name": "Encoder-Only, Encoder-Decoder, and Decoder-Only Models",
+      "prerequisites": [
+        "self-attention-mechanism"
+      ],
+      "order": 2
+    },
+    {
+      "id": "pretraining-causal-lm-objective",
+      "track": "ai-models",
+      "name": "Causal Language Modeling Pretraining Objective",
+      "prerequisites": [
+        "encoder-decoder-vs-decoder-only"
+      ],
+      "order": 3
+    },
+    {
+      "id": "normalization-layernorm-rmsnorm",
+      "track": "ai-models",
+      "name": "Pre-Norm vs. Post-Norm, LayerNorm, and RMSNorm",
+      "prerequisites": [
+        "self-attention-mechanism"
+      ],
+      "order": 4
+    },
+    {
+      "id": "activation-functions-swiglu-gelu",
+      "track": "ai-models",
+      "name": "Feed-Forward Networks (GELU and SwiGLU)",
+      "prerequisites": [
+        "self-attention-mechanism"
+      ],
+      "order": 5
+    },
+    {
+      "id": "multi-query-and-grouped-query-attention",
+      "track": "ai-models",
+      "name": "Multi-Query (MQA) and Grouped-Query Attention (GQA)",
+      "prerequisites": [
+        "self-attention-mechanism"
+      ],
+      "order": 6
+    },
+    {
+      "id": "multi-head-latent-attention",
+      "track": "ai-models",
+      "name": "Multi-Head Latent Attention (MLA)",
+      "prerequisites": [
+        "multi-query-and-grouped-query-attention"
+      ],
+      "order": 7
+    },
+    {
+      "id": "flashattention-io-aware-tiling",
+      "track": "ai-models",
+      "name": "FlashAttention and IO-Aware Exact Attention",
+      "prerequisites": [
+        "self-attention-mechanism"
+      ],
+      "order": 8
+    },
+    {
+      "id": "sliding-window-and-sparse-attention",
+      "track": "ai-models",
+      "name": "Sliding Window and Sparse Attention",
+      "prerequisites": [
+        "self-attention-mechanism"
+      ],
+      "order": 9
+    },
+    {
+      "id": "ring-attention-and-context-parallelism",
+      "track": "ai-models",
+      "name": "Ring Attention and Sequence Parallelism",
+      "prerequisites": [
+        "flashattention-io-aware-tiling",
+        "positional-encodings-rope-alibi"
+      ],
+      "order": 10
+    },
+    {
+      "id": "chinchilla-scaling-laws",
+      "track": "ai-models",
+      "name": "Kaplan and Chinchilla Compute-Optimal Scaling Laws",
+      "prerequisites": [
+        "pretraining-causal-lm-objective"
+      ],
+      "order": 11
+    },
+    {
+      "id": "inference-optimal-overtraining",
+      "track": "ai-models",
+      "name": "Inference-Optimal Overtraining (Llama-3 Regime)",
+      "prerequisites": [
+        "chinchilla-scaling-laws"
+      ],
+      "order": 12
+    },
+    {
+      "id": "mixture-of-experts-moe",
+      "track": "ai-models",
+      "name": "Sparse Mixture of Experts (MoE) Routing",
+      "prerequisites": [
+        "activation-functions-swiglu-gelu"
+      ],
+      "order": 13
+    },
+    {
+      "id": "moe-load-balancing-and-capacity",
+      "track": "ai-models",
+      "name": "MoE Load Balancing and Expert Capacity Factor",
+      "prerequisites": [
+        "mixture-of-experts-moe"
+      ],
+      "order": 14
+    },
+    {
+      "id": "state-space-models-mamba",
+      "track": "ai-models",
+      "name": "State Space Models (Mamba) and Linear-Time Sequence Modeling",
+      "prerequisites": [
+        "self-attention-mechanism"
+      ],
+      "order": 15
+    },
+    {
+      "id": "reasoning-models-rl-verifiable-rewards",
+      "track": "ai-models",
+      "name": "Reasoning Models Trained with RL on Verifiable Rewards",
+      "prerequisites": [
+        "pretraining-causal-lm-objective"
+      ],
+      "order": 16
+    },
+    {
+      "id": "grpo-group-relative-policy-optimization",
+      "track": "ai-models",
+      "name": "Group Relative Policy Optimization (GRPO)",
+      "prerequisites": [
+        "reasoning-models-rl-verifiable-rewards"
+      ],
+      "order": 17
+    },
+    {
+      "id": "vision-transformers-vit",
+      "track": "ai-models",
+      "name": "Vision Transformers (ViT) and Patch Embeddings",
+      "prerequisites": [
+        "self-attention-mechanism"
+      ],
+      "order": 18
+    },
+    {
+      "id": "contrastive-vlms-clip-siglip",
+      "track": "ai-models",
+      "name": "Contrastive Vision-Language Models (CLIP & SigLIP)",
+      "prerequisites": [
+        "vision-transformers-vit"
+      ],
+      "order": 19
+    },
+    {
+      "id": "mixed-precision-bf16-fp8",
+      "track": "ai-models",
+      "name": "Mixed-Precision Training and Inference (BF16, FP16, FP8)",
+      "prerequisites": [
+        "pretraining-causal-lm-objective"
+      ],
+      "order": 20
+    },
+    {
+      "id": "distributed-training-dp-tp-pp-fsdp",
+      "track": "ai-models",
+      "name": "Distributed Parallelism (Data, Tensor, Pipeline, FSDP/ZeRO)",
+      "prerequisites": [
+        "mixed-precision-bf16-fp8"
+      ],
+      "order": 21
+    },
+    {
+      "id": "gradient-checkpointing-activation-recompute",
+      "track": "ai-models",
+      "name": "Gradient Checkpointing (Activation Recomputation)",
+      "prerequisites": [
+        "mixed-precision-bf16-fp8"
+      ],
+      "order": 22
+    },
+    {
+      "id": "post-training-quantization-gptq-awq",
+      "track": "ai-models",
+      "name": "Post-Training Quantization (INT8, INT4, GPTQ, AWQ)",
+      "prerequisites": [
+        "mixed-precision-bf16-fp8"
+      ],
+      "order": 23
+    },
+    {
+      "id": "quantization-aware-training-qat",
+      "track": "ai-models",
+      "name": "Quantization-Aware Training (QAT)",
+      "prerequisites": [
+        "post-training-quantization-gptq-awq"
+      ],
+      "order": 24
+    },
+    {
+      "id": "gguf-and-on-device-quantization",
+      "track": "ai-models",
+      "name": "GGUF, K-Quants, and On-Device CPU/NPU Inference",
+      "prerequisites": [
+        "post-training-quantization-gptq-awq"
+      ],
+      "order": 25
+    },
+    {
+      "id": "continuous-batching-and-pagedattention",
+      "track": "ai-models",
+      "name": "Continuous Batching and PagedAttention",
+      "prerequisites": [
+        "multi-query-and-grouped-query-attention"
+      ],
+      "order": 26
+    },
+    {
+      "id": "prefill-vs-decode-disaggregation",
+      "track": "ai-models",
+      "name": "Prefill vs. Decode Phases and Disaggregated Serving",
+      "prerequisites": [
+        "continuous-batching-and-pagedattention"
+      ],
+      "order": 27
+    },
+    {
+      "id": "speculative-and-medusa-decoding",
+      "track": "ai-models",
+      "name": "Speculative Decoding and Multi-Token Prediction",
+      "prerequisites": [
+        "prefill-vs-decode-disaggregation"
+      ],
+      "order": 28
+    },
+    {
+      "id": "model-merging-slerp-ties-dare",
+      "track": "ai-models",
+      "name": "Model Merging (SLERP, TIES, DARE)",
+      "prerequisites": [
+        "encoder-decoder-vs-decoder-only"
+      ],
+      "order": 29
+    },
+    {
+      "id": "open-weights-vs-proprietary-models",
+      "track": "ai-models",
+      "name": "Open-Weight vs. Proprietary Frontier Models",
+      "prerequisites": [
+        "encoder-decoder-vs-decoder-only"
+      ],
+      "order": 30
+    },
+    {
+      "id": "model-cards-and-licensing",
+      "track": "ai-models",
+      "name": "Model Cards and Open-Weight Licenses (Apache 2.0, Llama, Gemma)",
+      "prerequisites": [
+        "open-weights-vs-proprietary-models"
+      ],
+      "order": 31
+    },
+    {
+      "id": "small-language-models-slms",
+      "track": "ai-models",
+      "name": "Small Language Models (SLMs) for Edge and High-Throughput ETL",
+      "prerequisites": [
+        "inference-optimal-overtraining"
+      ],
+      "order": 32
+    },
+    {
+      "id": "embedding-model-architectures-mteb",
+      "track": "ai-models",
+      "name": "Text Embedding Model Architectures and MTEB Benchmarks",
+      "prerequisites": [
+        "encoder-decoder-vs-decoder-only"
+      ],
+      "order": 33
+    },
+    {
+      "id": "cross-encoder-reranker-models",
+      "track": "ai-models",
+      "name": "Cross-Encoder Reranker Model Architectures",
+      "prerequisites": [
+        "embedding-model-architectures-mteb"
+      ],
+      "order": 34
+    },
+    {
+      "id": "late-interaction-models-colbert",
+      "track": "ai-models",
+      "name": "Late Interaction Retrieval Models (ColBERT & MaxSim)",
+      "prerequisites": [
+        "embedding-model-architectures-mteb"
+      ],
+      "order": 35
+    },
+    {
+      "id": "benchmark-contamination-and-saturation",
+      "track": "ai-models",
+      "name": "Benchmark Contamination, Saturation, and Arena Evals",
+      "prerequisites": [
+        "open-weights-vs-proprietary-models"
+      ],
+      "order": 36
+    },
+    {
+      "id": "mechanistic-interpretability-sae",
+      "track": "ai-models",
+      "name": "Mechanistic Interpretability and Sparse Autoencoders (SAEs)",
+      "prerequisites": [
+        "self-attention-mechanism"
+      ],
+      "order": 37
+    },
+    {
+      "id": "safety-tuning-and-refusal-ablation",
+      "track": "ai-models",
+      "name": "Safety Fine-Tuning, Constitutional AI, and Robustness",
+      "prerequisites": [
+        "pretraining-causal-lm-objective"
+      ],
+      "order": 38
+    },
+    {
+      "id": "model-routing-and-latency-slas",
+      "track": "ai-models",
+      "name": "Selecting Models by TTFT, TPOT, Context, and Cost",
+      "prerequisites": [
+        "prefill-vs-decode-disaggregation",
+        "open-weights-vs-proprietary-models"
+      ],
+      "order": 39
+    },
+    {
+      "id": "azure-ai-foundry-vs-aws-bedrock",
+      "track": "azure-aws-data-ai",
+      "name": "Azure AI Foundry vs. Amazon Bedrock Architecture",
+      "prerequisites": [],
+      "order": 0
+    },
+    {
+      "id": "iam-and-managed-identity-for-ai",
+      "track": "azure-aws-data-ai",
+      "name": "Entra Managed Identities vs. AWS IAM Roles for AI",
+      "prerequisites": [
+        "azure-ai-foundry-vs-aws-bedrock"
+      ],
+      "order": 1
+    },
+    {
+      "id": "private-networking-privatelink-for-ai",
+      "track": "azure-aws-data-ai",
+      "name": "Azure Private Link vs. AWS PrivateLink for AI Endpoints",
+      "prerequisites": [
+        "iam-and-managed-identity-for-ai"
+      ],
+      "order": 2
+    },
+    {
+      "id": "ptu-vs-paygo-and-provisioned-throughput",
+      "track": "azure-aws-data-ai",
+      "name": "Provisioned Throughput (Azure PTU vs. Bedrock PT) vs. PAYGO",
+      "prerequisites": [
+        "azure-ai-foundry-vs-aws-bedrock"
+      ],
+      "order": 3
+    },
+    {
+      "id": "cross-region-inference-and-spillover",
+      "track": "azure-aws-data-ai",
+      "name": "Cross-Region Inference Routing and PTU Spillover",
+      "prerequisites": [
+        "ptu-vs-paygo-and-provisioned-throughput"
+      ],
+      "order": 4
+    },
+    {
+      "id": "ai-gateway-apim-vs-bedrock-gateway",
+      "track": "azure-aws-data-ai",
+      "name": "AI Gateways (Azure API Management vs. AWS API Gateway)",
+      "prerequisites": [
+        "ptu-vs-paygo-and-provisioned-throughput"
+      ],
+      "order": 5
+    },
+    {
+      "id": "cloud-content-safety-and-guardrails",
+      "track": "azure-aws-data-ai",
+      "name": "Azure AI Content Safety vs. Amazon Bedrock Guardrails",
+      "prerequisites": [
+        "azure-ai-foundry-vs-aws-bedrock"
+      ],
+      "order": 6
+    },
+    {
+      "id": "cloud-batch-inference-jobs",
+      "track": "azure-aws-data-ai",
+      "name": "Cloud Batch Inference (Azure OpenAI Batch vs. Bedrock Batch)",
+      "prerequisites": [
+        "azure-ai-foundry-vs-aws-bedrock"
+      ],
+      "order": 7
+    },
+    {
+      "id": "azure-ai-search-vs-opensearch-serverless",
+      "track": "azure-aws-data-ai",
+      "name": "Azure AI Search vs. Amazon OpenSearch Serverless for RAG",
+      "prerequisites": [
+        "azure-ai-foundry-vs-aws-bedrock"
+      ],
+      "order": 8
+    },
+    {
+      "id": "pgvector-cosmosdb-vs-aurora-rds",
+      "track": "azure-aws-data-ai",
+      "name": "Operational Vector Stores (Cosmos DB / Azure Postgres vs. Aurora pgvector)",
+      "prerequisites": [
+        "azure-ai-search-vs-opensearch-serverless"
+      ],
+      "order": 9
+    },
+    {
+      "id": "s3-vectors-and-lakehouse-vector-indexes",
+      "track": "azure-aws-data-ai",
+      "name": "Object-Store and Lakehouse Vector Indexing (ADLS/OneLake vs. S3)",
+      "prerequisites": [
+        "azure-ai-search-vs-opensearch-serverless"
+      ],
+      "order": 10
+    },
+    {
+      "id": "microsoft-fabric-data-agents",
+      "track": "azure-aws-data-ai",
+      "name": "Microsoft Fabric Data Agents over OneLake and Semantic Models",
+      "prerequisites": [
+        "s3-vectors-and-lakehouse-vector-indexes"
+      ],
+      "order": 11
+    },
+    {
+      "id": "databricks-mosaic-ai-and-unity-catalog",
+      "track": "azure-aws-data-ai",
+      "name": "Azure Databricks Mosaic AI and Unity Catalog Tool Governance",
+      "prerequisites": [
+        "iam-and-managed-identity-for-ai"
+      ],
+      "order": 12
+    },
+    {
+      "id": "pyspark-distributed-llm-batch-etl",
+      "track": "azure-aws-data-ai",
+      "name": "Distributed LLM Enrichment in PySpark (Spark vs. AWS Glue)",
+      "prerequisites": [
+        "cloud-batch-inference-jobs"
+      ],
+      "order": 13
+    },
+    {
+      "id": "delta-lake-and-iceberg-for-rag-lineage",
+      "track": "azure-aws-data-ai",
+      "name": "Delta Lake and Apache Iceberg for RAG Document Lineage",
+      "prerequisites": [
+        "pyspark-distributed-llm-batch-etl"
+      ],
+      "order": 14
+    },
+    {
+      "id": "document-intelligence-vs-textract",
+      "track": "azure-aws-data-ai",
+      "name": "Azure AI Document Intelligence vs. Amazon Textract",
+      "prerequisites": [
+        "azure-ai-foundry-vs-aws-bedrock"
+      ],
+      "order": 15
+    },
+    {
+      "id": "eventhubs-vs-kinesis-for-realtime-ai",
+      "track": "azure-aws-data-ai",
+      "name": "Event Hubs vs. Kinesis for Real-Time AI Enrichment",
+      "prerequisites": [
+        "iam-and-managed-identity-for-ai"
+      ],
+      "order": 16
+    },
+    {
+      "id": "azure-functions-vs-lambda-for-ai-tools",
+      "track": "azure-aws-data-ai",
+      "name": "Azure Functions vs. AWS Lambda for Agent Action Tools",
+      "prerequisites": [
+        "iam-and-managed-identity-for-ai"
+      ],
+      "order": 17
+    },
+    {
+      "id": "durable-functions-vs-step-functions-ai",
+      "track": "azure-aws-data-ai",
+      "name": "Azure Durable Functions vs. AWS Step Functions for AI Workflows",
+      "prerequisites": [
+        "azure-functions-vs-lambda-for-ai-tools"
+      ],
+      "order": 18
+    },
+    {
+      "id": "azure-monitor-vs-cloudwatch-genai-telemetry",
+      "track": "azure-aws-data-ai",
+      "name": "Azure Monitor / App Insights vs. CloudWatch for GenAI Telemetry",
+      "prerequisites": [
+        "azure-ai-foundry-vs-aws-bedrock"
+      ],
+      "order": 19
+    },
+    {
+      "id": "cloud-finops-and-token-cost-allocation",
+      "track": "azure-aws-data-ai",
+      "name": "Cloud AI FinOps, Tagging, and Token Cost Allocation",
+      "prerequisites": [
+        "azure-monitor-vs-cloudwatch-genai-telemetry",
+        "ptu-vs-paygo-and-provisioned-throughput"
+      ],
+      "order": 20
+    },
+    {
+      "id": "sagemaker-vs-azure-ml-custom-hosting",
+      "track": "azure-aws-data-ai",
+      "name": "SageMaker Endpoints vs. Azure ML Managed Endpoints for Open Models",
+      "prerequisites": [
+        "private-networking-privatelink-for-ai"
+      ],
+      "order": 21
+    },
+    {
+      "id": "bedrock-flows-vs-foundry-prompt-flow",
+      "track": "azure-aws-data-ai",
+      "name": "Amazon Bedrock Flows vs. Azure AI Foundry Prompt Flow",
+      "prerequisites": [
+        "azure-ai-foundry-vs-aws-bedrock"
+      ],
+      "order": 22
+    },
+    {
+      "id": "bedrock-data-automation-vs-content-understanding",
+      "track": "azure-aws-data-ai",
+      "name": "Bedrock Data Automation vs. Azure AI Content Understanding",
+      "prerequisites": [
+        "document-intelligence-vs-textract"
+      ],
+      "order": 23
+    },
+    {
+      "id": "cloud-disaster-recovery-for-ai-workloads",
+      "track": "azure-aws-data-ai",
+      "name": "Multi-Region Resilience and Failover for Cloud AI Workloads",
+      "prerequisites": [
+        "cross-region-inference-and-spillover",
+        "ai-gateway-apim-vs-bedrock-gateway"
+      ],
+      "order": 24
+    },
+    {
+      "id": "tokenization-and-bpe",
+      "track": "genai",
+      "name": "Tokenization and Byte-Pair Encoding (BPE)",
+      "prerequisites": [],
+      "order": 0
+    },
+    {
+      "id": "context-window-mechanics",
+      "track": "genai",
+      "name": "Context Window Limits and Token Budgeting",
+      "prerequisites": [
+        "tokenization-and-bpe"
+      ],
+      "order": 1
+    },
+    {
+      "id": "autoregressive-next-token-prediction",
+      "track": "genai",
+      "name": "Autoregressive Next-Token Prediction",
+      "prerequisites": [
+        "tokenization-and-bpe"
+      ],
+      "order": 2
+    },
+    {
+      "id": "temperature-top-k-top-p",
+      "track": "genai",
+      "name": "Decoding Controls (Temperature, Top-K, Top-P)",
+      "prerequisites": [
+        "autoregressive-next-token-prediction"
+      ],
+      "order": 3
+    },
+    {
+      "id": "stop-sequences-and-max-tokens",
+      "track": "genai",
+      "name": "Stop Sequences and Max Output Tokens",
+      "prerequisites": [
+        "temperature-top-k-top-p"
+      ],
+      "order": 4
+    },
+    {
+      "id": "logprobs-and-token-probabilities",
+      "track": "genai",
+      "name": "Logprobs and Token Confidence Inspection",
+      "prerequisites": [
+        "temperature-top-k-top-p"
+      ],
+      "order": 5
+    },
+    {
+      "id": "repetition-and-frequency-penalties",
+      "track": "genai",
+      "name": "Presence and Frequency Penalties",
+      "prerequisites": [
+        "temperature-top-k-top-p"
+      ],
+      "order": 6
+    },
+    {
+      "id": "speculative-decoding-basics",
+      "track": "genai",
+      "name": "Speculative Decoding for Lower Latency",
+      "prerequisites": [
+        "autoregressive-next-token-prediction"
+      ],
+      "order": 7
+    },
+    {
+      "id": "kv-cache-and-prefix-reuse",
+      "track": "genai",
+      "name": "KV Cache and Prompt Prefix Reuse",
+      "prerequisites": [
+        "context-window-mechanics"
+      ],
+      "order": 8
+    },
+    {
+      "id": "context-caching-implicit-explicit",
+      "track": "genai",
+      "name": "Implicit vs. Explicit Context Caching",
+      "prerequisites": [
+        "kv-cache-and-prefix-reuse"
+      ],
+      "order": 9
+    },
+    {
+      "id": "zero-shot-prompting",
+      "track": "genai",
+      "name": "Zero-Shot Prompting",
+      "prerequisites": [
+        "context-window-mechanics"
+      ],
+      "order": 10
+    },
+    {
+      "id": "few-shot-in-context-learning",
+      "track": "genai",
+      "name": "Few-Shot In-Context Learning",
+      "prerequisites": [
+        "zero-shot-prompting"
+      ],
+      "order": 11
+    },
+    {
+      "id": "system-developer-user-roles",
+      "track": "genai",
+      "name": "Message Roles (System, Developer, User, Assistant)",
+      "prerequisites": [
+        "zero-shot-prompting"
+      ],
+      "order": 12
+    },
+    {
+      "id": "delimiter-and-xml-structuring",
+      "track": "genai",
+      "name": "Delimiter and XML Tag Structuring in Prompts",
+      "prerequisites": [
+        "system-developer-user-roles"
+      ],
+      "order": 13
+    },
+    {
+      "id": "chain-of-thought-prompting",
+      "track": "genai",
+      "name": "Chain-of-Thought (CoT) Prompting",
+      "prerequisites": [
+        "few-shot-in-context-learning"
+      ],
+      "order": 14
+    },
+    {
+      "id": "self-consistency-decoding",
+      "track": "genai",
+      "name": "Self-Consistency over Multiple Reasoning Paths",
+      "prerequisites": [
+        "chain-of-thought-prompting",
+        "temperature-top-k-top-p"
+      ],
+      "order": 15
+    },
+    {
+      "id": "least-to-most-prompting",
+      "track": "genai",
+      "name": "Least-to-Most Decomposition Prompting",
+      "prerequisites": [
+        "chain-of-thought-prompting"
+      ],
+      "order": 16
+    },
+    {
+      "id": "structured-json-outputs",
+      "track": "genai",
+      "name": "Schema-Constrained Structured Outputs",
+      "prerequisites": [
+        "system-developer-user-roles"
+      ],
+      "order": 17
+    },
+    {
+      "id": "enum-and-classification-outputs",
+      "track": "genai",
+      "name": "Constrained Enum and Classification Outputs",
+      "prerequisites": [
+        "structured-json-outputs"
+      ],
+      "order": 18
+    },
+    {
+      "id": "prefilling-and-output-steering",
+      "track": "genai",
+      "name": "Assistant Prefilling and Format Steering",
+      "prerequisites": [
+        "delimiter-and-xml-structuring"
+      ],
+      "order": 19
+    },
+    {
+      "id": "dense-text-embeddings",
+      "track": "genai",
+      "name": "Dense Text Embeddings",
+      "prerequisites": [
+        "tokenization-and-bpe"
+      ],
+      "order": 20
+    },
+    {
+      "id": "embedding-similarity-metrics",
+      "track": "genai",
+      "name": "Cosine Similarity, Dot Product, and L2 Distance",
+      "prerequisites": [
+        "dense-text-embeddings"
+      ],
+      "order": 21
+    },
+    {
+      "id": "matryoshka-representation-learning",
+      "track": "genai",
+      "name": "Matryoshka Embeddings (Dimension Truncation)",
+      "prerequisites": [
+        "dense-text-embeddings"
+      ],
+      "order": 22
+    },
+    {
+      "id": "asymmetric-query-document-embeddings",
+      "track": "genai",
+      "name": "Asymmetric Query vs. Document Embeddings",
+      "prerequisites": [
+        "dense-text-embeddings"
+      ],
+      "order": 23
+    },
+    {
+      "id": "sparse-and-lexical-retrieval-bm25",
+      "track": "genai",
+      "name": "Sparse Lexical Retrieval (BM25 / TF-IDF)",
+      "prerequisites": [
+        "tokenization-and-bpe"
+      ],
+      "order": 24
+    },
+    {
+      "id": "learned-sparse-embeddings-splade",
+      "track": "genai",
+      "name": "Learned Sparse Retrieval (SPLADE)",
+      "prerequisites": [
+        "sparse-and-lexical-retrieval-bm25",
+        "dense-text-embeddings"
+      ],
+      "order": 25
+    },
+    {
+      "id": "ann-indexes-hnsw-ivf",
+      "track": "genai",
+      "name": "Approximate Nearest Neighbor Indexes (HNSW & IVF)",
+      "prerequisites": [
+        "embedding-similarity-metrics"
+      ],
+      "order": 26
+    },
+    {
+      "id": "vector-quantization-sq-pq-bq",
+      "track": "genai",
+      "name": "Vector Quantization (Scalar, Product, Binary)",
+      "prerequisites": [
+        "ann-indexes-hnsw-ivf"
+      ],
+      "order": 27
+    },
+    {
+      "id": "rag-architecture-fundamentals",
+      "track": "genai",
+      "name": "Retrieval-Augmented Generation (RAG) Fundamentals",
+      "prerequisites": [
+        "dense-text-embeddings",
+        "context-window-mechanics"
+      ],
+      "order": 28
+    },
+    {
+      "id": "document-parsing-and-ocr",
+      "track": "genai",
+      "name": "Document Parsing, Layout Extraction, and OCR",
+      "prerequisites": [
+        "rag-architecture-fundamentals"
+      ],
+      "order": 29
+    },
+    {
+      "id": "chunking-strategies-fixed-recursive-semantic",
+      "track": "genai",
+      "name": "Chunking Strategies (Fixed, Recursive, Semantic)",
+      "prerequisites": [
+        "document-parsing-and-ocr"
+      ],
+      "order": 30
+    },
+    {
+      "id": "contextual-retrieval-chunk-enrichment",
+      "track": "genai",
+      "name": "Contextual Retrieval (Prepending Chunk Context)",
+      "prerequisites": [
+        "chunking-strategies-fixed-recursive-semantic",
+        "sparse-and-lexical-retrieval-bm25"
+      ],
+      "order": 31
+    },
+    {
+      "id": "late-chunking",
+      "track": "genai",
+      "name": "Late Chunking for Long-Context Embeddings",
+      "prerequisites": [
+        "chunking-strategies-fixed-recursive-semantic",
+        "dense-text-embeddings"
+      ],
+      "order": 32
+    },
+    {
+      "id": "hybrid-search-and-rrf-genai",
+      "track": "genai",
+      "name": "Hybrid Search and Reciprocal Rank Fusion (RRF)",
+      "prerequisites": [
+        "sparse-and-lexical-retrieval-bm25",
+        "ann-indexes-hnsw-ivf"
+      ],
+      "order": 33
+    },
+    {
+      "id": "bi-encoder-vs-cross-encoder-reranking",
+      "track": "genai",
+      "name": "Bi-Encoders vs. Cross-Encoder Rerankers",
+      "prerequisites": [
+        "hybrid-search-and-rrf-genai"
+      ],
+      "order": 34
+    },
+    {
+      "id": "metadata-filtering-pre-vs-post",
+      "track": "genai",
+      "name": "Pre-Filtering vs. Post-Filtering in Vector Search",
+      "prerequisites": [
+        "ann-indexes-hnsw-ivf"
+      ],
+      "order": 35
+    },
+    {
+      "id": "lost-in-the-middle-phenomenon",
+      "track": "genai",
+      "name": "Lost in the Middle (Context Position Bias)",
+      "prerequisites": [
+        "rag-architecture-fundamentals",
+        "context-window-mechanics"
+      ],
+      "order": 36
+    },
+    {
+      "id": "grounded-generation-and-citations",
+      "track": "genai",
+      "name": "Grounded Generation and Inline Citations",
+      "prerequisites": [
+        "rag-architecture-fundamentals"
+      ],
+      "order": 37
+    },
+    {
+      "id": "hallucination-taxonomy",
+      "track": "genai",
+      "name": "Hallucination Taxonomy (Intrinsic vs. Extrinsic)",
+      "prerequisites": [
+        "rag-architecture-fundamentals"
+      ],
+      "order": 38
+    },
+    {
+      "id": "long-context-vs-rag-tradeoffs",
+      "track": "genai",
+      "name": "Long-Context Prompting vs. RAG Tradeoffs",
+      "prerequisites": [
+        "rag-architecture-fundamentals",
+        "context-caching-implicit-explicit"
+      ],
+      "order": 39
+    },
+    {
+      "id": "perplexity-vs-task-metrics",
+      "track": "genai",
+      "name": "Perplexity vs. Downstream Task Metrics",
+      "prerequisites": [
+        "autoregressive-next-token-prediction"
+      ],
+      "order": 40
+    },
+    {
+      "id": "rag-triad-metrics",
+      "track": "genai",
+      "name": "RAG Triad (Context Relevance, Groundedness, Answer Relevance)",
+      "prerequisites": [
+        "grounded-generation-and-citations",
+        "hallucination-taxonomy"
+      ],
+      "order": 41
+    },
+    {
+      "id": "llm-as-a-judge-biases",
+      "track": "genai",
+      "name": "LLM-as-a-Judge and Position/Verbosity Biases",
+      "prerequisites": [
+        "perplexity-vs-task-metrics"
+      ],
+      "order": 42
+    },
+    {
+      "id": "synthetic-eval-dataset-generation",
+      "track": "genai",
+      "name": "Synthetic Evaluation Dataset Generation",
+      "prerequisites": [
+        "rag-triad-metrics"
+      ],
+      "order": 43
+    },
+    {
+      "id": "batch-inference-pipelines",
+      "track": "genai",
+      "name": "Asynchronous Batch Inference for Offline Workloads",
+      "prerequisites": [
+        "structured-json-outputs"
+      ],
+      "order": 44
+    },
+    {
+      "id": "semantic-caching-for-llm-responses",
+      "track": "genai",
+      "name": "Semantic Caching for Repeated GenAI Queries",
+      "prerequisites": [
+        "embedding-similarity-metrics",
+        "kv-cache-and-prefix-reuse"
+      ],
+      "order": 45
+    },
+    {
+      "id": "multimodal-vision-language-prompting",
+      "track": "genai",
+      "name": "Vision-Language Prompting (Images, Charts, PDFs)",
+      "prerequisites": [
+        "context-window-mechanics"
+      ],
+      "order": 46
+    },
+    {
+      "id": "native-audio-and-video-understanding",
+      "track": "genai",
+      "name": "Native Audio and Video Understanding",
+      "prerequisites": [
+        "multimodal-vision-language-prompting"
+      ],
+      "order": 47
+    },
+    {
+      "id": "realtime-live-streaming-api",
+      "track": "genai",
+      "name": "Low-Latency Bidirectional Voice and Live APIs",
+      "prerequisites": [
+        "native-audio-and-video-understanding"
+      ],
+      "order": 48
+    },
+    {
+      "id": "image-generation-diffusion-basics",
+      "track": "genai",
+      "name": "Diffusion and Flow-Matching Image Generation",
+      "prerequisites": [
+        "multimodal-vision-language-prompting"
+      ],
+      "order": 49
+    },
+    {
+      "id": "prompt-engineering-vs-fine-tuning",
+      "track": "genai",
+      "name": "Prompt Engineering vs. RAG vs. Fine-Tuning",
+      "prerequisites": [
+        "rag-architecture-fundamentals",
+        "few-shot-in-context-learning"
+      ],
+      "order": 50
+    },
+    {
+      "id": "supervised-fine-tuning-sft",
+      "track": "genai",
+      "name": "Supervised Fine-Tuning (SFT) for Format and Style",
+      "prerequisites": [
+        "prompt-engineering-vs-fine-tuning"
+      ],
+      "order": 51
+    },
+    {
+      "id": "lora-and-qlora-fundamentals",
+      "track": "genai",
+      "name": "LoRA and QLoRA Parameter-Efficient Fine-Tuning",
+      "prerequisites": [
+        "supervised-fine-tuning-sft"
+      ],
+      "order": 52
+    },
+    {
+      "id": "preference-alignment-rlhf-dpo",
+      "track": "genai",
+      "name": "Preference Alignment (RLHF vs. DPO)",
+      "prerequisites": [
+        "supervised-fine-tuning-sft"
+      ],
+      "order": 53
+    },
+    {
+      "id": "knowledge-distillation-from-frontier-models",
+      "track": "genai",
+      "name": "Knowledge Distillation to Smaller Models",
+      "prerequisites": [
+        "supervised-fine-tuning-sft"
+      ],
+      "order": 54
+    },
+    {
+      "id": "data-curation-and-dedup-for-sft",
+      "track": "genai",
+      "name": "Training Data Curation and Deduplication for SFT",
+      "prerequisites": [
+        "supervised-fine-tuning-sft"
+      ],
+      "order": 55
+    },
+    {
+      "id": "synthetic-data-generation-and-collapse",
+      "track": "genai",
+      "name": "Synthetic Data Generation and Model Collapse Risks",
+      "prerequisites": [
+        "data-curation-and-dedup-for-sft"
+      ],
+      "order": 56
+    },
+    {
+      "id": "safety-filters-and-moderation-apis",
+      "track": "genai",
+      "name": "Content Moderation and Safety Filtering APIs",
+      "prerequisites": [
+        "system-developer-user-roles"
+      ],
+      "order": 57
+    },
+    {
+      "id": "pii-anonymization-before-llm-calls",
+      "track": "genai",
+      "name": "PII Detection and Anonymization Before LLM Calls",
+      "prerequisites": [
+        "safety-filters-and-moderation-apis"
+      ],
+      "order": 58
+    },
+    {
+      "id": "prompt-injection-and-jailbreak-defenses",
+      "track": "genai",
+      "name": "Prompt Injection and Jailbreak Defenses in GenAI",
+      "prerequisites": [
+        "delimiter-and-xml-structuring",
+        "safety-filters-and-moderation-apis"
+      ],
+      "order": 59
+    },
+    {
+      "id": "streaming-sse-and-ttft-ux",
+      "track": "genai",
+      "name": "Server-Sent Events (SSE) Streaming and TTFT UX",
+      "prerequisites": [
+        "context-window-mechanics"
+      ],
+      "order": 60
+    },
+    {
+      "id": "model-routing-and-cascading",
+      "track": "genai",
+      "name": "Model Routing and Cascading (Lite vs. Frontier)",
+      "prerequisites": [
+        "enum-and-classification-outputs",
+        "kv-cache-and-prefix-reuse"
+      ],
+      "order": 61
+    },
+    {
+      "id": "rate-limiting-tpm-rpm-backpressure",
+      "track": "genai",
+      "name": "Managing RPM/TPM Quotas and Token Backpressure",
+      "prerequisites": [
+        "context-window-mechanics"
+      ],
+      "order": 62
+    },
+    {
+      "id": "fallback-chains-and-circuit-breakers",
+      "track": "genai",
+      "name": "Multi-Model Fallback Chains and Circuit Breakers",
+      "prerequisites": [
+        "rate-limiting-tpm-rpm-backpressure"
+      ],
+      "order": 63
+    },
+    {
+      "id": "sql-udf-llm-enrichment",
+      "track": "genai",
+      "name": "LLM Enrichment in SQL and PySpark Pipelines",
+      "prerequisites": [
+        "batch-inference-pipelines",
+        "structured-json-outputs"
+      ],
+      "order": 64
+    },
+    {
+      "id": "entity-resolution-with-embeddings",
+      "track": "genai",
+      "name": "Entity Resolution and Fuzzy Matching with Embeddings",
+      "prerequisites": [
+        "embedding-similarity-metrics"
+      ],
+      "order": 65
+    },
+    {
+      "id": "document-classification-and-extraction-etl",
+      "track": "genai",
+      "name": "Unstructured-to-Structured ETL with JSON Schemas",
+      "prerequisites": [
+        "structured-json-outputs",
+        "document-parsing-and-ocr"
+      ],
+      "order": 66
+    },
+    {
+      "id": "rag-cdc-and-incremental-indexing",
+      "track": "genai",
+      "name": "Change Data Capture (CDC) for Vector Indexes",
+      "prerequisites": [
+        "chunking-strategies-fixed-recursive-semantic"
+      ],
+      "order": 67
+    },
+    {
+      "id": "multi-tenant-rag-isolation",
+      "track": "genai",
+      "name": "Multi-Tenant RAG Isolation and Security Trimming",
+      "prerequisites": [
+        "metadata-filtering-pre-vs-post"
+      ],
+      "order": 68
+    },
+    {
+      "id": "copyright-and-watermarking-genai",
+      "track": "genai",
+      "name": "Watermarking, Provenance, and C2PA in GenAI",
+      "prerequisites": [
+        "image-generation-diffusion-basics"
+      ],
+      "order": 69
+    },
+    {
+      "id": "prompt-versioning-and-ab-testing",
+      "track": "genai",
+      "name": "Prompt Versioning, Registry, and A/B Testing",
+      "prerequisites": [
+        "synthetic-eval-dataset-generation"
+      ],
+      "order": 70
+    },
+    {
+      "id": "genai-observability-and-cost-attribution",
+      "track": "genai",
+      "name": "GenAI Observability and Per-Tenant Cost Attribution",
+      "prerequisites": [
+        "rate-limiting-tpm-rpm-backpressure"
+      ],
+      "order": 71
+    },
+    {
+      "id": "groundedness-detection-models",
+      "track": "genai",
+      "name": "Automated Groundedness and NLI Fact-Checking",
+      "prerequisites": [
+        "hallucination-taxonomy",
+        "rag-triad-metrics"
+      ],
+      "order": 72
+    },
+    {
+      "id": "contextual-compression-and-rerank-budgeting",
+      "track": "genai",
+      "name": "Context Compression and Token-Budgeted Retrieval",
+      "prerequisites": [
+        "bi-encoder-vs-cross-encoder-reranking",
+        "lost-in-the-middle-phenomenon"
+      ],
+      "order": 73
+    },
+    {
+      "id": "structured-code-generation-and-sql-repair",
+      "track": "genai",
+      "name": "SQL and Code Generation with Compiler/Linter Repair",
+      "prerequisites": [
+        "structured-json-outputs"
+      ],
+      "order": 74
+    }
+  ],
+  "lessons": [
+    {
+      "id": "agentic-ai__dry-run-and-confirmation-gates__2026-12-26",
+      "concept_id": "dry-run-and-confirmation-gates",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Dry-Run Modes and Confirmation Gates",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__dry-run-and-confirmation-gates__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__evaluator-optimizer-pattern__2026-12-26",
+      "concept_id": "evaluator-optimizer-pattern",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "The Evaluator-Optimizer Loop",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__evaluator-optimizer-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__function-calling-basics__2026-12-25",
+      "concept_id": "function-calling-basics",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Function Calling and Tool Use Fundamentals",
+      "published_on": "2026-12-25",
+      "path": "lessons/agentic-ai/agentic-ai__function-calling-basics__2026-12-25.json"
+    },
+    {
+      "id": "agentic-ai__multi-turn-message-history__2026-12-26",
+      "concept_id": "multi-turn-message-history",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Multi-Turn Conversation and State History",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__multi-turn-message-history__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__orchestrator-workers-pattern__2026-12-26",
+      "concept_id": "orchestrator-workers-pattern",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Orchestrator-Workers Pattern",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__orchestrator-workers-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__parallelization-pattern__2026-12-26",
+      "concept_id": "parallelization-pattern",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Sectioning and Voting Parallelization in Agentic Systems",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__parallelization-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__prompt-chaining-pattern__2026-12-26",
+      "concept_id": "prompt-chaining-pattern",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Prompt Chaining Workflow",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__prompt-chaining-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__react-agent-loop__2026-12-25",
+      "concept_id": "react-agent-loop",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "published_on": "2026-12-25",
+      "path": "lessons/agentic-ai/agentic-ai__react-agent-loop__2026-12-25.json"
+    },
+    {
+      "id": "agentic-ai__read-only-vs-mutating-tools__2026-12-26",
+      "concept_id": "read-only-vs-mutating-tools",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Model Context Protocol Tool Definitions and Annotations",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__read-only-vs-mutating-tools__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__routing-workflow-pattern__2026-12-26",
+      "concept_id": "routing-workflow-pattern",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Intent Routing Workflow in Agentic Systems",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__routing-workflow-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__stop-conditions-and-budgets__2026-12-25",
+      "concept_id": "stop-conditions-and-budgets",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Controlling Autonomous Agent Loops with Stop Conditions and Step Budgets",
+      "published_on": "2026-12-25",
+      "path": "lessons/agentic-ai/agentic-ai__stop-conditions-and-budgets__2026-12-25.json"
+    },
+    {
+      "id": "agentic-ai__structured-outputs__2026-12-25",
+      "concept_id": "structured-outputs",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Structured Outputs and JSON Schema Enforcement",
+      "published_on": "2026-12-25",
+      "path": "lessons/agentic-ai/agentic-ai__structured-outputs__2026-12-25.json"
+    },
+    {
+      "id": "agentic-ai__system-prompt-design__2026-12-26",
+      "concept_id": "system-prompt-design",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Prompt Engineering, Message Roles, and the Responses API",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__workflow-vs-agent__2026-12-25",
+      "concept_id": "workflow-vs-agent",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Workflows vs. Autonomous Agents in Agentic Systems",
+      "published_on": "2026-12-25",
+      "path": "lessons/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.json"
+    }
+  ]
+}

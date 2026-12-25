@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__evaluator-optimizer-pattern__2026-12-26",
+  "concept_id": "evaluator-optimizer-pattern",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "The Evaluator-Optimizer Loop",
+  "what": "The evaluator-optimizer workflow is an agentic pattern where one LLM call generates a response while another LLM call provides evaluation and feedback in an iterative loop. This process continues until a stopping condition is met or a satisfactory result is produced.\n\nThis pattern is analogous to the iterative writing process a human writer goes through when producing a polished document. It relies heavily on having clear evaluation criteria and leveraging the ability of an LLM to provide useful critiques of generated outputs.\n\nTwo clear indicators that this pattern is a good fit are: first, that LLM responses can be demonstrably improved when feedback is clearly articulated; and second, that the LLM is capable of providing that feedback effectively.",
+  "why": "In production AI architectures, this pattern trades additional latency and token cost for significantly higher output accuracy and quality. It is especially useful when dealing with complex generation tasks where a single-pass prompt is insufficient to capture all constraints or nuances. For data engineers and architects designing multi-step pipelines, understanding this loop helps determine when to introduce multi-turn refinement instead of relying entirely on monolithic LLM prompts.",
+  "example": "-- Conceptual illustration of an Evaluator-Optimizer loop tracking iterations\nSELECT \n    generation_id,\n    iteration_number,\n    generated_text,\n    evaluator_feedback,\n    CASE \n        WHEN evaluator_feedback LIKE '%APPROVED%' THEN true \n        ELSE false \n    END AS is_optimized\nFROM llm_optimization_logs\nWHERE iteration_number <= 5;",
+  "when_not_to_use": "Do not use the evaluator-optimizer pattern when tasks are simple, latency-sensitive, or can be handled sufficiently by single LLM calls with basic retrieval and in-context examples. Adding this iterative loop increases cost, token consumption, and execution time, so it should only be introduced when the complexity is warranted by a measurable improvement in task performance.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; implemented via custom orchestration logic or Azure AI Foundry model APIs.",
+    "aws": "Not cloud-specific; implemented via custom application code using AWS Bedrock or Strands Agents SDK by AWS."
+  },
+  "deeper": "The evaluator-optimizer pattern works best when clear evaluation criteria exist and iterative refinement adds measurable value. A failure mode of this pattern includes infinite or unproductive loops if the evaluator LLM provides vague, contradictory, or overly strict feedback that the generator cannot resolve. Careful tuning of the prompt instructions for both the generator and the evaluator is required to ensure convergence. Additionally, developers must establish hard stopping conditions, such as a maximum number of iteration turns, to maintain control over latency and costs.",
+  "quiz": [
+    {
+      "question": "What are the two core roles in an evaluator-optimizer workflow?",
+      "options": [
+        "A router and a classifier",
+        "An orchestrator and a worker",
+        "A generator and an evaluator",
+        "A retriever and a vector database"
+      ],
+      "answer_index": 2,
+      "explanation": "The evaluator-optimizer workflow consists of one LLM call that generates a response and another LLM call that provides evaluation and feedback in a loop."
+    },
+    {
+      "question": "When is an evaluator-optimizer workflow particularly effective?",
+      "options": [
+        "When there are clear evaluation criteria and iterative refinement provides measurable value",
+        "When you need to execute tasks simultaneously with zero feedback",
+        "When you want to completely eliminate LLM latency and cost",
+        "When tasks are completely unstructured and lack any success criteria"
+      ],
+      "answer_index": 0,
+      "explanation": "The pattern is most effective when clear evaluation criteria are present and LLM responses are demonstrably improved through articulated feedback."
+    },
+    {
+      "question": "What trade-off is typically introduced by using agentic workflows like the evaluator-optimizer loop?",
+      "options": [
+        "Lower accuracy for higher speed",
+        "Higher latency and cost for better task performance",
+        "Zero API calls and instant execution",
+        "Loss of all tool integration capabilities"
+      ],
+      "answer_index": 1,
+      "explanation": "Agentic systems and multi-step workflows like evaluator-optimizer often trade off latency and cost for better task performance and accuracy."
+    }
+  ],
+  "source_urls": [
+    "https://www.anthropic.com/engineering/building-effective-agents"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__routing-workflow-pattern__2026-12-26",
+  "concept_id": "routing-workflow-pattern",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Intent Routing Workflow in Agentic Systems",
+  "what": "Routing is an agentic workflow pattern that classifies an incoming input and directs it to a specialized follow-up task. Rather than attempting to handle all possible user requests with a single general-purpose prompt or model setup, routing establishes predefined code paths tailored to distinct categories.\n\nThe classification step can be performed either by an LLM or by a more traditional classification algorithm or model. Once categorized, the input is handed off to specialized downstream processes, prompts, or tools designed specifically for that domain.",
+  "why": "Routing is critical for production AI systems because it enforces separation of concerns. In monolithic setups, attempting to optimize a single prompt for one type of input often degrades performance on other types of inputs. Routing eliminates this compromise by allowing developers to build specialized prompts tailored to specific inputs.\n\nAdditionally, routing enables cost and latency optimization across model tiers. Common or straightforward tasks can be routed to smaller, cost-efficient models (such as Claude Haiku 4.5), while complex or unusual tasks are routed to higher-capability models (such as Claude Sonnet 4.5).",
+  "example": "In a data pipeline processing incoming customer inquiries, a PySpark job can apply a classification step to route records to distinct downstream handlers based on intent, avoiding a one-size-fits-all model call:\n\n```python\nfrom pyspark.sql import functions as F\n\n# Assume incoming dataframe with raw customer queries\ndf = spark.createDataFrame([\n    (\"1\", \"Where is my order? Need a refund.\"),\n    (\"2\", \"How do I configure the API client?\")\n], [\"id\", \"query\"])\n\n# Step 1: Classification step (can use an LLM or traditional classifier)\n# Maps query to distinct routing categories: 'refund_request' vs 'tech_support'\ndef classify_intent(query_text: str) -> str:\n    # Classification logic returning category\n    return \"refund_request\" if \"refund\" in query_text.lower() else \"tech_support\"\n\nclassify_udf = F.udf(classify_intent)\nrouted_df = df.withColumn(\"route\", classify_udf(F.col(\"query\")))\n\n# Step 2: Separate downstream processing paths based on classification\n# Refund requests get routed to transaction tools; technical queries route to docs\nrefunds_df = routed_df.filter(F.col(\"route\") == \"refund_request\") \\\n    .withColumn(\"model_target\", F.lit(\"claude-haiku-4.5\")) \\\n    .withColumn(\"prompt_template\", F.lit(\"refund_processing_prompt\"))\n\ntech_support_df = routed_df.filter(F.col(\"route\") == \"tech_support\") \\\n    .withColumn(\"model_target\", F.lit(\"claude-sonnet-4.5\")) \\\n    .withColumn(\"prompt_template\", F.lit(\"technical_support_prompt\"))\n```",
+  "when_not_to_use": "Do not use routing if the task cannot be accurately classified, as routing failures misdirect inputs to incorrect downstream tools. It is also unnecessary when tasks do not have distinct categories requiring separate handling. When a single LLM call optimized with retrieval and in-context examples can achieve the desired accuracy, adding a routing workflow introduces unnecessary operational complexity, cost, and latency.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific in the source text; orchestrated via predefined code paths and LLM API calls rather than vendor-specific routing services.",
+    "aws": "The source identifies Strands Agents SDK by AWS as a framework for implementing agentic systems and workflows, though patterns can also be implemented directly using underlying model APIs."
+  },
+  "deeper": "Routing belongs to the category of 'workflows' rather than autonomous 'agents'. In the source's terminology, workflows orchestrate LLMs and tools through fixed, predefined code paths, whereas agents dynamically determine their own process and tool usage in loops. \n\nThe principal failure mode in a routing workflow occurs at the classification layer: if an LLM or classifier miscategorizes an input, the downstream specialized prompt and tools will operate on mismatched context, leading to degraded results. Developers should consider implementing direct LLM API calls for routing before adopting higher-level frameworks (such as Claude Agent SDK or Strands Agents SDK by AWS), as excessive framework abstractions can obscure prompts and responses, making pipeline errors difficult to debug.",
+  "quiz": [
+    {
+      "question": "According to the source, why might optimizing a single prompt for all types of inputs be problematic?",
+      "options": [
+        "Single prompts exceed the context window limits of large language models.",
+        "Optimizing for one kind of input can hurt performance on other inputs.",
+        "Autonomous agents cannot parse prompts that handle multiple categories.",
+        "Single prompts prevent the use of traditional classification algorithms."
+      ],
+      "answer_index": 1,
+      "explanation": "The source explicitly states that without routing, optimizing a prompt for one kind of input can hurt performance on other inputs, making separation of concerns advantageous."
+    },
+    {
+      "question": "What mechanisms does the source state can be used to handle classification in a routing workflow?",
+      "options": [
+        "Only specialized autonomous agents running in sandboxed environments",
+        "Only drag-and-drop workflow tools like Rivet and Vellum",
+        "Either an LLM or a more traditional classification model/algorithm",
+        "Strictly programmatic regex-based string matching gates"
+      ],
+      "answer_index": 2,
+      "explanation": "The source notes that routing works well where classification can be handled accurately, 'either by an LLM or a more traditional classification model/algorithm.'"
+    },
+    {
+      "question": "How does the source distinguish a 'workflow' like routing from an 'agent'?",
+      "options": [
+        "Workflows run via drag-and-drop tools, while agents only run in Python.",
+        "Workflows use tools, while agents do not use any external tools or memory.",
+        "Workflows follow predefined code paths, while agents dynamically direct their own processes and tool usage.",
+        "Workflows always cost more and have higher latency than autonomous agents."
+      ],
+      "answer_index": 2,
+      "explanation": "The source defines workflows as systems where LLMs and tools are orchestrated through predefined code paths, whereas agents dynamically direct their own processes and tool usage."
+    }
+  ],
+  "source_urls": [
+    "https://www.anthropic.com/engineering/building-effective-agents"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}

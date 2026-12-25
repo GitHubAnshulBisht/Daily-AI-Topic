@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__orchestrator-workers-pattern__2026-12-26",
+  "concept_id": "orchestrator-workers-pattern",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Orchestrator-Workers Pattern",
+  "what": "In the orchestrator-workers workflow, a central LLM dynamically breaks down complex tasks, delegates them to worker LLMs, and synthesizes their results. Unlike parallelization workflows where subtasks are pre-defined, the orchestrator-workers pattern features higher flexibility where subtasks aren't pre-defined, but determined dynamically by the orchestrator based on the specific input.\n\nThis pattern is topographically similar to parallelization, but its defining characteristic is dynamic task generation. For instance, in coding products or complex search tasks, the number of files that need to be changed or sources to be gathered cannot be predicted beforehand and depend entirely on the task description.",
+  "why": "Production data and AI architectures often face unpredictable multi-step workloads that cannot be handled by static code paths or standard parallel execution. The orchestrator-workers pattern allows engineering systems to handle tasks where the required subtasks cannot be predicted in advance, making it ideal for dynamic operations like complex multi-file code modifications or multi-source information gathering.",
+  "example": "-- Conceptual illustration of delegating tasks from an orchestrator result set in SQL\nWITH orchestrator_breakdown AS (\n    SELECT 'task_1' AS worker_id, 'Analyze schema constraints' AS subtask\n    UNION ALL\n    SELECT 'task_2' AS worker_id, 'Validate dataset partitions' AS subtask\n)\nSELECT worker_id, subtask FROM orchestrator_breakdown;",
+  "when_not_to_use": "Simpler approaches like prompt chaining or standard parallelization are better when tasks can be cleanly decomposed into fixed, predictable subtasks without needing dynamic runtime evaluation.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; implemented via LLM orchestration logic invoking APIs.",
+    "aws": "Not cloud-specific; implemented via LLM orchestration logic invoking APIs, or using Strands Agents SDK by AWS."
+  },
+  "deeper": "The orchestrator-workers workflow relies on a central model maintaining control over task breakdown and result synthesis. Edge cases include handling conflicting outputs from dynamic workers, managing token budgets across multiple delegation steps, and preventing infinite expansion of subtasks by setting strict stopping conditions or iteration limits.",
+  "quiz": [
+    {
+      "question": "What is the key difference between parallelization and the orchestrator-workers workflow?",
+      "options": [
+        "Orchestrator-workers uses pre-defined subtasks.",
+        "Parallelization dynamically determines subtasks based on input.",
+        "Orchestrator-workers dynamically determines subtasks based on the input, whereas parallelization uses pre-defined subtasks.",
+        "Parallelization uses multiple central LLMs instead of workers."
+      ],
+      "answer_index": 2,
+      "explanation": "The key difference is flexibility: in orchestrator-workers, subtasks aren't pre-defined but determined by the orchestrator based on the specific input."
+    },
+    {
+      "question": "When is the orchestrator-workers workflow well-suited for a task?",
+      "options": [
+        "When the task can be easily broken down into fixed, static steps.",
+        "When you cannot predict the subtasks needed in advance, such as coding tasks requiring changes across an unknown number of files.",
+        "When no LLM evaluation or synthesis is required.",
+        "When routing queries to smaller models."
+      ],
+      "answer_index": 1,
+      "explanation": "It is well-suited for complex tasks where you can't predict the subtasks needed, such as coding tasks where the number of changed files depends on the task."
+    },
+    {
+      "question": "What role does the central LLM play in this pattern?",
+      "options": [
+        "It only translates final outputs into different languages.",
+        "It dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.",
+        "It acts solely as a static classifier for routing.",
+        "It evaluates model guardrails without calling tools."
+      ],
+      "answer_index": 1,
+      "explanation": "A central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results."
+    }
+  ],
+  "source_urls": [
+    "https://www.anthropic.com/engineering/building-effective-agents"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}

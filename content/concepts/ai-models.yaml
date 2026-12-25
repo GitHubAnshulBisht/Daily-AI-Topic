@@ -1,0 +1,325 @@
+track: ai-models
+version: "1.0"
+concepts:
+  # Tier 1: Transformer Architecture & Scaling (1-25)
+  - id: self-attention-mechanism
+    track: ai-models
+    name: Scaled Dot-Product and Multi-Head Self-Attention
+    aliases: [transformer attention, qkv attention]
+    level: foundational
+    prerequisites: []
+    source_urls: [https://arxiv.org/abs/1706.03762]
+
+  - id: positional-encodings-rope-alibi
+    track: ai-models
+    name: Positional Encodings (Sinusoidal, RoPE, ALiBi)
+    aliases: [rotary position embedding, relative position]
+    level: intermediate
+    prerequisites: [self-attention-mechanism]
+    source_urls: [https://arxiv.org/abs/2104.09864]
+
+  - id: encoder-decoder-vs-decoder-only
+    track: ai-models
+    name: Encoder-Only, Encoder-Decoder, and Decoder-Only Models
+    aliases: [bert vs t5 vs gpt]
+    level: foundational
+    prerequisites: [self-attention-mechanism]
+    source_urls: [https://huggingface.co/learn/llm-course/chapter1/4]
+
+  - id: pretraining-causal-lm-objective
+    track: ai-models
+    name: Causal Language Modeling Pretraining Objective
+    aliases: [cross-entropy next-token loss]
+    level: foundational
+    prerequisites: [encoder-decoder-vs-decoder-only]
+    source_urls: [https://huggingface.co/docs/transformers/llm_tutorial]
+
+  - id: normalization-layernorm-rmsnorm
+    track: ai-models
+    name: Pre-Norm vs. Post-Norm, LayerNorm, and RMSNorm
+    aliases: [residual stream normalization]
+    level: intermediate
+    prerequisites: [self-attention-mechanism]
+    source_urls: [https://arxiv.org/abs/1910.07467]
+
+  - id: activation-functions-swiglu-gelu
+    track: ai-models
+    name: Feed-Forward Networks (GELU and SwiGLU)
+    aliases: [gated linear units, ffn]
+    level: intermediate
+    prerequisites: [self-attention-mechanism]
+    source_urls: [https://arxiv.org/abs/2002.05202]
+
+  - id: multi-query-and-grouped-query-attention
+    track: ai-models
+    name: Multi-Query (MQA) and Grouped-Query Attention (GQA)
+    aliases: [kv cache reduction attention]
+    level: intermediate
+    prerequisites: [self-attention-mechanism]
+    source_urls: [https://arxiv.org/abs/2305.13245]
+
+  - id: multi-head-latent-attention
+    track: ai-models
+    name: Multi-Head Latent Attention (MLA)
+    aliases: [low-rank kv compression]
+    level: advanced
+    prerequisites: [multi-query-and-grouped-query-attention]
+    source_urls: [https://arxiv.org/abs/2405.04434]
+
+  - id: flashattention-io-aware-tiling
+    track: ai-models
+    name: FlashAttention and IO-Aware Exact Attention
+    aliases: [sram tiling, hbm bandwidth optimization]
+    level: intermediate
+    prerequisites: [self-attention-mechanism]
+    source_urls: [https://arxiv.org/abs/2205.14135]
+
+  - id: sliding-window-and-sparse-attention
+    track: ai-models
+    name: Sliding Window and Sparse Attention
+    aliases: [local-global attention, longformer]
+    level: intermediate
+    prerequisites: [self-attention-mechanism]
+    source_urls: [https://arxiv.org/abs/2004.05150]
+
+  - id: ring-attention-and-context-parallelism
+    track: ai-models
+    name: Ring Attention and Sequence Parallelism
+    aliases: [million-token training]
+    level: advanced
+    prerequisites: [flashattention-io-aware-tiling, positional-encodings-rope-alibi]
+    source_urls: [https://arxiv.org/abs/2310.01889]
+
+  - id: chinchilla-scaling-laws
+    track: ai-models
+    name: Kaplan and Chinchilla Compute-Optimal Scaling Laws
+    aliases: [tokens-to-parameters ratio]
+    level: intermediate
+    prerequisites: [pretraining-causal-lm-objective]
+    source_urls: [https://arxiv.org/abs/2203.15556]
+
+  - id: inference-optimal-overtraining
+    track: ai-models
+    name: Inference-Optimal Overtraining (Llama-3 Regime)
+    aliases: [small model overtraining]
+    level: intermediate
+    prerequisites: [chinchilla-scaling-laws]
+    source_urls: [https://arxiv.org/abs/2407.21783]
+
+  - id: mixture-of-experts-moe
+    track: ai-models
+    name: Sparse Mixture of Experts (MoE) Routing
+    aliases: [top-k router, active vs total parameters]
+    level: intermediate
+    prerequisites: [activation-functions-swiglu-gelu]
+    source_urls: [https://huggingface.co/blog/moe]
+
+  - id: moe-load-balancing-and-capacity
+    track: ai-models
+    name: MoE Load Balancing and Expert Capacity Factor
+    aliases: [auxiliary-loss-free balancing, token dropping]
+    level: advanced
+    prerequisites: [mixture-of-experts-moe]
+    source_urls: [https://arxiv.org/abs/2408.15664]
+
+  - id: state-space-models-mamba
+    track: ai-models
+    name: State Space Models (Mamba) and Linear-Time Sequence Modeling
+    aliases: [selective ssm, hybrid attention-ssm]
+    level: advanced
+    prerequisites: [self-attention-mechanism]
+    source_urls: [https://arxiv.org/abs/2312.00752]
+
+  - id: reasoning-models-rl-verifiable-rewards
+    track: ai-models
+    name: Reasoning Models Trained with RL on Verifiable Rewards
+    aliases: [rlvr, test-time thinking models]
+    level: intermediate
+    prerequisites: [pretraining-causal-lm-objective]
+    source_urls: [https://arxiv.org/abs/2501.12948]
+
+  - id: grpo-group-relative-policy-optimization
+    track: ai-models
+    name: Group Relative Policy Optimization (GRPO)
+    aliases: [critic-free rl for llms]
+    level: advanced
+    prerequisites: [reasoning-models-rl-verifiable-rewards]
+    source_urls: [https://arxiv.org/abs/2402.03300]
+
+  - id: vision-transformers-vit
+    track: ai-models
+    name: Vision Transformers (ViT) and Patch Embeddings
+    aliases: [image patches, multimodal encoders]
+    level: foundational
+    prerequisites: [self-attention-mechanism]
+    source_urls: [https://arxiv.org/abs/2010.11929]
+
+  - id: contrastive-vlms-clip-siglip
+    track: ai-models
+    name: Contrastive Vision-Language Models (CLIP & SigLIP)
+    aliases: [dual-encoder image-text alignment]
+    level: intermediate
+    prerequisites: [vision-transformers-vit]
+    source_urls: [https://arxiv.org/abs/2103.00020]
+
+  # Tier 2: Training, Post-Training & Compression (21-45)
+  - id: mixed-precision-bf16-fp8
+    track: ai-models
+    name: Mixed-Precision Training and Inference (BF16, FP16, FP8)
+    aliases: [bfloat16, fp8 tensor cores]
+    level: intermediate
+    prerequisites: [pretraining-causal-lm-objective]
+    source_urls: [https://huggingface.co/docs/transformers/perf_train_gpu_one]
+
+  - id: distributed-training-dp-tp-pp-fsdp
+    track: ai-models
+    name: Distributed Parallelism (Data, Tensor, Pipeline, FSDP/ZeRO)
+    aliases: [3d parallelism, zero redundancy optimizer]
+    level: advanced
+    prerequisites: [mixed-precision-bf16-fp8]
+    source_urls: [https://huggingface.co/docs/transformers/perf_train_gpu_many]
+
+  - id: gradient-checkpointing-activation-recompute
+    track: ai-models
+    name: Gradient Checkpointing (Activation Recomputation)
+    aliases: [memory-compute tradeoff]
+    level: intermediate
+    prerequisites: [mixed-precision-bf16-fp8]
+    source_urls: [https://huggingface.co/docs/transformers/perf_train_gpu_one]
+
+  - id: post-training-quantization-gptq-awq
+    track: ai-models
+    name: Post-Training Quantization (INT8, INT4, GPTQ, AWQ)
+    aliases: [weight-only quantization, activation-aware]
+    level: intermediate
+    prerequisites: [mixed-precision-bf16-fp8]
+    source_urls: [https://huggingface.co/docs/transformers/quantization/overview]
+
+  - id: quantization-aware-training-qat
+    track: ai-models
+    name: Quantization-Aware Training (QAT)
+    aliases: [straight-through estimator quantization]
+    level: advanced
+    prerequisites: [post-training-quantization-gptq-awq]
+    source_urls: [https://huggingface.co/docs/transformers/quantization/overview]
+
+  - id: gguf-and-on-device-quantization
+    track: ai-models
+    name: GGUF, K-Quants, and On-Device CPU/NPU Inference
+    aliases: [llama.cpp, edge llm inference]
+    level: intermediate
+    prerequisites: [post-training-quantization-gptq-awq]
+    source_urls: [https://huggingface.co/docs/hub/gguf]
+
+  - id: continuous-batching-and-pagedattention
+    track: ai-models
+    name: Continuous Batching and PagedAttention
+    aliases: [vllm, iteration-level scheduling]
+    level: intermediate
+    prerequisites: [multi-query-and-grouped-query-attention]
+    source_urls: [https://arxiv.org/abs/2309.06180]
+
+  - id: prefill-vs-decode-disaggregation
+    track: ai-models
+    name: Prefill vs. Decode Phases and Disaggregated Serving
+    aliases: [compute-bound vs memory-bandwidth-bound]
+    level: advanced
+    prerequisites: [continuous-batching-and-pagedattention]
+    source_urls: [https://arxiv.org/abs/2401.09670]
+
+  - id: speculative-and-medusa-decoding
+    track: ai-models
+    name: Speculative Decoding and Multi-Token Prediction
+    aliases: [eagle, medusa heads]
+    level: advanced
+    prerequisites: [prefill-vs-decode-disaggregation]
+    source_urls: [https://arxiv.org/abs/2401.10774]
+
+  - id: model-merging-slerp-ties-dare
+    track: ai-models
+    name: Model Merging (SLERP, TIES, DARE)
+    aliases: [weight-space merging]
+    level: advanced
+    prerequisites: [encoder-decoder-vs-decoder-only]
+    source_urls: [https://huggingface.co/blog/mlabonne/merge-models]
+
+  # Tier 3: Open-Weight Ecosystems, Benchmarks & Selection (31-50)
+  - id: open-weights-vs-proprietary-models
+    track: ai-models
+    name: Open-Weight vs. Proprietary Frontier Models
+    aliases: [tco, privacy, latency tradeoffs]
+    level: foundational
+    prerequisites: [encoder-decoder-vs-decoder-only]
+    source_urls: [https://huggingface.co/docs/hub/models-the-hub]
+
+  - id: model-cards-and-licensing
+    track: ai-models
+    name: Model Cards and Open-Weight Licenses (Apache 2.0, Llama, Gemma)
+    aliases: [commercial use restrictions]
+    level: foundational
+    prerequisites: [open-weights-vs-proprietary-models]
+    source_urls: [https://huggingface.co/docs/hub/model-cards]
+
+  - id: small-language-models-slms
+    track: ai-models
+    name: Small Language Models (SLMs) for Edge and High-Throughput ETL
+    aliases: [phi, gemma, qwen-mini]
+    level: foundational
+    prerequisites: [inference-optimal-overtraining]
+    source_urls: [https://huggingface.co/docs/hub/models-the-hub]
+
+  - id: embedding-model-architectures-mteb
+    track: ai-models
+    name: Text Embedding Model Architectures and MTEB Benchmarks
+    aliases: [bidirectional vs causal embedders]
+    level: intermediate
+    prerequisites: [encoder-decoder-vs-decoder-only]
+    source_urls: [https://huggingface.co/blog/mteb]
+
+  - id: cross-encoder-reranker-models
+    track: ai-models
+    name: Cross-Encoder Reranker Model Architectures
+    aliases: [bge-reranker, cohere rerank]
+    level: intermediate
+    prerequisites: [embedding-model-architectures-mteb]
+    source_urls: [https://huggingface.co/docs/transformers/tasks/sequence_classification]
+
+  - id: late-interaction-models-colbert
+    track: ai-models
+    name: Late Interaction Retrieval Models (ColBERT & MaxSim)
+    aliases: [multi-vector retrieval]
+    level: advanced
+    prerequisites: [embedding-model-architectures-mteb]
+    source_urls: [https://arxiv.org/abs/2004.12832]
+
+  - id: benchmark-contamination-and-saturation
+    track: ai-models
+    name: Benchmark Contamination, Saturation, and Arena Evals
+    aliases: [mmlu, gpqa, chatbot arena]
+    level: intermediate
+    prerequisites: [open-weights-vs-proprietary-models]
+    source_urls: [https://arxiv.org/abs/2403.04132]
+
+  - id: mechanistic-interpretability-sae
+    track: ai-models
+    name: Mechanistic Interpretability and Sparse Autoencoders (SAEs)
+    aliases: [monosemantic features, circuit tracing]
+    level: advanced
+    prerequisites: [self-attention-mechanism]
+    source_urls: [https://www.anthropic.com/research/mapping-mind-language-model]
+
+  - id: safety-tuning-and-refusal-ablation
+    track: ai-models
+    name: Safety Fine-Tuning, Constitutional AI, and Robustness
+    aliases: [rl-aif, helpful-harmless]
+    level: intermediate
+    prerequisites: [pretraining-causal-lm-objective]
+    source_urls: [https://arxiv.org/abs/2212.08073]
+
+  - id: model-routing-and-latency-slas
+    track: ai-models
+    name: Selecting Models by TTFT, TPOT, Context, and Cost
+    aliases: [throughput vs interactivity]
+    level: intermediate
+    prerequisites: [prefill-vs-decode-disaggregation, open-weights-vs-proprietary-models]
+    source_urls: [https://ai.google.dev/gemini-api/docs/models]

@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__parallelization-pattern__2026-12-26",
+  "concept_id": "parallelization-pattern",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Sectioning and Voting Parallelization in Agentic Systems",
+  "what": "Parallelization is an agentic workflow where large language models (LLMs) work simultaneously on a task, and their outputs are aggregated programmatically. This pattern manifests in two key variations: sectioning and voting. Sectioning involves breaking a task into independent subtasks that run in parallel, such as deploying one model instance to handle user queries while another screens them for inappropriate content or requests. Voting involves running the same task multiple times to get diverse outputs, which is particularly useful when multiple perspectives or attempts are needed for higher confidence results.",
+  "why": "In production AI and data engineering, parallelization is effective when divided subtasks can be processed concurrently for speed, or when multiple perspectives or attempts are necessary for higher confidence results. For complex tasks with multiple considerations, LLMs generally perform better when each consideration is handled by a separate LLM call. This allows focused attention on each specific aspect rather than burdening a single prompt with conflicting objectives.",
+  "example": "To implement voting parallelization for code vulnerability review, you can execute multiple concurrent LLM calls against the same code snippet using diverse prompts or model instances, and then programmatically aggregate the flags:\n\n```python\nimport concurrent.futures\n\ndef review_code(prompt_variant, code_snippet):\n    # Simulate calling the LLM API with an augmented capability\n    response = call_llm_api(prompt=prompt_variant, content=code_snippet)\n    return response.find_vulnerabilities()\n\nprompt_variants = [\n    \"Review for SQL injection and XSS: \",\n    \"Review for authorization and memory safety issues: \",\n    \"Review for insecure cryptographic practices: \"\n]\n\ncode_to_review = \"SELECT * FROM users WHERE id = '\" + user_input + \"'\"\n\nwith concurrent.futures.ThreadPoolExecutor() as executor:\n    futures = [executor.submit(review_code, p, code_to_review) for p in prompt_variants]\n    results = [f.result() for f in concurrent.futures.as_completed(futures)]\n\n# Programmatically aggregate flags\nflagged_issues = [issue for result in results for issue in result]\nprint(f\"Total vulnerability flags raised: {len(flagged_issues)}\")\n```",
+  "when_not_to_use": "Parallelization trades off latency and cost for better task performance. If your use case can be adequately handled by optimizing a single LLM call with retrieval and in-context examples, or if task steps are strictly dependent sequentially (where each step requires the output of the previous one), simpler workflows like prompt chaining should be used instead.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; can be orchestrated using Azure Databricks with PySpark worker threads, Azure Functions, or Azure Container Apps invoking LLM endpoints.",
+    "aws": "Not cloud-specific; can be orchestrated using AWS Lambda, Amazon ECS, or AWS Step Functions to trigger parallel model inference calls and aggregate results programmatically."
+  },
+  "deeper": "Parallelization takes two primary forms: sectioning and voting. Sectioning splits a problem into distinct parts handled by separate instances, which performs significantly better than forcing a single LLM call to handle mixed responsibilities (such as core responses combined with guardrail screening). Voting runs identical or varied prompts multiple times to balance false positives and false negatives—for example, evaluating whether content is inappropriate by testing against different vote thresholds. While parallelization increases infrastructure concurrency, developers must account for increased API costs and latency overhead from managing multiple simultaneous completions.",
+  "quiz": [
+    {
+      "question": "What are the two key variations of the parallelization workflow?",
+      "options": [
+        "Prompt chaining and routing",
+        "Sectioning and voting",
+        "Orchestrator and workers",
+        "Evaluator and optimizer"
+      ],
+      "answer_index": 1,
+      "explanation": "Parallelization manifests in two key variations: sectioning (breaking a task into independent subtasks run in parallel) and voting (running the same task multiple times to get diverse outputs)."
+    },
+    {
+      "question": "When should you choose the sectioning variation of parallelization?",
+      "options": [
+        "When you need an LLM to dynamically generate subtasks based on environment feedback",
+        "When implementing guardrails where one model handles user queries and another screens for inappropriate content",
+        "When you require an iterative refinement loop with a separate evaluator LLM",
+        "When the task requires strict sequential execution of dependent steps"
+      ],
+      "answer_index": 1,
+      "explanation": "Sectioning is ideal for tasks like implementing guardrails where separate model instances process user queries and screen for inappropriate content simultaneously, performing better than a single call."
+    },
+    {
+      "question": "What trade-off is typically introduced when utilizing agentic workflows like parallelization?",
+      "options": [
+        "Lower task performance for reduced cost",
+        "Increased latency and cost for better task performance",
+        "Decreased accuracy for faster execution speed",
+        "Elimination of all API operational overhead"
+      ],
+      "answer_index": 1,
+      "explanation": "Agentic systems and workflows often trade latency and cost for better task performance, requiring developers to evaluate when this trade-off makes sense."
+    }
+  ],
+  "source_urls": [
+    "https://www.anthropic.com/engineering/building-effective-agents"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}

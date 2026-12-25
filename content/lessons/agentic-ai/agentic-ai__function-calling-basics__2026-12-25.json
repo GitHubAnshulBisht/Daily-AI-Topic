@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__function-calling-basics__2026-12-25",
+  "concept_id": "function-calling-basics",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Function Calling and Tool Use Fundamentals",
+  "what": "Function calling (also referred to as tool calling) allows language models to connect to external systems and access functionality or data outside of their training data. When given tools alongside a user prompt, a model can decide to respond with a tool call rather than a standard text completion if external actions or data are required to satisfy the instructions.\n\nTools fall into distinct categories: function tools (which are formally defined using a JSON schema), custom tools (which accept and return free-form text), and platform built-in tools (such as web search, code interpreter, and MCP server connections). When a model invokes a tool, your application executes the corresponding logic using the model's generated parameters and returns the output—structured JSON, plain text, images, or file contents—tagged with a matching call identifier.\n\nThe overall tool calling lifecycle runs as a multi-step conversation: (1) send a request to the model with tool definitions, (2) receive a tool call from the model, (3) execute application-side code with the provided arguments, (4) send the tool output back to the model, and (5) receive the final response or subsequent tool calls.",
+  "why": "In production architectures, models cannot natively access real-time system state, execute transactions, or retrieve dynamic customer data. Tool calling enables models to perform actions like querying current weather, retrieving account details for a specific user ID, or issuing order refunds, while leaving the execution and safety boundaries entirely within the host application.\n\nExplicit tool interfaces also allow engineers to decouple orchestration from model reasoning. By enforcing strict schemas and inspecting model-requested calls before running them, teams maintain full deterministic control over API calls, timeouts, and rate limits rather than relying on unstructured text output parsing.",
+  "example": "Below is an example of defining a function tool using a JSON schema with strict validation enabled:\n\n```python\n# Define callable function tool schema\ntools = [\n    {\n        \"type\": \"function\",\n        \"name\": \"get_horoscope\",\n        \"strict\": True,\n        \"description\": \"Get today's horoscope for an astrological sign.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"sign\": {\n                    \"type\": \"string\",\n                    \"description\": \"The astrological sign to look up.\"\n                }\n            },\n            \"required\": [\"sign\"],\n            \"additionalProperties\": False\n        }\n    }\n]\n```",
+  "when_not_to_use": "Do not continue the tool execution loop if the task reaches its configured deadline or maximum function call count, if the model explicitly refuses the request, or if the model's response is incomplete. Furthermore, for workflows with vast tool libraries, avoid loading all definitions upfront; instead, utilize tool search (supported on gpt-5.4 and later) to dynamically defer and load tools only when requested by the model.",
+  "azure_aws_mapping": {
+    "azure": "Workload identity federation and enterprise access controls connect OpenAI integrations with Microsoft Azure environments.",
+    "aws": "Supported through cloud provider integrations such as Amazon Bedrock and Bedrock Managed Agents, alongside AWS workload identity federation."
+  },
+  "deeper": "Model compatibility and API selection dictate how tool calling must be implemented. Models like GPT-6 Astra and GPT-6.1 Sol require the Responses API for tool calling, whereas older endpoints like Chat Completions support models such as GPT-5.6 Terra with reasoning disabled. For high-scale architectures with numerous functions or heavy JSON schemas, applications on gpt-5.4 or later can adopt `tool_search` to defer loading rarely accessed definitions until required.\n\nWhen managing the multi-turn execution loop, applications must implement defensive runtime guardrails: set an overarching deadline, count each requested call before executing it, and allocate timeouts per call within the remaining overall budget. In the Responses API, the `max_tool_calls` parameter constrains built-in tool calls within a single response, but host applications are strictly responsible for enforcing invocation limits for custom functions across conversation turns.",
+  "quiz": [
+    {
+      "question": "Which models require the Responses API for tool calling according to the documentation?",
+      "options": [
+        "GPT-5.6 Terra with reasoning disabled",
+        "GPT-6 Astra and GPT-6.1 Sol",
+        "Only gpt-5.4 and earlier versions",
+        "All models across both Chat Completions and Responses API"
+      ],
+      "answer_index": 1,
+      "explanation": "The documentation states that GPT-6 Astra and GPT-6.1 Sol require the Responses API for tool calling."
+    },
+    {
+      "question": "What is the structural difference between function tools and custom tools?",
+      "options": [
+        "Function tools run in server sandboxes; custom tools run in client browser extensions.",
+        "Function tools are defined by a JSON schema; custom tools work with free-form text inputs and outputs.",
+        "Function tools are built-in platform tools; custom tools are exclusively MCP servers.",
+        "Function tools only accept binary inputs; custom tools only accept image contents."
+      ],
+      "answer_index": 1,
+      "explanation": "Function tools are defined by a JSON schema allowing structured parameter passing, while custom tools work with free-form text inputs and outputs."
+    },
+    {
+      "question": "How are execution boundaries enforced between built-in tools and custom functions in the Responses API?",
+      "options": [
+        "max_tool_calls limits built-in tool calls in one response, while the application enforces limits for custom functions across turns.",
+        "The model automatically halts all execution after three calls regardless of tool type.",
+        "Custom functions are bounded by max_tool_calls while built-in tools have no limits.",
+        "The Responses API sandbox rejects any request that contains more than one tool call per turn."
+      ],
+      "answer_index": 0,
+      "explanation": "In the Responses API, `max_tool_calls` limits built-in tool calls within a single response, whereas the client application must track and enforce limits for custom functions across turns."
+    }
+  ],
+  "source_urls": [
+    "https://platform.openai.com/docs/guides/function-calling"
+  ],
+  "published_on": "2026-12-25",
+  "version": "1.0"
+}

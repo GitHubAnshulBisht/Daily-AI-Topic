@@ -1,0 +1,153 @@
+version: "1.0"
+
+# Only domains listed here may be fetched by the pipeline.
+allowed_domains:
+  - anthropic.com
+  - www.anthropic.com
+  - docs.anthropic.com
+  - platform.claude.com
+  - ai.google.dev
+  - aistudio.google.com
+  - blog.google
+  - developers.googleblog.com
+  - platform.openai.com
+  - developers.openai.com
+  - openai.com
+  - openai.github.io
+  - modelcontextprotocol.io
+  - a2a-protocol.org
+  - langchain-ai.github.io
+  - python.langchain.com
+  - docs.langchain.com
+  - blog.langchain.dev
+  - docs.llamaindex.ai
+  - www.llamaindex.ai
+  - learn.microsoft.com
+  - microsoft.github.io
+  - devblogs.microsoft.com
+  - azure.microsoft.com
+  - docs.aws.amazon.com
+  - aws.amazon.com
+  - strandsagents.com
+  - docs.crewai.com
+  - docs.ragas.io
+  - docs.ag-ui.com
+  - opentelemetry.io
+  - owasp.org
+  - genai.owasp.org
+  - nist.gov
+  - www.nist.gov
+  - arxiv.org
+  - export.arxiv.org
+  - rss.arxiv.org
+  - huggingface.co
+  - github.com
+
+feeds:
+  # Vendor blogs
+  - id: openai-news
+    name: OpenAI News
+    category: vendor-blog
+    format: rss
+    url: https://openai.com/news/rss.xml
+    tracks: [genai, agentic-ai, ai-models]
+
+  - id: google-ai-blog
+    name: Google AI Blog
+    category: vendor-blog
+    format: rss
+    url: https://blog.google/technology/ai/rss/
+    tracks: [genai, agentic-ai, ai-models]
+
+  - id: aws-ml-blog
+    name: AWS Machine Learning Blog
+    category: vendor-blog
+    format: rss
+    url: https://aws.amazon.com/blogs/machine-learning/feed/
+    tracks: [agentic-ai, azure-aws-data-ai]
+
+  - id: azure-blog
+    name: Microsoft Azure Blog
+    category: vendor-blog
+    format: rss
+    url: https://azure.microsoft.com/en-us/blog/feed/
+    tracks: [agentic-ai, azure-aws-data-ai]
+
+  - id: semantic-kernel-blog
+    name: Microsoft Semantic Kernel Blog
+    category: vendor-blog
+    format: rss
+    url: https://devblogs.microsoft.com/semantic-kernel/feed/
+    tracks: [agentic-ai, azure-aws-data-ai]
+
+  - id: langchain-blog
+    name: LangChain Blog
+    category: vendor-blog
+    format: rss
+    url: https://blog.langchain.dev/rss/
+    tracks: [agentic-ai, genai]
+
+  - id: huggingface-blog
+    name: Hugging Face Blog
+    category: vendor-blog
+    format: rss
+    url: https://huggingface.co/blog/feed.xml
+    tracks: [genai, agentic-ai, ai-models]
+
+  # Release notes (official GitHub release Atom feeds)
+  - id: mcp-spec-releases
+    name: Model Context Protocol Releases
+    category: release-notes
+    format: atom
+    url: https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom
+    tracks: [agentic-ai]
+
+  - id: openai-agents-python-releases
+    name: OpenAI Agents Python Releases
+    category: release-notes
+    format: atom
+    url: https://github.com/openai/openai-agents-python/releases.atom
+    tracks: [agentic-ai]
+
+  - id: langgraph-releases
+    name: LangGraph Releases
+    category: release-notes
+    format: atom
+    url: https://github.com/langchain-ai/langgraph/releases.atom
+    tracks: [agentic-ai]
+
+  - id: autogen-releases
+    name: Microsoft AutoGen Releases
+    category: release-notes
+    format: atom
+    url: https://github.com/microsoft/autogen/releases.atom
+    tracks: [agentic-ai]
+
+  - id: strands-agents-releases
+    name: AWS Strands Agents SDK Releases
+    category: release-notes
+    format: atom
+    url: https://github.com/strands-agents/sdk-python/releases.atom
+    tracks: [agentic-ai, azure-aws-data-ai]
+
+  # Research papers
+  - id: arxiv-cs-ai
+    name: arXiv cs.AI
+    category: arxiv
+    format: rss
+    url: https://rss.arxiv.org/rss/cs.AI
+    tracks: [agentic-ai, ai-models]
+
+  - id: arxiv-cs-ma
+    name: arXiv cs.MA (Multiagent Systems)
+    category: arxiv
+    format: rss
+    url: https://rss.arxiv.org/rss/cs.MA
+    tracks: [agentic-ai]
+
+  - id: huggingface-daily-papers
+    name: Hugging Face Daily Papers
+    category: huggingface-papers
+    format: json
+    url: https://huggingface.co/api/daily_papers
+    tracks: [genai, agentic-ai, ai-models]

@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__read-only-vs-mutating-tools__2026-12-26",
+  "concept_id": "read-only-vs-mutating-tools",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Model Context Protocol Tool Definitions and Annotations",
+  "what": "In the Model Context Protocol (MCP), servers expose tools that language models can discover and invoke automatically based on contextual understanding and user prompts. Each tool is uniquely identified by a name, a human-readable description, a JSON Schema defining its expected parameters under inputSchema, and optional annotations describing its behavior. Tool results can contain multiple content items such as text, base64-encoded images, audio, or embedded resources.\n\nTools use two main error reporting mechanisms: standard JSON-RPC protocol errors for issues like unknown tools or invalid arguments, and tool execution errors reported directly in tool results via an isError: true flag for runtime problems like API failures or business logic errors. For trust, safety, and security, clients must treat tool annotations as untrusted unless they originate from trusted servers.",
+  "why": "Production AI and data engineering systems require strict security controls when language models interact with external systems via tools. Because tools enable models to query databases, call APIs, or execute computations, robust trust and safety measures are vital. For security, applications should always maintain a human in the loop with the ability to deny tool invocations, provide UI making clear which tools are exposed, insert visual indicators when tools are invoked, and prompt users for confirmation on operations to prevent malicious or accidental data exfiltration.",
+  "example": "A client discovers tools by sending a tools/list request, which can support pagination:\n\nRequest:\n{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {\n    \"cursor\": \"optional-cursor-value\"\n  }\n}\n\nTo invoke a tool, clients send a tools/call request specifying the tool name and arguments:\n\nRequest:\n{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_weather\",\n    \"arguments\": {\n      \"location\": \"New York\"\n    }\n  }\n}",
+  "when_not_to_use": "Avoid executing tool invocations without human-in-the-loop confirmation prompts, especially for sensitive operations. Simpler approaches without dynamic model-controlled tool execution should be preferred if security boundaries, user confirmation interfaces, input sanitization, and output validation cannot be reliably enforced.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; MCP tool invocation patterns apply broadly across hosting platforms where language models interact with external services.",
+    "aws": "Not cloud-specific; MCP tool invocation patterns apply broadly across hosting platforms where language models interact with external services."
+  },
+  "deeper": "Servers supporting tools must declare the tools capability with listChanged set to a boolean indicating if the server emits notifications when available tools change. When changes occur, servers should send a notifications/tools/list_changed message. Security mandates require servers to validate all tool inputs, implement proper access controls, rate limit tool invocations, and sanitize tool outputs. Clients must prompt for user confirmation on sensitive operations, show inputs to the user to avoid data exfiltration, validate results before passing them to the LLM, implement timeouts, and log usage for auditing.",
+  "quiz": [
+    {
+      "question": "What capability must servers declare if they support tools in MCP?",
+      "options": [
+        "The tools capability",
+        "The resources capability",
+        "The prompts capability",
+        "The sampling capability"
+      ],
+      "answer_index": 0,
+      "explanation": "Servers that support tools MUST declare the tools capability under capabilities."
+    },
+    {
+      "question": "How are tool execution errors (like API failures or business logic errors) reported?",
+      "options": [
+        "As JSON-RPC protocol error code -32602",
+        "In tool results with isError: true",
+        "Via notifications/tools/list_changed",
+        "Through base64-encoded audio content"
+      ],
+      "answer_index": 1,
+      "explanation": "Tool execution errors are reported in tool results with isError: true."
+    },
+    {
+      "question": "How must clients handle tool annotations according to security considerations?",
+      "options": [
+        "Trust them implicitly across all network boundaries",
+        "Convert them automatically to base64 images",
+        "Consider them to be untrusted unless they come from trusted servers",
+        "Ignore them completely without validation"
+      ],
+      "answer_index": 2,
+      "explanation": "Clients MUST consider tool annotations to be untrusted unless they come from trusted servers."
+    }
+  ],
+  "source_urls": [
+    "https://modelcontextprotocol.io/specification/2025-03-26/server/tools"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}

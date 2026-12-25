@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__prompt-chaining-pattern__2026-12-26",
+  "concept_id": "prompt-chaining-pattern",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Prompt Chaining Workflow",
+  "what": "Prompt chaining decomposes a task into a fixed sequence of steps, where each LLM call processes the output of the previous one. Developers can add programmatic checks or 'gates' on any intermediate steps to ensure that the process stays on track. This design trades off increased latency for higher overall task accuracy by making each individual LLM call a simpler task to execute.\n\nThis pattern is ideal for situations where a complex operation can be easily and cleanly broken down into fixed subtasks. Examples include generating marketing copy and then translating it into a different language, or writing an outline of a document, checking that the outline meets certain criteria, and then writing the actual document based on that verified outline.",
+  "why": "In production AI and data engineering, complex generative tasks often fail when forced into a single, massive LLM call. Prompt chaining matters because it brings predictability, consistency, and structure to well-defined tasks without the unpredictability of fully autonomous agents. By breaking requirements into discrete steps, data engineers can insert programmatic validations, filters, or security checks between steps, ensuring robust end-to-end processing pipelines.",
+  "example": "-- Conceptual SQL / Python pipeline illustrating prompt chaining steps\n# Step 1: Generate initial document outline via LLM API call\noutline_response = llm.generate(\"Write an outline for a technical migration guide.\")\n\n# Step 2: Programmatic gate check\nif len(outline_response.splitlines()) < 3:\n    raise ValueError(\"Outline failed length validation gate.\")\n\n# Step 3: Feed the validated output into the next LLM call\nfinal_document = llm.generate(f\"Write the full document based on this outline: {outline_response}\")",
+  "when_not_to_use": "Do not use prompt chaining when tasks require dynamic, unpredictable paths or open-ended reasoning where the number of steps cannot be predetermined. Additionally, because each link in the chain adds a new network call and processing overhead, avoid prompt chaining if ultra-low latency or minimal cost is your primary requirement and a single optimized LLM call with retrieval is sufficient.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; can be orchestrated using Azure Functions, Azure Databricks notebooks, or Azure Logic Apps to manage the sequence of LLM calls and programmatic gates.",
+    "aws": "Not cloud-specific; can be orchestrated using AWS Lambda, AWS Step Functions for managing the workflow sequence and programmatic checks, or Strands Agents SDK by AWS."
+  },
+  "deeper": "Prompt chaining sits at the foundational end of agentic system complexity, falling right after single LLM calls augmented with retrieval or tools. Unlike fully autonomous loops or orchestrator-worker architectures, prompt chaining does not allow the LLM to dynamically determine its own control flow. The path is strictly defined in code paths. When implementing this workflow, engineers must carefully manage context windows across steps and ensure that intermediate outputs are cleanly parsed so that programmatic gates do not fail due to minor formatting deviations.",
+  "quiz": [
+    {
+      "question": "What is the primary architectural goal of a prompt chaining workflow?",
+      "options": [
+        "To allow the LLM to dynamically generate its own tool calls and execution steps",
+        "To decompose a task into a sequence of steps to trade off latency for higher accuracy",
+        "To run multiple LLM instances simultaneously and vote on the best answer",
+        "To replace all programmatic checks with fully autonomous agent loops"
+      ],
+      "answer_index": 1,
+      "explanation": "Prompt chaining decomposes tasks into fixed sequential steps to make each LLM call easier, trading off latency for higher accuracy."
+    },
+    {
+      "question": "What can be placed between intermediate steps in a prompt chaining workflow to keep the process on track?",
+      "options": [
+        "Unsupervised reinforcement learning agents",
+        "Programmatic checks or 'gates'",
+        "Completely random prompt injectors",
+        "Manual human intervention for every single word"
+      ],
+      "answer_index": 1,
+      "explanation": "You can add programmatic checks (gates) on any intermediate steps to ensure that the process is still on track."
+    },
+    {
+      "question": "When should you avoid using a prompt chaining workflow?",
+      "options": [
+        "When the task can be easily and cleanly decomposed into fixed subtasks",
+        "When you want to improve task accuracy through sequential simplification",
+        "When the problem requires dynamic, unpredictable paths where steps cannot be hardcoded",
+        "When you want to check intermediate outputs programmatically"
+      ],
+      "answer_index": 2,
+      "explanation": "Workflows like prompt chaining rely on fixed paths and are not suited for open-ended problems requiring dynamic steps; agents are better for those scenarios."
+    }
+  ],
+  "source_urls": [
+    "https://www.anthropic.com/engineering/building-effective-agents"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}

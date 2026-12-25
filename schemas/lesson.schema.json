@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-daily-topic.local/schemas/lesson.schema.json",
+  "title": "Daily AI Topic Lesson",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "concept_id",
+    "track",
+    "type",
+    "title",
+    "what",
+    "why",
+    "example",
+    "when_not_to_use",
+    "azure_aws_mapping",
+    "deeper",
+    "quiz",
+    "source_urls",
+    "published_on",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "concept_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "track": {
+      "type": "string",
+      "enum": ["genai", "agentic-ai", "ai-models", "azure-aws-data-ai"]
+    },
+    "type": {
+      "type": "string",
+      "enum": ["concept", "news", "update"]
+    },
+    "updates_lesson_id": {
+      "type": ["string", "null"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "what": {
+      "type": "string",
+      "minLength": 1
+    },
+    "why": {
+      "type": "string",
+      "minLength": 1
+    },
+    "example": {
+      "type": "string",
+      "minLength": 1
+    },
+    "when_not_to_use": {
+      "type": "string",
+      "minLength": 1
+    },
+    "azure_aws_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["azure", "aws"],
+      "properties": {
+        "azure": { "type": "string", "minLength": 1 },
+        "aws": { "type": "string", "minLength": 1 }
+      }
+    },
+    "deeper": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quiz": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "options", "answer_index", "explanation"],
+        "properties": {
+          "question": { "type": "string", "minLength": 1 },
+          "options": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 5,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "answer_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "explanation": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "source_urls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      }
+    },
+    "published_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

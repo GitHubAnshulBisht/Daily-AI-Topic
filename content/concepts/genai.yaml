@@ -1,0 +1,606 @@
+track: genai
+version: "1.0"
+concepts:
+  # Tier 1: Tokens, Context & Decoding (1-20)
+  - id: tokenization-and-bpe
+    track: genai
+    name: Tokenization and Byte-Pair Encoding (BPE)
+    aliases: [subword tokenization, tiktoken, sentencepiece]
+    level: foundational
+    prerequisites: []
+    source_urls: [https://platform.openai.com/docs/guides/text]
+
+  - id: context-window-mechanics
+    track: genai
+    name: Context Window Limits and Token Budgeting
+    aliases: [input/output token limits, context length]
+    level: foundational
+    prerequisites: [tokenization-and-bpe]
+    source_urls: [https://ai.google.dev/gemini-api/docs/tokens]
+
+  - id: autoregressive-next-token-prediction
+    track: genai
+    name: Autoregressive Next-Token Prediction
+    aliases: [causal language modeling, logits]
+    level: foundational
+    prerequisites: [tokenization-and-bpe]
+    source_urls: [https://huggingface.co/docs/transformers/llm_tutorial]
+
+  - id: temperature-top-k-top-p
+    track: genai
+    name: Decoding Controls (Temperature, Top-K, Top-P)
+    aliases: [nucleus sampling, greedy decoding]
+    level: foundational
+    prerequisites: [autoregressive-next-token-prediction]
+    source_urls: [https://ai.google.dev/gemini-api/docs/text-generation]
+
+  - id: stop-sequences-and-max-tokens
+    track: genai
+    name: Stop Sequences and Max Output Tokens
+    aliases: [generation stopping criteria]
+    level: foundational
+    prerequisites: [temperature-top-k-top-p]
+    source_urls: [https://ai.google.dev/gemini-api/docs/text-generation]
+
+  - id: logprobs-and-token-probabilities
+    track: genai
+    name: Logprobs and Token Confidence Inspection
+    aliases: [log probabilities, calibration]
+    level: intermediate
+    prerequisites: [temperature-top-k-top-p]
+    source_urls: [https://ai.google.dev/gemini-api/docs/text-generation]
+
+  - id: repetition-and-frequency-penalties
+    track: genai
+    name: Presence and Frequency Penalties
+    aliases: [repetition penalty]
+    level: foundational
+    prerequisites: [temperature-top-k-top-p]
+    source_urls: [https://platform.openai.com/docs/guides/text]
+
+  - id: speculative-decoding-basics
+    track: genai
+    name: Speculative Decoding for Lower Latency
+    aliases: [draft-target decoding]
+    level: intermediate
+    prerequisites: [autoregressive-next-token-prediction]
+    source_urls: [https://arxiv.org/abs/2211.17192]
+
+  - id: kv-cache-and-prefix-reuse
+    track: genai
+    name: KV Cache and Prompt Prefix Reuse
+    aliases: [key-value cache, ttft optimization]
+    level: intermediate
+    prerequisites: [context-window-mechanics]
+    source_urls: [https://ai.google.dev/gemini-api/docs/caching]
+
+  - id: context-caching-implicit-explicit
+    track: genai
+    name: Implicit vs. Explicit Context Caching
+    aliases: [prompt caching]
+    level: intermediate
+    prerequisites: [kv-cache-and-prefix-reuse]
+    source_urls: [https://ai.google.dev/gemini-api/docs/caching]
+
+  - id: zero-shot-prompting
+    track: genai
+    name: Zero-Shot Prompting
+    aliases: [direct instruction prompting]
+    level: foundational
+    prerequisites: [context-window-mechanics]
+    source_urls: [https://platform.openai.com/docs/guides/prompt-engineering]
+
+  - id: few-shot-in-context-learning
+    track: genai
+    name: Few-Shot In-Context Learning
+    aliases: [example-driven prompting, icl]
+    level: foundational
+    prerequisites: [zero-shot-prompting]
+    source_urls: [https://arxiv.org/abs/2005.14165]
+
+  - id: system-developer-user-roles
+    track: genai
+    name: Message Roles (System, Developer, User, Assistant)
+    aliases: [instruction hierarchy]
+    level: foundational
+    prerequisites: [zero-shot-prompting]
+    source_urls: [https://platform.openai.com/docs/guides/text]
+
+  - id: delimiter-and-xml-structuring
+    track: genai
+    name: Delimiter and XML Tag Structuring in Prompts
+    aliases: [prompt fencing, xml tags]
+    level: foundational
+    prerequisites: [system-developer-user-roles]
+    source_urls: [https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags]
+
+  - id: chain-of-thought-prompting
+    track: genai
+    name: Chain-of-Thought (CoT) Prompting
+    aliases: [step-by-step reasoning]
+    level: foundational
+    prerequisites: [few-shot-in-context-learning]
+    source_urls: [https://arxiv.org/abs/2201.11903]
+
+  - id: self-consistency-decoding
+    track: genai
+    name: Self-Consistency over Multiple Reasoning Paths
+    aliases: [majority vote reasoning]
+    level: intermediate
+    prerequisites: [chain-of-thought-prompting, temperature-top-k-top-p]
+    source_urls: [https://arxiv.org/abs/2203.11171]
+
+  - id: least-to-most-prompting
+    track: genai
+    name: Least-to-Most Decomposition Prompting
+    aliases: [subproblem decomposition]
+    level: intermediate
+    prerequisites: [chain-of-thought-prompting]
+    source_urls: [https://arxiv.org/abs/2205.10625]
+
+  - id: structured-json-outputs
+    track: genai
+    name: Schema-Constrained Structured Outputs
+    aliases: [json schema decoding, response_schema]
+    level: foundational
+    prerequisites: [system-developer-user-roles]
+    source_urls: [https://ai.google.dev/gemini-api/docs/structured-output]
+
+  - id: enum-and-classification-outputs
+    track: genai
+    name: Constrained Enum and Classification Outputs
+    aliases: [zero-shot classification with schema]
+    level: foundational
+    prerequisites: [structured-json-outputs]
+    source_urls: [https://ai.google.dev/gemini-api/docs/structured-output]
+
+  - id: prefilling-and-output-steering
+    track: genai
+    name: Assistant Prefilling and Format Steering
+    aliases: [response prefill]
+    level: intermediate
+    prerequisites: [delimiter-and-xml-structuring]
+    source_urls: [https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prefill-claudes-response]
+
+  # Tier 2: Embeddings, Vector Search & RAG (21-50)
+  - id: dense-text-embeddings
+    track: genai
+    name: Dense Text Embeddings
+    aliases: [semantic vectors, embedding models]
+    level: foundational
+    prerequisites: [tokenization-and-bpe]
+    source_urls: [https://ai.google.dev/gemini-api/docs/embeddings]
+
+  - id: embedding-similarity-metrics
+    track: genai
+    name: Cosine Similarity, Dot Product, and L2 Distance
+    aliases: [vector similarity]
+    level: foundational
+    prerequisites: [dense-text-embeddings]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/vector-search-overview]
+
+  - id: matryoshka-representation-learning
+    track: genai
+    name: Matryoshka Embeddings (Dimension Truncation)
+    aliases: [output_dimensionality, adaptive vector size]
+    level: intermediate
+    prerequisites: [dense-text-embeddings]
+    source_urls: [https://arxiv.org/abs/2205.13147]
+
+  - id: asymmetric-query-document-embeddings
+    track: genai
+    name: Asymmetric Query vs. Document Embeddings
+    aliases: [task_type retrieval_query vs retrieval_document]
+    level: intermediate
+    prerequisites: [dense-text-embeddings]
+    source_urls: [https://ai.google.dev/gemini-api/docs/embeddings]
+
+  - id: sparse-and-lexical-retrieval-bm25
+    track: genai
+    name: Sparse Lexical Retrieval (BM25 / TF-IDF)
+    aliases: [keyword search, inverted index]
+    level: foundational
+    prerequisites: [tokenization-and-bpe]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview]
+
+  - id: learned-sparse-embeddings-splade
+    track: genai
+    name: Learned Sparse Retrieval (SPLADE)
+    aliases: [neural sparse vectors]
+    level: advanced
+    prerequisites: [sparse-and-lexical-retrieval-bm25, dense-text-embeddings]
+    source_urls: [https://arxiv.org/abs/2107.05720]
+
+  - id: ann-indexes-hnsw-ivf
+    track: genai
+    name: Approximate Nearest Neighbor Indexes (HNSW & IVF)
+    aliases: [vector indexing, recall vs latency]
+    level: intermediate
+    prerequisites: [embedding-similarity-metrics]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/vector-search-overview]
+
+  - id: vector-quantization-sq-pq-bq
+    track: genai
+    name: Vector Quantization (Scalar, Product, Binary)
+    aliases: [memory compression for vectors]
+    level: advanced
+    prerequisites: [ann-indexes-hnsw-ivf]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/vector-search-overview]
+
+  - id: rag-architecture-fundamentals
+    track: genai
+    name: Retrieval-Augmented Generation (RAG) Fundamentals
+    aliases: [retrieve-then-generate]
+    level: foundational
+    prerequisites: [dense-text-embeddings, context-window-mechanics]
+    source_urls: [https://arxiv.org/abs/2005.11401]
+
+  - id: document-parsing-and-ocr
+    track: genai
+    name: Document Parsing, Layout Extraction, and OCR
+    aliases: [pdf extraction, document intelligence]
+    level: foundational
+    prerequisites: [rag-architecture-fundamentals]
+    source_urls: [https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview]
+
+  - id: chunking-strategies-fixed-recursive-semantic
+    track: genai
+    name: Chunking Strategies (Fixed, Recursive, Semantic)
+    aliases: [text splitting, overlap tuning]
+    level: foundational
+    prerequisites: [document-parsing-and-ocr]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents]
+
+  - id: contextual-retrieval-chunk-enrichment
+    track: genai
+    name: Contextual Retrieval (Prepending Chunk Context)
+    aliases: [contextual embeddings, contextual bm25]
+    level: intermediate
+    prerequisites: [chunking-strategies-fixed-recursive-semantic, sparse-and-lexical-retrieval-bm25]
+    source_urls: [https://www.anthropic.com/news/contextual-retrieval]
+
+  - id: late-chunking
+    track: genai
+    name: Late Chunking for Long-Context Embeddings
+    aliases: [context-preserving chunk embeddings]
+    level: advanced
+    prerequisites: [chunking-strategies-fixed-recursive-semantic, dense-text-embeddings]
+    source_urls: [https://arxiv.org/abs/2409.04701]
+
+  - id: hybrid-search-and-rrf-genai
+    track: genai
+    name: Hybrid Search and Reciprocal Rank Fusion (RRF)
+    aliases: [dense + sparse fusion]
+    level: intermediate
+    prerequisites: [sparse-and-lexical-retrieval-bm25, ann-indexes-hnsw-ivf]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview]
+
+  - id: bi-encoder-vs-cross-encoder-reranking
+    track: genai
+    name: Bi-Encoders vs. Cross-Encoder Rerankers
+    aliases: [two-stage retrieval]
+    level: intermediate
+    prerequisites: [hybrid-search-and-rrf-genai]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/semantic-search-overview]
+
+  - id: metadata-filtering-pre-vs-post
+    track: genai
+    name: Pre-Filtering vs. Post-Filtering in Vector Search
+    aliases: [filtered ann search]
+    level: intermediate
+    prerequisites: [ann-indexes-hnsw-ivf]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/vector-search-filters]
+
+  - id: lost-in-the-middle-phenomenon
+    track: genai
+    name: Lost in the Middle (Context Position Bias)
+    aliases: [long-context attention decay]
+    level: intermediate
+    prerequisites: [rag-architecture-fundamentals, context-window-mechanics]
+    source_urls: [https://arxiv.org/abs/2307.03172]
+
+  - id: grounded-generation-and-citations
+    track: genai
+    name: Grounded Generation and Inline Citations
+    aliases: [extractive citations, attribution]
+    level: intermediate
+    prerequisites: [rag-architecture-fundamentals]
+    source_urls: [https://docs.anthropic.com/en/docs/build-with-claude/citations]
+
+  - id: hallucination-taxonomy
+    track: genai
+    name: Hallucination Taxonomy (Intrinsic vs. Extrinsic)
+    aliases: [confabulation, factual unfaithfulness]
+    level: foundational
+    prerequisites: [rag-architecture-fundamentals]
+    source_urls: [https://arxiv.org/abs/2311.05232]
+
+  - id: long-context-vs-rag-tradeoffs
+    track: genai
+    name: Long-Context Prompting vs. RAG Tradeoffs
+    aliases: [context stuffing vs retrieval]
+    level: intermediate
+    prerequisites: [rag-architecture-fundamentals, context-caching-implicit-explicit]
+    source_urls: [https://arxiv.org/abs/2407.16833]
+
+  # Tier 3: Evaluation, Multimodal & Adaptation (41-75)
+  - id: perplexity-vs-task-metrics
+    track: genai
+    name: Perplexity vs. Downstream Task Metrics
+    aliases: [bleu, rouge, exact match]
+    level: foundational
+    prerequisites: [autoregressive-next-token-prediction]
+    source_urls: [https://huggingface.co/docs/transformers/perplexity]
+
+  - id: rag-triad-metrics
+    track: genai
+    name: RAG Triad (Context Relevance, Groundedness, Answer Relevance)
+    aliases: [faithfulness, context recall]
+    level: intermediate
+    prerequisites: [grounded-generation-and-citations, hallucination-taxonomy]
+    source_urls: [https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/]
+
+  - id: llm-as-a-judge-biases
+    track: genai
+    name: LLM-as-a-Judge and Position/Verbosity Biases
+    aliases: [pairwise judging, rubric grading]
+    level: intermediate
+    prerequisites: [perplexity-vs-task-metrics]
+    source_urls: [https://arxiv.org/abs/2306.05685]
+
+  - id: synthetic-eval-dataset-generation
+    track: genai
+    name: Synthetic Evaluation Dataset Generation
+    aliases: [llm-generated golden sets]
+    level: intermediate
+    prerequisites: [rag-triad-metrics]
+    source_urls: [https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/evaluate-sdk]
+
+  - id: batch-inference-pipelines
+    track: genai
+    name: Asynchronous Batch Inference for Offline Workloads
+    aliases: [batch api, 50% cost batching]
+    level: intermediate
+    prerequisites: [structured-json-outputs]
+    source_urls: [https://ai.google.dev/gemini-api/docs/batch-api]
+
+  - id: semantic-caching-for-llm-responses
+    track: genai
+    name: Semantic Caching for Repeated GenAI Queries
+    aliases: [vector response cache]
+    level: intermediate
+    prerequisites: [embedding-similarity-metrics, kv-cache-and-prefix-reuse]
+    source_urls: [https://learn.microsoft.com/en-us/azure/api-management/azure-openai-enable-semantic-caching]
+
+  - id: multimodal-vision-language-prompting
+    track: genai
+    name: Vision-Language Prompting (Images, Charts, PDFs)
+    aliases: [multimodal understanding]
+    level: foundational
+    prerequisites: [context-window-mechanics]
+    source_urls: [https://ai.google.dev/gemini-api/docs/vision]
+
+  - id: native-audio-and-video-understanding
+    track: genai
+    name: Native Audio and Video Understanding
+    aliases: [multimodal temporal tokens]
+    level: intermediate
+    prerequisites: [multimodal-vision-language-prompting]
+    source_urls: [https://ai.google.dev/gemini-api/docs/video-understanding]
+
+  - id: realtime-live-streaming-api
+    track: genai
+    name: Low-Latency Bidirectional Voice and Live APIs
+    aliases: [webrtc/websocket multimodal streaming]
+    level: intermediate
+    prerequisites: [native-audio-and-video-understanding]
+    source_urls: [https://ai.google.dev/gemini-api/docs/live]
+
+  - id: image-generation-diffusion-basics
+    track: genai
+    name: Diffusion and Flow-Matching Image Generation
+    aliases: [text-to-image, latent diffusion]
+    level: intermediate
+    prerequisites: [multimodal-vision-language-prompting]
+    source_urls: [https://huggingface.co/docs/diffusers/index]
+
+  - id: prompt-engineering-vs-fine-tuning
+    track: genai
+    name: Prompt Engineering vs. RAG vs. Fine-Tuning
+    aliases: [adaptation decision matrix]
+    level: foundational
+    prerequisites: [rag-architecture-fundamentals, few-shot-in-context-learning]
+    source_urls: [https://platform.openai.com/docs/guides/fine-tuning]
+
+  - id: supervised-fine-tuning-sft
+    track: genai
+    name: Supervised Fine-Tuning (SFT) for Format and Style
+    aliases: [instruction tuning]
+    level: intermediate
+    prerequisites: [prompt-engineering-vs-fine-tuning]
+    source_urls: [https://platform.openai.com/docs/guides/fine-tuning]
+
+  - id: lora-and-qlora-fundamentals
+    track: genai
+    name: LoRA and QLoRA Parameter-Efficient Fine-Tuning
+    aliases: [low-rank adaptation]
+    level: intermediate
+    prerequisites: [supervised-fine-tuning-sft]
+    source_urls: [https://arxiv.org/abs/2106.09685]
+
+  - id: preference-alignment-rlhf-dpo
+    track: genai
+    name: Preference Alignment (RLHF vs. DPO)
+    aliases: [direct preference optimization]
+    level: advanced
+    prerequisites: [supervised-fine-tuning-sft]
+    source_urls: [https://arxiv.org/abs/2305.18290]
+
+  - id: knowledge-distillation-from-frontier-models
+    track: genai
+    name: Knowledge Distillation to Smaller Models
+    aliases: [teacher-student distillation]
+    level: intermediate
+    prerequisites: [supervised-fine-tuning-sft]
+    source_urls: [https://platform.openai.com/docs/guides/distillation]
+
+  - id: data-curation-and-dedup-for-sft
+    track: genai
+    name: Training Data Curation and Deduplication for SFT
+    aliases: [minhash dedup, quality filtering]
+    level: intermediate
+    prerequisites: [supervised-fine-tuning-sft]
+    source_urls: [https://huggingface.co/docs/datasets/index]
+
+  - id: synthetic-data-generation-and-collapse
+    track: genai
+    name: Synthetic Data Generation and Model Collapse Risks
+    aliases: [self-play data, distribution shift]
+    level: advanced
+    prerequisites: [data-curation-and-dedup-for-sft]
+    source_urls: [https://arxiv.org/abs/2305.17493]
+
+  - id: safety-filters-and-moderation-apis
+    track: genai
+    name: Content Moderation and Safety Filtering APIs
+    aliases: [toxicity filtering, safety thresholds]
+    level: foundational
+    prerequisites: [system-developer-user-roles]
+    source_urls: [https://ai.google.dev/gemini-api/docs/safety-settings]
+
+  - id: pii-anonymization-before-llm-calls
+    track: genai
+    name: PII Detection and Anonymization Before LLM Calls
+    aliases: [presidio, data masking]
+    level: intermediate
+    prerequisites: [safety-filters-and-moderation-apis]
+    source_urls: [https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html]
+
+  - id: prompt-injection-and-jailbreak-defenses
+    track: genai
+    name: Prompt Injection and Jailbreak Defenses in GenAI
+    aliases: [indirect injection defense]
+    level: intermediate
+    prerequisites: [delimiter-and-xml-structuring, safety-filters-and-moderation-apis]
+    source_urls: [https://genai.owasp.org/llm-top-10/]
+
+  # Tier 4: Production GenAI & Data Engineering Patterns (61-100)
+  - id: streaming-sse-and-ttft-ux
+    track: genai
+    name: Server-Sent Events (SSE) Streaming and TTFT UX
+    aliases: [time to first token]
+    level: foundational
+    prerequisites: [context-window-mechanics]
+    source_urls: [https://platform.openai.com/docs/guides/streaming-responses]
+
+  - id: model-routing-and-cascading
+    track: genai
+    name: Model Routing and Cascading (Lite vs. Frontier)
+    aliases: [cost-aware routing, frugalgpt]
+    level: intermediate
+    prerequisites: [enum-and-classification-outputs, kv-cache-and-prefix-reuse]
+    source_urls: [https://arxiv.org/abs/2305.05176]
+
+  - id: rate-limiting-tpm-rpm-backpressure
+    track: genai
+    name: Managing RPM/TPM Quotas and Token Backpressure
+    aliases: [token bucket, retry with jitter]
+    level: intermediate
+    prerequisites: [context-window-mechanics]
+    source_urls: [https://ai.google.dev/gemini-api/docs/rate-limits]
+
+  - id: fallback-chains-and-circuit-breakers
+    track: genai
+    name: Multi-Model Fallback Chains and Circuit Breakers
+    aliases: [graceful degradation]
+    level: intermediate
+    prerequisites: [rate-limiting-tpm-rpm-backpressure]
+    source_urls: [https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker]
+
+  - id: sql-udf-llm-enrichment
+    track: genai
+    name: LLM Enrichment in SQL and PySpark Pipelines
+    aliases: [ai_query, batch udf inference]
+    level: intermediate
+    prerequisites: [batch-inference-pipelines, structured-json-outputs]
+    source_urls: [https://learn.microsoft.com/en-us/azure/databricks/large-language-models/ai-functions]
+
+  - id: entity-resolution-with-embeddings
+    track: genai
+    name: Entity Resolution and Fuzzy Matching with Embeddings
+    aliases: [record linkage, mdm with vectors]
+    level: intermediate
+    prerequisites: [embedding-similarity-metrics]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/vector-search-overview]
+
+  - id: document-classification-and-extraction-etl
+    track: genai
+    name: Unstructured-to-Structured ETL with JSON Schemas
+    aliases: [schema-on-read extraction]
+    level: intermediate
+    prerequisites: [structured-json-outputs, document-parsing-and-ocr]
+    source_urls: [https://ai.google.dev/gemini-api/docs/structured-output]
+
+  - id: rag-cdc-and-incremental-indexing
+    track: genai
+    name: Change Data Capture (CDC) for Vector Indexes
+    aliases: [incremental rag sync]
+    level: intermediate
+    prerequisites: [chunking-strategies-fixed-recursive-semantic]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/search-howto-indexing-azure-blob-storage]
+
+  - id: multi-tenant-rag-isolation
+    track: genai
+    name: Multi-Tenant RAG Isolation and Security Trimming
+    aliases: [tenant-scoped vector search]
+    level: intermediate
+    prerequisites: [metadata-filtering-pre-vs-post]
+    source_urls: [https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search]
+
+  - id: copyright-and-watermarking-genai
+    track: genai
+    name: Watermarking, Provenance, and C2PA in GenAI
+    aliases: [synthid, content credentials]
+    level: intermediate
+    prerequisites: [image-generation-diffusion-basics]
+    source_urls: [https://www.nist.gov/itl/ai-risk-management-framework]
+
+  - id: prompt-versioning-and-ab-testing
+    track: genai
+    name: Prompt Versioning, Registry, and A/B Testing
+    aliases: [promptops]
+    level: intermediate
+    prerequisites: [synthetic-eval-dataset-generation]
+    source_urls: [https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/prompt-flow]
+
+  - id: genai-observability-and-cost-attribution
+    track: genai
+    name: GenAI Observability and Per-Tenant Cost Attribution
+    aliases: [token telemetry, chargeback]
+    level: intermediate
+    prerequisites: [rate-limiting-tpm-rpm-backpressure]
+    source_urls: [https://opentelemetry.io/docs/specs/semconv/gen-ai/]
+
+  - id: groundedness-detection-models
+    track: genai
+    name: Automated Groundedness and NLI Fact-Checking
+    aliases: [entailment checking, hallucination guardrails]
+    level: intermediate
+    prerequisites: [hallucination-taxonomy, rag-triad-metrics]
+    source_urls: [https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview]
+
+  - id: contextual-compression-and-rerank-budgeting
+    track: genai
+    name: Context Compression and Token-Budgeted Retrieval
+    aliases: [llmlingua, selective context]
+    level: advanced
+    prerequisites: [bi-encoder-vs-cross-encoder-reranking, lost-in-the-middle-phenomenon]
+    source_urls: [https://arxiv.org/abs/2310.05736]
+
+  - id: structured-code-generation-and-sql-repair
+    track: genai
+    name: SQL and Code Generation with Compiler/Linter Repair
+    aliases: [execution-guided decoding]
+    level: intermediate
+    prerequisites: [structured-json-outputs]
+    source_urls: [https://arxiv.org/abs/2211.09743]

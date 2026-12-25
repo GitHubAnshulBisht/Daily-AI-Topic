@@ -1,0 +1,245 @@
+track: azure-aws-data-ai
+version: "1.0"
+concepts:
+  # Tier 1: Cloud AI Foundations & Security (1-15)
+  - id: azure-ai-foundry-vs-aws-bedrock
+    track: azure-aws-data-ai
+    name: Azure AI Foundry vs. Amazon Bedrock Architecture
+    aliases: [managed foundation model platforms]
+    level: foundational
+    prerequisites: []
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+
+  - id: iam-and-managed-identity-for-ai
+    track: azure-aws-data-ai
+    name: Entra Managed Identities vs. AWS IAM Roles for AI
+    aliases: [keyless auth, workload identity]
+    level: foundational
+    prerequisites: [azure-ai-foundry-vs-aws-bedrock]
+    source_urls:
+      - https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
+      - https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+
+  - id: private-networking-privatelink-for-ai
+    track: azure-aws-data-ai
+    name: Azure Private Link vs. AWS PrivateLink for AI Endpoints
+    aliases: [vnet integration, vpc endpoints]
+    level: intermediate
+    prerequisites: [iam-and-managed-identity-for-ai]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html
+
+  - id: ptu-vs-paygo-and-provisioned-throughput
+    track: azure-aws-data-ai
+    name: Provisioned Throughput (Azure PTU vs. Bedrock PT) vs. PAYGO
+    aliases: [reserved capacity, tpm reservations]
+    level: intermediate
+    prerequisites: [azure-ai-foundry-vs-aws-bedrock]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/provisioned-throughput
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+
+  - id: cross-region-inference-and-spillover
+    track: azure-aws-data-ai
+    name: Cross-Region Inference Routing and PTU Spillover
+    aliases: [global standard deployment, bedrock cris]
+    level: intermediate
+    prerequisites: [ptu-vs-paygo-and-provisioned-throughput]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+
+  - id: ai-gateway-apim-vs-bedrock-gateway
+    track: azure-aws-data-ai
+    name: AI Gateways (Azure API Management vs. AWS API Gateway)
+    aliases: [token rate limiting, load balancing]
+    level: intermediate
+    prerequisites: [ptu-vs-paygo-and-provisioned-throughput]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
+
+  - id: cloud-content-safety-and-guardrails
+    track: azure-aws-data-ai
+    name: Azure AI Content Safety vs. Amazon Bedrock Guardrails
+    aliases: [managed guardrails, prompt shields]
+    level: intermediate
+    prerequisites: [azure-ai-foundry-vs-aws-bedrock]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+
+  - id: cloud-batch-inference-jobs
+    track: azure-aws-data-ai
+    name: Cloud Batch Inference (Azure OpenAI Batch vs. Bedrock Batch)
+    aliases: [offline bulk scoring]
+    level: intermediate
+    prerequisites: [azure-ai-foundry-vs-aws-bedrock]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/batch
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+
+  # Tier 2: Data + Vector + Lakehouse AI (9-30)
+  - id: azure-ai-search-vs-opensearch-serverless
+    track: azure-aws-data-ai
+    name: Azure AI Search vs. Amazon OpenSearch Serverless for RAG
+    aliases: [managed vector databases]
+    level: intermediate
+    prerequisites: [azure-ai-foundry-vs-aws-bedrock]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+      - https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless.html
+
+  - id: pgvector-cosmosdb-vs-aurora-rds
+    track: azure-aws-data-ai
+    name: Operational Vector Stores (Cosmos DB / Azure Postgres vs. Aurora pgvector)
+    aliases: [oltp + vector search]
+    level: intermediate
+    prerequisites: [azure-ai-search-vs-opensearch-serverless]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-use-pgvector
+      - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+
+  - id: s3-vectors-and-lakehouse-vector-indexes
+    track: azure-aws-data-ai
+    name: Object-Store and Lakehouse Vector Indexing (ADLS/OneLake vs. S3)
+    aliases: [lakehouse rag storage]
+    level: intermediate
+    prerequisites: [azure-ai-search-vs-opensearch-serverless]
+    source_urls:
+      - https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent
+
+  - id: microsoft-fabric-data-agents
+    track: azure-aws-data-ai
+    name: Microsoft Fabric Data Agents over OneLake and Semantic Models
+    aliases: [fabric ai skill, lakehouse nl2sql]
+    level: intermediate
+    prerequisites: [s3-vectors-and-lakehouse-vector-indexes]
+    source_urls:
+      - https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent
+
+  - id: databricks-mosaic-ai-and-unity-catalog
+    track: azure-aws-data-ai
+    name: Azure Databricks Mosaic AI and Unity Catalog Tool Governance
+    aliases: [databricks ai_query, uc functions as agent tools]
+    level: intermediate
+    prerequisites: [iam-and-managed-identity-for-ai]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/databricks/generative-ai/agent-framework/build-genai-apps
+
+  - id: pyspark-distributed-llm-batch-etl
+    track: azure-aws-data-ai
+    name: Distributed LLM Enrichment in PySpark (Spark vs. AWS Glue)
+    aliases: [mapPartitions llm calls, rate-limited spark udfs]
+    level: intermediate
+    prerequisites: [cloud-batch-inference-jobs]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/databricks/large-language-models/ai-functions
+
+  - id: delta-lake-and-iceberg-for-rag-lineage
+    track: azure-aws-data-ai
+    name: Delta Lake and Apache Iceberg for RAG Document Lineage
+    aliases: [change data feed for embeddings]
+    level: intermediate
+    prerequisites: [pyspark-distributed-llm-batch-etl]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/databricks/delta/delta-change-data-feed
+
+  - id: document-intelligence-vs-textract
+    track: azure-aws-data-ai
+    name: Azure AI Document Intelligence vs. Amazon Textract
+    aliases: [pdf table extraction for rag]
+    level: foundational
+    prerequisites: [azure-ai-foundry-vs-aws-bedrock]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview
+      - https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+
+  - id: eventhubs-vs-kinesis-for-realtime-ai
+    track: azure-aws-data-ai
+    name: Event Hubs vs. Kinesis for Real-Time AI Enrichment
+    aliases: [streaming inference pipelines]
+    level: intermediate
+    prerequisites: [iam-and-managed-identity-for-ai]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about
+      - https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+
+  - id: azure-functions-vs-lambda-for-ai-tools
+    track: azure-aws-data-ai
+    name: Azure Functions vs. AWS Lambda for Agent Action Tools
+    aliases: [serverless tool backends]
+    level: intermediate
+    prerequisites: [iam-and-managed-identity-for-ai]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview
+      - https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+
+  - id: durable-functions-vs-step-functions-ai
+    track: azure-aws-data-ai
+    name: Azure Durable Functions vs. AWS Step Functions for AI Workflows
+    aliases: [long-running stateful orchestration]
+    level: intermediate
+    prerequisites: [azure-functions-vs-lambda-for-ai-tools]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview
+      - https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+
+  - id: azure-monitor-vs-cloudwatch-genai-telemetry
+    track: azure-aws-data-ai
+    name: Azure Monitor / App Insights vs. CloudWatch for GenAI Telemetry
+    aliases: [token logs, latency dashboards]
+    level: intermediate
+    prerequisites: [azure-ai-foundry-vs-aws-bedrock]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/tracing
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring.html
+
+  - id: cloud-finops-and-token-cost-allocation
+    track: azure-aws-data-ai
+    name: Cloud AI FinOps, Tagging, and Token Cost Allocation
+    aliases: [cost management for genai]
+    level: intermediate
+    prerequisites: [azure-monitor-vs-cloudwatch-genai-telemetry, ptu-vs-paygo-and-provisioned-throughput]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/
+
+  - id: sagemaker-vs-azure-ml-custom-hosting
+    track: azure-aws-data-ai
+    name: SageMaker Endpoints vs. Azure ML Managed Endpoints for Open Models
+    aliases: [self-hosted vllm on cloud gpus]
+    level: advanced
+    prerequisites: [private-networking-privatelink-for-ai]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-online
+      - https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+
+  - id: bedrock-flows-vs-foundry-prompt-flow
+    track: azure-aws-data-ai
+    name: Amazon Bedrock Flows vs. Azure AI Foundry Prompt Flow
+    aliases: [visual dag orchestration]
+    level: intermediate
+    prerequisites: [azure-ai-foundry-vs-aws-bedrock]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html
+      - https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/prompt-flow
+
+  - id: bedrock-data-automation-vs-content-understanding
+    track: azure-aws-data-ai
+    name: Bedrock Data Automation vs. Azure AI Content Understanding
+    aliases: [multimodal ingestion pipelines]
+    level: intermediate
+    prerequisites: [document-intelligence-vs-textract]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/bda.html
+      - https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview
+
+  - id: cloud-disaster-recovery-for-ai-workloads
+    track: azure-aws-data-ai
+    name: Multi-Region Resilience and Failover for Cloud AI Workloads
+    aliases: [active-active genai architecture]
+    level: advanced
+    prerequisites: [cross-region-inference-and-spillover, ai-gateway-apim-vs-bedrock-gateway]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/well-architected/reliability/

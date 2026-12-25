@@ -1,0 +1,134 @@
+{
+  "version": "1.0",
+  "track": "agentic-ai",
+  "generated_at": "2026-12-25T18:48:49.710625+00:00",
+  "count": 14,
+  "lessons": [
+    {
+      "id": "agentic-ai__dry-run-and-confirmation-gates__2026-12-26",
+      "concept_id": "dry-run-and-confirmation-gates",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Dry-Run Modes and Confirmation Gates",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__dry-run-and-confirmation-gates__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__evaluator-optimizer-pattern__2026-12-26",
+      "concept_id": "evaluator-optimizer-pattern",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "The Evaluator-Optimizer Loop",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__evaluator-optimizer-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__function-calling-basics__2026-12-25",
+      "concept_id": "function-calling-basics",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Function Calling and Tool Use Fundamentals",
+      "published_on": "2026-12-25",
+      "path": "lessons/agentic-ai/agentic-ai__function-calling-basics__2026-12-25.json"
+    },
+    {
+      "id": "agentic-ai__multi-turn-message-history__2026-12-26",
+      "concept_id": "multi-turn-message-history",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Multi-Turn Conversation and State History",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__multi-turn-message-history__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__orchestrator-workers-pattern__2026-12-26",
+      "concept_id": "orchestrator-workers-pattern",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Orchestrator-Workers Pattern",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__orchestrator-workers-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__parallelization-pattern__2026-12-26",
+      "concept_id": "parallelization-pattern",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Sectioning and Voting Parallelization in Agentic Systems",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__parallelization-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__prompt-chaining-pattern__2026-12-26",
+      "concept_id": "prompt-chaining-pattern",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Prompt Chaining Workflow",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__prompt-chaining-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__react-agent-loop__2026-12-25",
+      "concept_id": "react-agent-loop",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "published_on": "2026-12-25",
+      "path": "lessons/agentic-ai/agentic-ai__react-agent-loop__2026-12-25.json"
+    },
+    {
+      "id": "agentic-ai__read-only-vs-mutating-tools__2026-12-26",
+      "concept_id": "read-only-vs-mutating-tools",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Model Context Protocol Tool Definitions and Annotations",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__read-only-vs-mutating-tools__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__routing-workflow-pattern__2026-12-26",
+      "concept_id": "routing-workflow-pattern",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Intent Routing Workflow in Agentic Systems",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__routing-workflow-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__stop-conditions-and-budgets__2026-12-25",
+      "concept_id": "stop-conditions-and-budgets",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Controlling Autonomous Agent Loops with Stop Conditions and Step Budgets",
+      "published_on": "2026-12-25",
+      "path": "lessons/agentic-ai/agentic-ai__stop-conditions-and-budgets__2026-12-25.json"
+    },
+    {
+      "id": "agentic-ai__structured-outputs__2026-12-25",
+      "concept_id": "structured-outputs",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Structured Outputs and JSON Schema Enforcement",
+      "published_on": "2026-12-25",
+      "path": "lessons/agentic-ai/agentic-ai__structured-outputs__2026-12-25.json"
+    },
+    {
+      "id": "agentic-ai__system-prompt-design__2026-12-26",
+      "concept_id": "system-prompt-design",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Prompt Engineering, Message Roles, and the Responses API",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__workflow-vs-agent__2026-12-25",
+      "concept_id": "workflow-vs-agent",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Workflows vs. Autonomous Agents in Agentic Systems",
+      "published_on": "2026-12-25",
+      "path": "lessons/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.json"
+    }
+  ]
+}

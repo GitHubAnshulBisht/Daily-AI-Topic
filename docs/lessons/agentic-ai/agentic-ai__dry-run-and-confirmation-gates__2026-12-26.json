@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__dry-run-and-confirmation-gates__2026-12-26",
+  "concept_id": "dry-run-and-confirmation-gates",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Dry-Run Modes and Confirmation Gates",
+  "what": "Dry-run modes and confirmation gates use a human-in-the-loop (HITL) flow to pause agent execution until a person approves or rejects sensitive tool calls. Tools can explicitly declare when they require approval, and any run results surface these pending approvals as interruptions. Using serialization mechanics like RunState, a paused execution run can be serialized, persisted to disk or external stores, and later resumed after decisions are made.\n\nApproval requirements are run-wide and apply across top-level agents, handoffs, and nested agent tool executions. When a nested agent tool raises an approval requirement, the interruption surfaces on the outer run, requiring approval or rejection on the outer RunState before resuming the original top-level run. Tools such as function tools, Agent.as_tool, ShellTool, ApplyPatchTool, and local or hosted MCP servers support these approval workflows either via explicit configuration or custom decision-making callables.\n\nCallable approval rules inspect tool parameters and fail closed if the SDK cannot safely inspect arguments (such as missing, empty, or malformed JSON data, or non-standard constants like NaN). Additionally, decisions can be made sticky using options like always_approve=True or always_reject=True, or handled programmatically via dedicated callbacks to bypass manual confirmation when code logic dictates.",
+  "why": "In production data engineering and enterprise AI architectures, autonomous agents frequently connect to destructive capabilities, such as deleting data stores, modifying file patches, executing shell commands, or publishing downstream assets. Confirmation gates act as robust safety barriers, preventing uncontrolled agent behaviors from executing arbitrary or unintended mutations.\n\nSerializing paused execution states enables durable, long-running agent workflows that can wait for human reviewers or even timers (such as scheduled waits) across worker restarts or different infrastructure nodes. This decouples the compute lifecycle of the agent runner from interactive human intervention or asynchronous delays without losing conversation context or execution state.",
+  "example": "import asyncio\nfrom agents import Agent, Runner, RunState\nfrom agents.decorators import tool\n\nasync def needs_oakland_approval(_ctx, params, _call_id):\n    return \"Oakland\" in params.get(\"city\", \"\")\n\n@tool(needs_approval=needs_oakland_approval)\nasync def get_temperature(city: str) -> str:\n    return f\"The temperature in {city} is 20° Celsius\"\n\nagent = Agent(\n    name=\"Weather assistant\",\n    instructions=\"Answer weather questions with the provided tools.\",\n    tools=[get_temperature],\n)\n\nasync def main() -> None:\n    result = await Runner.run(agent, \"What is the temperature in Oakland?\")\n    if result.interruptions:\n        state = result.to_state()\n        for interruption in result.interruptions:\n            # Programmatically or manually decide approval\n            state.reject(interruption)\n        result = await Runner.run(agent, state)\n        print(result.final_output)\n\nif __name__ == \"__main__\":\n    asyncio.run(main())",
+  "when_not_to_use": "Avoid confirmation gates and human-in-the-loop interruptions for high-throughput, read-only analytical operations or fully automated ingestion pipelines where human latency would violate system SLAs. Simpler programmatic callbacks or automated guardrails are preferred when human intervention is physically impossible or operationally unnecessary.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; implemented via the OpenAI Agents SDK runtime, but durable state persistence can utilize Azure Blob Storage or Azure Cosmos DB for saving serialized RunState JSON.",
+    "aws": "Not cloud-specific; implemented via the OpenAI Agents SDK runtime, but durable state persistence can utilize Amazon S3 or Amazon DynamoDB for saving serialized RunState JSON."
+  },
+  "deeper": "The source documentation reveals that callable approval rules fail closed under conditions where argument safety cannot be verified—such as missing parameters, whitespace-only contents, malformed JSON, non-object JSON values (like null or lists), or non-standard constants like NaN and Infinity. Furthermore, sticky decisions (always_approve=True or always_reject=True) create persistence challenges: for local ShellTool and ApplyPatchTool, sticky decisions match the tool type and name rather than the specific owning agent, meaning shared approval states can inadvertently apply across agent handoffs even if execution permissions differ. For HostedMCPTool, sticky decisions match the combination of server label and tool name. Developers must carefully manage RunContextWrapper lifecycles and use per-call decisions when distinct security contexts or strict permissions apply.",
+  "quiz": [
+    {
+      "question": "What happens when an argument inspection fails due to malformed JSON or non-standard constants like NaN in a callable approval rule?",
+      "options": [
+        "The tool call is automatically approved.",
+        "The callable is skipped and the call requires manual approval (fails closed).",
+        "An unhandled exception crashes the entire runner process.",
+        "The argument is coerced into a default empty string."
+      ],
+      "answer_index": 1,
+      "explanation": "Callable approval rules fail closed when the SDK cannot safely inspect arguments, meaning the callable is not invoked and manual approval is required."
+    },
+    {
+      "question": "How do interruptions surface when a tool inside a nested Agent.as_tool() execution requires approval?",
+      "options": [
+        "They must be approved directly inside the nested agent's inner run state.",
+        "They cause an immediate fatal error on the outer runner.",
+        "The interruption surfaces on the outer run, requiring approval on the outer RunState.",
+        "They are automatically ignored by the SDK."
+      ],
+      "answer_index": 2,
+      "explanation": "Nested interruptions still surface on the outer run, so you approve or reject them on the outer RunState and resume the original top-level run."
+    },
+    {
+      "question": "What is a key architectural consideration regarding sticky decisions (always_approve=True) for local ShellTool and ApplyPatchTool?",
+      "options": [
+        "They are strictly scoped to the exact individual agent instance that requested them.",
+        "They match the tool type and name, meaning they can apply across different agents after a handoff regardless of differing permissions.",
+        "They automatically expire after five minutes.",
+        "They require an active database connection to function."
+      ],
+      "answer_index": 1,
+      "explanation": "For local ShellTool and ApplyPatchTool, sticky decisions match the tool type and name rather than the owning agent, allowing them to carry over across handoffs."
+    }
+  ],
+  "source_urls": [
+    "https://openai.github.io/openai-agents-python/human_in_the_loop/"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}

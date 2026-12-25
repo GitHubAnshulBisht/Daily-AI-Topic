@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__react-agent-loop__2026-12-25",
+  "concept_id": "react-agent-loop",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "what": "The ReAct (Reason + Act) framework explores the use of large language models (LLMs) to generate both reasoning traces and task-specific actions in an interleaved manner. Traditionally, reasoning (such as chain-of-thought prompting) and acting (such as action plan generation) have been studied as separate topics. ReAct combines them to create a synergy where the two components support each other.\n\nIn this loop, reasoning traces help the model induce, track, and update action plans as well as handle exceptions. Meanwhile, actions allow the model to interface with external sources, such as knowledge bases or environments, to gather additional information. By alternating between thinking and doing, the model can dynamically adjust its trajectory based on real-world feedback from external tools.",
+  "why": "For data engineers and architects building production AI systems, relying purely on static LLM generation often leads to hallucinations and error propagation, especially in complex knowledge-intensive tasks. ReAct overcomes these issues by letting the model interact with external environments or knowledge bases (like a Wikipedia API or enterprise data systems) to retrieve ground truth.\n\nFurthermore, ReAct generates human-like task-solving trajectories that provide better interpretability and trustworthiness compared to methods that lack explicit reasoning or acting components. This visibility is vital for auditing, debugging, and monitoring production agent architectures.",
+  "example": "```python\n# Conceptual representation of a ReAct loop interacting with an external tool\nimport json\n\ndef react_step(query, history=[]):\n    # Prompt the LLM to generate a thought and an action\n    prompt = f\"Query: {query}\\nHistory: {history}\\nFormat: Thought: ... \\n Action: ...\"\n    response = call_llm(prompt)\n    \n    thought, action = parse_response(response)\n    \n    if action.startswith(\"Search\"):\n        # Interface with an external knowledge base or API\n        observation = wikipedia_api_search(action_argument)\n        return react_step(query, history + [(thought, action, observation)])\n    else:\n        return action\n```",
+  "when_not_to_use": "ReAct introduces latency and higher token costs due to the multi-turn interleaved loop of generating thoughts, actions, and handling observations. For simple, deterministic tasks or low-latency transactional queries where a standard prompt or direct API call suffices, ReAct is an unnecessary overhead.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; can be implemented using Azure OpenAI Service hosted models combined with Azure Functions or Azure App Service to execute external actions and API calls.",
+    "aws": "Not cloud-specific; can be implemented using Amazon Bedrock hosted models combined with AWS Lambda or Amazon ECS to orchestrate the reasoning and external environment interactions."
+  },
+  "deeper": "According to the source research, ReAct successfully applies to question answering (HotpotQA) and fact verification (Fever) by overcoming hallucination and error propagation through a simple Wikipedia API. In interactive decision-making benchmarks like ALFWorld and WebShop, ReAct outperforms imitation and reinforcement learning methods by absolute success rates of 34% and 10% respectively, even when prompted with only one or two in-context examples.",
+  "quiz": [
+    {
+      "question": "What are the two core components combined in an interleaved manner within the ReAct framework?",
+      "options": [
+        "Fine-tuning and reinforcement learning",
+        "Reasoning traces and task-specific actions",
+        "Data ingestion and vector embedding",
+        "Prompt caching and model distillation"
+      ],
+      "answer_index": 1,
+      "explanation": "ReAct synergizes reasoning traces and task-specific actions so they can work together."
+    },
+    {
+      "question": "How does ReAct address hallucination and error propagation in question answering tasks like HotpotQA?",
+      "options": [
+        "By increasing the model parameter size",
+        "By using reinforcement learning from human feedback",
+        "By interacting with external sources like a Wikipedia API",
+        "By completely removing chain-of-thought prompting"
+      ],
+      "answer_index": 2,
+      "explanation": "ReAct interacts with external sources such as a Wikipedia API to gather information and ground its responses."
+    },
+    {
+      "question": "What advantage do ReAct trajectories offer over methods without reasoning or acting components?",
+      "options": [
+        "Lower API latency and reduced token consumption",
+        "Improved human interpretability and trustworthiness",
+        "Elimination of the need for external APIs",
+        "Automatic database schema generation"
+      ],
+      "answer_index": 1,
+      "explanation": "ReAct generates human-like task-solving trajectories that provide better interpretability and trustworthiness."
+    }
+  ],
+  "source_urls": [
+    "https://arxiv.org/abs/2210.03629"
+  ],
+  "published_on": "2026-12-25",
+  "version": "1.0"
+}

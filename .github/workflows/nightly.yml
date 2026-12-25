@@ -1,0 +1,114 @@
+name: Nightly AI Topic Pipeline & Pages Deploy
+
+on:
+  schedule:
+    - cron: "30 20 * * *" # 20:30 UTC = 02:00 IST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Generation mode (auto = 2d news/update, 5d concepts)"
+        required: false
+        default: "auto"
+        type: choice
+        options: ["auto", "concept", "news"]
+      tracks:
+        description: "Space-separated tracks (blank = all 4 tracks)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: "nightly-pipeline"
+  cancel-in-progress: false
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pipeline dependencies
+        working-directory: pipeline
+        run: pip install -e ".[dev]"
+
+      - name: Run offline tests
+        working-directory: pipeline
+        run: pytest -q
+
+      - name: Run nightly pipeline
+        id: nightly
+        working-directory: pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set +e
+          ARGS="--mode ${{ inputs.mode || 'auto' }}"
+          if [ -n "${{ inputs.tracks }}" ]; then
+            ARGS="$ARGS --tracks ${{ inputs.tracks }}"
+          fi
+          python -m pipeline.nightly $ARGS
+          EXIT_CODE=$?
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          if [ "$EXIT_CODE" -ne 0 ] && [ "$EXIT_CODE" -ne 2 ]; then
+            exit $EXIT_CODE
+          fi
+
+      - name: Commit generated lessons and static site
+        if: always() && (steps.nightly.outputs.exit_code == '0' || steps.nightly.outputs.exit_code == '2')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add content/ docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: nightly AI lessons ($(date -u +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Setup Pages
+        if: steps.nightly.outputs.exit_code == '0' || steps.nightly.outputs.exit_code == '2'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.nightly.outputs.exit_code == '0' || steps.nightly.outputs.exit_code == '2'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+
+      - name: Deploy to GitHub Pages
+        if: steps.nightly.outputs.exit_code == '0' || steps.nightly.outputs.exit_code == '2'
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Open issue on 7-day empty feed
+        if: steps.nightly.outputs.exit_code == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STALE=$(python -c "import json; d=json.load(open('content/feed_health.json')); print(', '.join(d.get('stale_feeds', [])))")
+          gh issue create \
+            --title "Feed alert: source(s) empty for 7+ days ($STALE)" \
+            --body "The nightly pipeline detected feed(s) returning no items for at least 7 days: $STALE. Check content/feed_health.json and workflow run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."
+
+      - name: Open issue on pipeline failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Nightly AI pipeline failed ($(date -u +%Y-%m-%d))" \
+            --body "Nightly pipeline run failed. Inspect logs at ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."

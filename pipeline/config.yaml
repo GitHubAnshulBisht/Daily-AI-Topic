@@ -1,0 +1,36 @@
+version: "1.0"
+
+models:
+  writer: "gemini-3.8-flash"
+  checker: "gemini-3.5-flash-lite"
+  ranking: "gemini-3.5-flash-lite"
+  fallback: "gemini-3.5-flash-lite"
+
+rate_limits:
+  max_retries: 2
+  initial_backoff_seconds: 1.5
+  max_backoff_seconds: 20.0
+  jitter_seconds: 0.5
+  request_delay_seconds: 0.5
+
+pipeline:
+  max_source_chars: 18000
+  fetch_timeout_seconds: 20.0
+  similarity_threshold: 0.72
+  lesson_version: "1.0"
+  tracks:
+    - genai
+    - agentic-ai
+    - ai-models
+    - azure-aws-data-ai
+  nightly_max_per_track: 1
+  news_weekdays_utc: [1, 4]  # Tuesday (1) and Friday (4): 2 days news/update, 5 days concepts
+  feed_stale_days: 7
+
+paths:
+  concepts_dir: "../content/concepts"
+  sources_file: "../content/sources.yaml"
+  lessons_dir: "../content/lessons"
+  exports_dir: "../content/exports"
+  feed_health_file: "../content/feed_health.json"
+  schema_file: "../schemas/lesson.schema.json"

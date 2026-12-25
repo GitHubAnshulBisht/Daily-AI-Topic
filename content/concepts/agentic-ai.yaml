@@ -1,0 +1,1836 @@
+track: agentic-ai
+version: "1.0"
+concepts:
+  # =========================================================================
+  # Tier 1: Foundations & Core Agent Loop (1-20)
+  # =========================================================================
+  - id: workflow-vs-agent
+    track: agentic-ai
+    name: Workflows vs. Autonomous Agents
+    aliases: [agentic spectrum, deterministic workflows vs agents]
+    level: foundational
+    prerequisites: []
+    source_urls:
+      - https://www.anthropic.com/engineering/building-effective-agents
+
+  - id: system-prompt-design
+    track: agentic-ai
+    name: System Prompts and Role Instructions
+    aliases: [system instructions, developer prompts]
+    level: foundational
+    prerequisites: [workflow-vs-agent]
+    source_urls:
+      - https://platform.openai.com/docs/guides/text
+
+  - id: structured-outputs
+    track: agentic-ai
+    name: Structured Outputs and JSON Schema Enforcement
+    aliases: [json mode, constrained decoding, schema-guided output]
+    level: foundational
+    prerequisites: [system-prompt-design]
+    source_urls:
+      - https://ai.google.dev/gemini-api/docs/structured-output
+      - https://platform.openai.com/docs/guides/structured-outputs
+
+  - id: function-calling-basics
+    track: agentic-ai
+    name: Function Calling and Tool Use
+    aliases: [tool calling, tool use]
+    level: foundational
+    prerequisites: [structured-outputs]
+    source_urls:
+      - https://ai.google.dev/gemini-api/docs/function-calling
+      - https://platform.openai.com/docs/guides/function-calling
+
+  - id: tool-schema-definition
+    track: agentic-ai
+    name: Tool Input Schema Definition
+    aliases: [tool parameter schema, json schema for tools]
+    level: foundational
+    prerequisites: [function-calling-basics]
+    source_urls:
+      - https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use
+
+  - id: tool-result-handling
+    track: agentic-ai
+    name: Tool Execution and Result Injection
+    aliases: [tool_result, function response]
+    level: foundational
+    prerequisites: [function-calling-basics]
+    source_urls:
+      - https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use
+
+  - id: react-agent-loop
+    track: agentic-ai
+    name: ReAct (Reason + Act) Agent Loop
+    aliases: [react pattern, thought-action-observation]
+    level: foundational
+    prerequisites: [tool-result-handling]
+    source_urls:
+      - https://arxiv.org/abs/2210.03629
+
+  - id: multi-turn-message-history
+    track: agentic-ai
+    name: Multi-Turn Conversation and State History
+    aliases: [message history, conversation state]
+    level: foundational
+    prerequisites: [react-agent-loop]
+    source_urls:
+      - https://platform.openai.com/docs/guides/conversation-state
+
+  - id: parallel-tool-calling
+    track: agentic-ai
+    name: Parallel Tool Calling
+    aliases: [batch tool calls, concurrent function calling]
+    level: foundational
+    prerequisites: [tool-result-handling]
+    source_urls:
+      - https://ai.google.dev/gemini-api/docs/function-calling
+
+  - id: stop-conditions-and-budgets
+    track: agentic-ai
+    name: Stop Conditions and Step Budgets
+    aliases: [max iterations, termination conditions]
+    level: foundational
+    prerequisites: [react-agent-loop]
+    source_urls:
+      - https://www.anthropic.com/engineering/building-effective-agents
+
+  - id: prompt-chaining-pattern
+    track: agentic-ai
+    name: Prompt Chaining Workflow
+    aliases: [sequential pipeline, step-by-step chaining]
+    level: foundational
+    prerequisites: [workflow-vs-agent]
+    source_urls:
+      - https://www.anthropic.com/engineering/building-effective-agents
+
+  - id: routing-workflow-pattern
+    track: agentic-ai
+    name: Intent Routing Workflow
+    aliases: [llm router, semantic routing]
+    level: foundational
+    prerequisites: [prompt-chaining-pattern, structured-outputs]
+    source_urls:
+      - https://www.anthropic.com/engineering/building-effective-agents
+
+  - id: parallelization-pattern
+    track: agentic-ai
+    name: Sectioning and Voting Parallelization
+    aliases: [parallel llm calls, map-vote]
+    level: foundational
+    prerequisites: [prompt-chaining-pattern]
+    source_urls:
+      - https://www.anthropic.com/engineering/building-effective-agents
+
+  - id: orchestrator-workers-pattern
+    track: agentic-ai
+    name: Orchestrator-Workers Pattern
+    aliases: [dynamic task delegation]
+    level: intermediate
+    prerequisites: [routing-workflow-pattern, parallelization-pattern]
+    source_urls:
+      - https://www.anthropic.com/engineering/building-effective-agents
+
+  - id: evaluator-optimizer-pattern
+    track: agentic-ai
+    name: Evaluator-Optimizer Loop
+    aliases: [generate-critique loop, iterative refinement]
+    level: intermediate
+    prerequisites: [prompt-chaining-pattern]
+    source_urls:
+      - https://www.anthropic.com/engineering/building-effective-agents
+
+  - id: streaming-agent-events
+    track: agentic-ai
+    name: Streaming Agent Events and Intermediate Steps
+    aliases: [token streaming, event streaming]
+    level: foundational
+    prerequisites: [react-agent-loop]
+    source_urls:
+      - https://openai.github.io/openai-agents-python/streaming/
+
+  - id: tool-error-recovery
+    track: agentic-ai
+    name: Tool Error Recovery and Self-Correction
+    aliases: [graceful tool failure, retry with feedback]
+    level: intermediate
+    prerequisites: [tool-result-handling, stop-conditions-and-budgets]
+    source_urls:
+      - https://www.anthropic.com/engineering/writing-tools-for-agents
+
+  - id: context-window-budgeting
+    track: agentic-ai
+    name: Context Window Budgeting for Agents
+    aliases: [token budget, context management]
+    level: foundational
+    prerequisites: [multi-turn-message-history]
+    source_urls:
+      - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+
+  - id: token-and-latency-accounting
+    track: agentic-ai
+    name: Token and Latency Cost Accounting
+    aliases: [agent cost tracking, usage metering]
+    level: foundational
+    prerequisites: [context-window-budgeting]
+    source_urls:
+      - https://ai.google.dev/gemini-api/docs/tokens
+
+  - id: agent-sdk-abstractions
+    track: agentic-ai
+    name: Agent Runtime and Runner Abstractions
+    aliases: [agent loop runner, sdk runtime]
+    level: foundational
+    prerequisites: [react-agent-loop, stop-conditions-and-budgets]
+    source_urls:
+      - https://openai.github.io/openai-agents-python/running_agents/
+
+  # =========================================================================
+  # Tier 2: Tool Design & Execution Environments (21-40)
+  # =========================================================================
+  - id: tool-description-engineering
+    track: agentic-ai
+    name: Tool Description Engineering (ACI)
+    aliases: [agent-computer interface, tool prompt engineering]
+    level: intermediate
+    prerequisites: [tool-schema-definition]
+    source_urls:
+      - https://www.anthropic.com/engineering/writing-tools-for-agents
+
+  - id: tool-namespacing
+    track: agentic-ai
+    name: Tool Namespacing and Disambiguation
+    aliases: [tool prefixing, tool collision avoidance]
+    level: intermediate
+    prerequisites: [tool-description-engineering]
+    source_urls:
+      - https://www.anthropic.com/engineering/writing-tools-for-agents
+
+  - id: thin-vs-thick-tool-surfaces
+    track: agentic-ai
+    name: Thin vs. Consolidated Tool Surfaces
+    aliases: [tool granularity, coarse-grained tools]
+    level: intermediate
+    prerequisites: [tool-description-engineering]
+    source_urls:
+      - https://www.anthropic.com/engineering/writing-tools-for-agents
+
+  - id: idempotent-tool-design
+    track: agentic-ai
+    name: Idempotent Tool Design
+    aliases: [idempotency keys, safe tool retries]
+    level: intermediate
+    prerequisites: [tool-error-recovery]
+    source_urls:
+      - https://www.anthropic.com/engineering/writing-tools-for-agents
+
+  - id: read-only-vs-mutating-tools
+    track: agentic-ai
+    name: Read-Only vs. Mutating Tool Classification
+    aliases: [side-effect classification, safe vs unsafe tools]
+    level: intermediate
+    prerequisites: [tool-schema-definition]
+    source_urls:
+      - https://modelcontextprotocol.io/specification/2025-03-26/server/tools
+
+  - id: dry-run-and-confirmation-gates
+    track: agentic-ai
+    name: Dry-Run Modes and Confirmation Gates
+    aliases: [plan preview, action confirmation]
+    level: intermediate
+    prerequisites: [read-only-vs-mutating-tools]
+    source_urls:
+      - https://openai.github.io/openai-agents-python/human_in_the_loop/
+
+  - id: code-execution-sandboxes
+    track: agentic-ai
+    name: Code Execution Sandboxes for Agents
+    aliases: [code interpreter, sandboxed python]
+    level: intermediate
+    prerequisites: [function-calling-basics]
+    source_urls:
+      - https://ai.google.dev/gemini-api/docs/code-execution
+
+  - id: sql-and-pyspark-agent-tools
+    track: agentic-ai
+    name: SQL and PySpark Execution Tools
+    aliases: [database query tools, lakehouse query tools]
+    level: intermediate
+    prerequisites: [code-execution-sandboxes, read-only-vs-mutating-tools]
+    source_urls:
+      - https://python.langchain.com/docs/tutorials/sql_qa/
+
+  - id: api-wrapper-tools
+    track: agentic-ai
+    name: REST and GraphQL API Wrapper Tools
+    aliases: [http tools, api action groups]
+    level: intermediate
+    prerequisites: [tool-schema-definition]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-create.html
+
+  - id: computer-use-and-browser-tools
+    track: agentic-ai
+    name: Browser and Computer-Use Tools
+    aliases: [gui agents, dom automation]
+    level: intermediate
+    prerequisites: [react-agent-loop]
+    source_urls:
+      - https://docs.anthropic.com/en/docs/agents-and-tools/computer-use
+
+  - id: filesystem-and-workspace-tools
+    track: agentic-ai
+    name: Workspace-Scoped File System Tools
+    aliases: [file editing tools, repo search tools]
+    level: intermediate
+    prerequisites: [read-only-vs-mutating-tools]
+    source_urls:
+      - https://www.anthropic.com/engineering/swe-bench-sonnet
+
+  - id: tool-output-truncation-and-pagination
+    track: agentic-ai
+    name: Tool Output Truncation and Pagination
+    aliases: [token-efficient tool responses, cursor pagination]
+    level: intermediate
+    prerequisites: [context-window-budgeting, thin-vs-thick-tool-surfaces]
+    source_urls:
+      - https://www.anthropic.com/engineering/writing-tools-for-agents
+
+  - id: tool-output-caching
+    track: agentic-ai
+    name: Deterministic Tool Output Caching
+    aliases: [tool memoization, response caching]
+    level: intermediate
+    prerequisites: [idempotent-tool-design]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/persistence/
+
+  - id: dynamic-tool-selection
+    track: agentic-ai
+    name: Dynamic Tool Discovery and Retrieval
+    aliases: [tool rag, on-demand tool loading]
+    level: advanced
+    prerequisites: [tool-namespacing, context-window-budgeting]
+    source_urls:
+      - https://www.anthropic.com/engineering/code-execution-with-mcp
+
+  - id: tool-rate-limiting-and-circuit-breakers
+    track: agentic-ai
+    name: Tool Rate Limiting and Circuit Breakers
+    aliases: [backoff for tools, fault isolation]
+    level: intermediate
+    prerequisites: [tool-error-recovery]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker
+
+  - id: secrets-isolation-in-tools
+    track: agentic-ai
+    name: Credential and Secrets Isolation in Tools
+    aliases: [token vaulting, out-of-band auth]
+    level: intermediate
+    prerequisites: [api-wrapper-tools]
+    source_urls:
+      - https://owasp.org/www-project-top-10-for-large-language-model-applications/
+
+  - id: ephemeral-vs-persistent-sandboxes
+    track: agentic-ai
+    name: Ephemeral vs. Persistent Execution Sandboxes
+    aliases: [session containers, stateful sandboxes]
+    level: intermediate
+    prerequisites: [code-execution-sandboxes]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/container-apps/sessions
+
+  - id: container-and-microvm-isolation
+    track: agentic-ai
+    name: Container and MicroVM Sandbox Isolation
+    aliases: [hypervisor isolation, gvisor, firecracker]
+    level: advanced
+    prerequisites: [ephemeral-vs-persistent-sandboxes]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/container-apps/sessions
+
+  - id: tool-io-validation
+    track: agentic-ai
+    name: Runtime Tool Input and Output Validation
+    aliases: [pydantic tool validation, guardrails on tool args]
+    level: intermediate
+    prerequisites: [tool-schema-definition]
+    source_urls:
+      - https://openai.github.io/openai-agents-python/tools/
+
+  - id: tool-versioning-and-deprecation
+    track: agentic-ai
+    name: Tool Versioning and Backward Compatibility
+    aliases: [tool contract evolution]
+    level: advanced
+    prerequisites: [tool-io-validation]
+    source_urls:
+      - https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
+
+  # =========================================================================
+  # Tier 3: Planning, Reasoning & Control Flow (41-60)
+  # =========================================================================
+  - id: chain-of-thought-in-agents
+    track: agentic-ai
+    name: Chain-of-Thought Reasoning in Agents
+    aliases: [cot prompting, scratchpad reasoning]
+    level: foundational
+    prerequisites: [react-agent-loop]
+    source_urls:
+      - https://arxiv.org/abs/2201.11903
+
+  - id: tree-of-thoughts
+    track: agentic-ai
+    name: Tree of Thoughts (ToT) Search
+    aliases: [branching reasoning, lookahead search]
+    level: intermediate
+    prerequisites: [chain-of-thought-in-agents]
+    source_urls:
+      - https://arxiv.org/abs/2305.10601
+
+  - id: graph-of-thoughts
+    track: agentic-ai
+    name: Graph of Thoughts (GoT)
+    aliases: [non-linear reasoning graphs]
+    level: advanced
+    prerequisites: [tree-of-thoughts]
+    source_urls:
+      - https://arxiv.org/abs/2308.09687
+
+  - id: plan-and-execute-pattern
+    track: agentic-ai
+    name: Plan-and-Execute Architecture
+    aliases: [plan-then-act, upfront planning]
+    level: intermediate
+    prerequisites: [react-agent-loop, prompt-chaining-pattern]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/tutorials/plan-and-execute/plan-and-execute/
+
+  - id: hierarchical-task-decomposition
+    track: agentic-ai
+    name: Hierarchical Task Decomposition
+    aliases: [subgoal decomposition, htn planning]
+    level: intermediate
+    prerequisites: [plan-and-execute-pattern]
+    source_urls:
+      - https://arxiv.org/abs/2305.10601
+
+  - id: dynamic-replanning
+    track: agentic-ai
+    name: Dynamic Replanning on Observation Drift
+    aliases: [adaptive planning, plan revision]
+    level: intermediate
+    prerequisites: [plan-and-execute-pattern, tool-error-recovery]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/tutorials/plan-and-execute/plan-and-execute/
+
+  - id: self-critique-and-reflection
+    track: agentic-ai
+    name: Self-Critique and Reflection Loops
+    aliases: [self-refine, critic step]
+    level: intermediate
+    prerequisites: [evaluator-optimizer-pattern]
+    source_urls:
+      - https://arxiv.org/abs/2303.17651
+
+  - id: reflexion-verbal-reinforcement
+    track: agentic-ai
+    name: Reflexion (Verbal Reinforcement Learning)
+    aliases: [episodic self-reflection]
+    level: intermediate
+    prerequisites: [self-critique-and-reflection]
+    source_urls:
+      - https://arxiv.org/abs/2303.11366
+
+  - id: lats-agent-tree-search
+    track: agentic-ai
+    name: Language Agent Tree Search (LATS)
+    aliases: [mcts with llms]
+    level: advanced
+    prerequisites: [tree-of-thoughts, reflexion-verbal-reinforcement]
+    source_urls:
+      - https://arxiv.org/abs/2310.04406
+
+  - id: mcts-for-code-and-planning
+    track: agentic-ai
+    name: Monte Carlo Tree Search for Agentic Planning
+    aliases: [mcts planning, value-guided search]
+    level: advanced
+    prerequisites: [lats-agent-tree-search]
+    source_urls:
+      - https://arxiv.org/abs/2310.04406
+
+  - id: backtracking-and-state-rollback
+    track: agentic-ai
+    name: Backtracking and State Rollback
+    aliases: [checkpoint rewind, undoable actions]
+    level: intermediate
+    prerequisites: [dynamic-replanning]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/time-travel/
+
+  - id: human-in-the-loop-checkpoints
+    track: agentic-ai
+    name: Human-in-the-Loop (HITL) Approval Checkpoints
+    aliases: [human-on-the-loop, approval interrupts]
+    level: intermediate
+    prerequisites: [dry-run-and-confirmation-gates]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/
+
+  - id: interruptible-resumable-execution
+    track: agentic-ai
+    name: Interruptible and Resumable Agent Execution
+    aliases: [suspend and resume, async human input]
+    level: intermediate
+    prerequisites: [human-in-the-loop-checkpoints]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/
+
+  - id: speculative-execution-in-agents
+    track: agentic-ai
+    name: Speculative Execution in Agent Pipelines
+    aliases: [parallel speculation, eager tool prefetch]
+    level: advanced
+    prerequisites: [parallel-tool-calling]
+    source_urls:
+      - https://arxiv.org/abs/2312.04511
+
+  - id: goal-drift-detection
+    track: agentic-ai
+    name: Goal Drift Detection in Long-Horizon Runs
+    aliases: [task alignment check, scope creep guard]
+    level: advanced
+    prerequisites: [stop-conditions-and-budgets, dynamic-replanning]
+    source_urls:
+      - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+
+  - id: invariant-and-constraint-checking
+    track: agentic-ai
+    name: Deterministic Invariant and Constraint Checking
+    aliases: [policy assertions, pre-post conditions]
+    level: intermediate
+    prerequisites: [tool-io-validation]
+    source_urls:
+      - https://openai.github.io/openai-agents-python/guardrails/
+
+  - id: reasoning-effort-budgeting
+    track: agentic-ai
+    name: Adaptive Reasoning-Effort Budgeting
+    aliases: [thinking tokens budget, dynamic reasoning depth]
+    level: intermediate
+    prerequisites: [token-and-latency-accounting, chain-of-thought-in-agents]
+    source_urls:
+      - https://ai.google.dev/gemini-api/docs/thinking
+
+  - id: test-time-compute-scaling
+    track: agentic-ai
+    name: Test-Time Compute Scaling for Agents
+    aliases: [inference-time scaling, best-of-n sampling]
+    level: advanced
+    prerequisites: [reasoning-effort-budgeting, tree-of-thoughts]
+    source_urls:
+      - https://arxiv.org/abs/2408.03314
+
+  - id: confidence-estimation-and-abstention
+    track: agentic-ai
+    name: Confidence Estimation and Agent Abstention
+    aliases: [knowing when not to act, selective abstention]
+    level: intermediate
+    prerequisites: [self-critique-and-reflection]
+    source_urls:
+      - https://arxiv.org/abs/2305.18290
+
+  - id: uncertainty-triggered-escalation
+    track: agentic-ai
+    name: Uncertainty-Triggered Human Escalation
+    aliases: [confidence-based handoff, fallback to human]
+    level: intermediate
+    prerequisites: [confidence-estimation-and-abstention, human-in-the-loop-checkpoints]
+    source_urls:
+      - https://openai.github.io/openai-agents-python/human_in_the_loop/
+
+  # =========================================================================
+  # Tier 4: Memory & State Management (61-80)
+  # =========================================================================
+  - id: short-term-working-memory
+    track: agentic-ai
+    name: Short-Term Working Memory in Context
+    aliases: [scratchpad memory, in-context state]
+    level: foundational
+    prerequisites: [multi-turn-message-history, context-window-budgeting]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/memory/
+
+  - id: context-compaction-and-summarization
+    track: agentic-ai
+    name: Context Compaction and Progressive Summarization
+    aliases: [history compression, rolling summary]
+    level: intermediate
+    prerequisites: [short-term-working-memory]
+    source_urls:
+      - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+
+  - id: sliding-window-memory
+    track: agentic-ai
+    name: Sliding Window vs. Selective Retention Memory
+    aliases: [token trimming, message windowing]
+    level: foundational
+    prerequisites: [short-term-working-memory]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/memory/
+
+  - id: episodic-memory-for-agents
+    track: agentic-ai
+    name: Episodic Memory (Past Trajectories)
+    aliases: [experience replay, few-shot trajectory memory]
+    level: intermediate
+    prerequisites: [short-term-working-memory, reflexion-verbal-reinforcement]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/memory/
+
+  - id: semantic-long-term-memory
+    track: agentic-ai
+    name: Semantic Long-Term Memory (Facts & Knowledge)
+    aliases: [persistent fact store, user knowledge memory]
+    level: intermediate
+    prerequisites: [short-term-working-memory]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/memory/
+
+  - id: procedural-memory-for-agents
+    track: agentic-ai
+    name: Procedural Memory (Learned Skills & Rules)
+    aliases: [skill library, prompt memory]
+    level: advanced
+    prerequisites: [episodic-memory-for-agents]
+    source_urls:
+      - https://arxiv.org/abs/2305.16291
+
+  - id: vector-memory-and-hybrid-retrieval
+    track: agentic-ai
+    name: Vector Memory Stores and Hybrid Retrieval
+    aliases: [embedding memory, semantic recall]
+    level: intermediate
+    prerequisites: [semantic-long-term-memory]
+    source_urls:
+      - https://docs.llamaindex.ai/en/stable/module_guides/deploying/agents/memory/
+
+  - id: temporal-memory-decay
+    track: agentic-ai
+    name: Temporal Relevance and Memory Decay
+    aliases: [recency weighting, time-aware recall]
+    level: intermediate
+    prerequisites: [vector-memory-and-hybrid-retrieval]
+    source_urls:
+      - https://arxiv.org/abs/2304.03442
+
+  - id: memory-extraction-and-consolidation
+    track: agentic-ai
+    name: Background Memory Extraction and Consolidation
+    aliases: [sleep-time compute, async memory formation]
+    level: advanced
+    prerequisites: [semantic-long-term-memory, context-compaction-and-summarization]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/memory/
+
+  - id: memory-conflict-resolution
+    track: agentic-ai
+    name: Memory Conflict Resolution and Forgetting
+    aliases: [belief revision, stale memory pruning]
+    level: advanced
+    prerequisites: [memory-extraction-and-consolidation]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/memory/
+
+  - id: entity-and-profile-memory
+    track: agentic-ai
+    name: Entity and User-Profile Memory
+    aliases: [structured profile store, entity tracking]
+    level: intermediate
+    prerequisites: [semantic-long-term-memory]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/memory/
+
+  - id: shared-vs-private-agent-memory
+    track: agentic-ai
+    name: Shared vs. Private Agent Memory Scopes
+    aliases: [namespace isolation in memory, team memory]
+    level: intermediate
+    prerequisites: [semantic-long-term-memory]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/memory/
+
+  - id: durable-thread-and-session-state
+    track: agentic-ai
+    name: Durable Thread and Session State Persistence
+    aliases: [persistent threads, session storage]
+    level: intermediate
+    prerequisites: [multi-turn-message-history]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/persistence/
+
+  - id: checkpointing-and-time-travel
+    track: agentic-ai
+    name: Execution Checkpointing and Time-Travel Debugging
+    aliases: [state snapshots, deterministic replay]
+    level: intermediate
+    prerequisites: [durable-thread-and-session-state, backtracking-and-state-rollback]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/time-travel/
+
+  - id: state-machines-for-agents
+    track: agentic-ai
+    name: Finite-State Machines for Agent Control
+    aliases: [deterministic state transitions, fsm agents]
+    level: intermediate
+    prerequisites: [workflow-vs-agent, durable-thread-and-session-state]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/low_level/
+
+  - id: graph-based-agent-state
+    track: agentic-ai
+    name: Graph-Based Cyclic Agent State
+    aliases: [stategraph, cyclic workflow graphs]
+    level: intermediate
+    prerequisites: [state-machines-for-agents]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/low_level/
+
+  - id: event-sourced-agent-state
+    track: agentic-ai
+    name: Event-Sourced Agent State Logs
+    aliases: [append-only trajectory log, state projection]
+    level: advanced
+    prerequisites: [durable-thread-and-session-state]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing
+
+  - id: transactional-state-updates
+    track: agentic-ai
+    name: Atomic and Transactional State Updates
+    aliases: [optimistic concurrency, state reducers]
+    level: advanced
+    prerequisites: [graph-based-agent-state]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/low_level/
+
+  - id: long-horizon-task-state
+    track: agentic-ai
+    name: Long-Horizon Task State (Hours to Days)
+    aliases: [multi-session continuity, progress artifacts]
+    level: advanced
+    prerequisites: [checkpointing-and-time-travel, context-compaction-and-summarization]
+    source_urls:
+      - https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+
+  - id: cross-session-personalization
+    track: agentic-ai
+    name: Cross-Session Agent Personalization
+    aliases: [adaptive user preferences]
+    level: intermediate
+    prerequisites: [entity-and-profile-memory]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/memory/
+
+  # =========================================================================
+  # Tier 5: Agentic RAG & Knowledge Grounding (81-100)
+  # =========================================================================
+  - id: naive-rag-vs-agentic-rag
+    track: agentic-ai
+    name: Naive RAG vs. Agentic RAG
+    aliases: [agentic retrieval, iterative rag]
+    level: foundational
+    prerequisites: [react-agent-loop]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/
+
+  - id: query-rewriting-and-decomposition
+    track: agentic-ai
+    name: Query Rewriting and Sub-Query Decomposition
+    aliases: [query expansion, multi-query retrieval]
+    level: intermediate
+    prerequisites: [naive-rag-vs-agentic-rag]
+    source_urls:
+      - https://docs.llamaindex.ai/en/stable/examples/query_transformations/query_transform_cookbook/
+
+  - id: hyde-hypothetical-documents
+    track: agentic-ai
+    name: HyDE (Hypothetical Document Embeddings)
+    aliases: [hypothetical answer retrieval]
+    level: intermediate
+    prerequisites: [query-rewriting-and-decomposition]
+    source_urls:
+      - https://arxiv.org/abs/2212.10496
+
+  - id: adaptive-retrieval-routing
+    track: agentic-ai
+    name: Adaptive Retrieval Routing
+    aliases: [datastore routing, retrieval vs direct answer]
+    level: intermediate
+    prerequisites: [naive-rag-vs-agentic-rag, routing-workflow-pattern]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_adaptive_rag/
+
+  - id: corrective-rag-crag
+    track: agentic-ai
+    name: Corrective RAG (CRAG)
+    aliases: [retrieval grading, fallback web search]
+    level: intermediate
+    prerequisites: [adaptive-retrieval-routing]
+    source_urls:
+      - https://arxiv.org/abs/2401.15884
+
+  - id: self-rag-reflection
+    track: agentic-ai
+    name: Self-RAG (Self-Reflective Retrieval)
+    aliases: [on-demand retrieval with critique]
+    level: advanced
+    prerequisites: [corrective-rag-crag, self-critique-and-reflection]
+    source_urls:
+      - https://arxiv.org/abs/2310.11511
+
+  - id: multi-hop-agentic-retrieval
+    track: agentic-ai
+    name: Multi-Hop Iterative Retrieval
+    aliases: [bridge-entity retrieval, sequential search]
+    level: intermediate
+    prerequisites: [query-rewriting-and-decomposition]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/
+
+  - id: hybrid-search-bm25-dense-rrf
+    track: agentic-ai
+    name: Hybrid Search (BM25 + Vector + RRF)
+    aliases: [reciprocal rank fusion, lexical-semantic search]
+    level: intermediate
+    prerequisites: [naive-rag-vs-agentic-rag]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview
+
+  - id: metadata-filtering-and-acl-rag
+    track: agentic-ai
+    name: Metadata Filtering and ACL-Aware Retrieval
+    aliases: [document-level security trimming, self-querying]
+    level: intermediate
+    prerequisites: [hybrid-search-bm25-dense-rrf]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search
+
+  - id: cross-encoder-reranking
+    track: agentic-ai
+    name: Cross-Encoder and Semantic Reranking
+    aliases: [agent two-stage retrieval, l2 reranker]
+    level: intermediate
+    prerequisites: [hybrid-search-bm25-dense-rrf]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/search/semantic-search-overview
+
+  - id: hierarchical-parent-document-chunking
+    track: agentic-ai
+    name: Hierarchical and Parent-Document Chunking
+    aliases: [small-to-big retrieval, auto-merging retrieval]
+    level: intermediate
+    prerequisites: [naive-rag-vs-agentic-rag]
+    source_urls:
+      - https://docs.llamaindex.ai/en/stable/examples/retrievers/auto_merging_retriever/
+
+  - id: structured-and-table-rag
+    track: agentic-ai
+    name: Table and Structured-Data RAG
+    aliases: [dataframe agents, semi-structured retrieval]
+    level: intermediate
+    prerequisites: [hierarchical-parent-document-chunking]
+    source_urls:
+      - https://docs.llamaindex.ai/en/stable/examples/query_engine/pandas_query_engine/
+
+  - id: text-to-sql-agents
+    track: agentic-ai
+    name: Text-to-SQL Agent Architectures
+    aliases: [nl2sql agents, sql generation with verification]
+    level: intermediate
+    prerequisites: [sql-and-pyspark-agent-tools, structured-and-table-rag]
+    source_urls:
+      - https://python.langchain.com/docs/tutorials/sql_qa/
+
+  - id: schema-linking-for-sql-agents
+    track: agentic-ai
+    name: Schema Linking and Catalog Grounding for SQL Agents
+    aliases: [table pruning, metadata catalog retrieval]
+    level: advanced
+    prerequisites: [text-to-sql-agents]
+    source_urls:
+      - https://arxiv.org/abs/2405.16755
+
+  - id: graphrag-for-agents
+    track: agentic-ai
+    name: GraphRAG and Knowledge-Graph Agents
+    aliases: [entity-relationship rag, community summaries]
+    level: advanced
+    prerequisites: [multi-hop-agentic-retrieval]
+    source_urls:
+      - https://microsoft.github.io/graphrag/
+
+  - id: citation-and-claim-grounding
+    track: agentic-ai
+    name: Citation Verification and Claim Grounding
+    aliases: [attributed generation, source-grounded answers]
+    level: intermediate
+    prerequisites: [corrective-rag-crag]
+    source_urls:
+      - https://docs.anthropic.com/en/docs/build-with-claude/citations
+
+  - id: context-stuffing-vs-iterative-search
+    track: agentic-ai
+    name: Long-Context Stuffing vs. Agentic Search
+    aliases: [file search vs full context, grep-style retrieval]
+    level: intermediate
+    prerequisites: [context-window-budgeting, naive-rag-vs-agentic-rag]
+    source_urls:
+      - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+
+  - id: incremental-index-sync-for-rag
+    track: agentic-ai
+    name: Incremental Knowledge Index Synchronization
+    aliases: [cdc for vector stores, freshness pipelines]
+    level: intermediate
+    prerequisites: [metadata-filtering-and-acl-rag]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-ingest.html
+
+  - id: multimodal-document-retrieval
+    track: agentic-ai
+    name: Multimodal Document and PDF Retrieval
+    aliases: [visual rag, colpali, chart-aware retrieval]
+    level: advanced
+    prerequisites: [hierarchical-parent-document-chunking]
+    source_urls:
+      - https://arxiv.org/abs/2407.01449
+
+  - id: retrieval-evaluation-metrics
+    track: agentic-ai
+    name: Agentic Retrieval Evaluation (Recall, Faithfulness)
+    aliases: [ragas, context precision and recall]
+    level: intermediate
+    prerequisites: [citation-and-claim-grounding]
+    source_urls:
+      - https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/
+
+  # =========================================================================
+  # Tier 6: Protocols & Interoperability (101-120)
+  # =========================================================================
+  - id: mcp-architecture-overview
+    track: agentic-ai
+    name: Model Context Protocol (MCP) Architecture
+    aliases: [mcp hosts clients servers]
+    level: foundational
+    prerequisites: [function-calling-basics]
+    source_urls:
+      - https://modelcontextprotocol.io/docs/learn/architecture
+
+  - id: mcp-tools-primitive
+    track: agentic-ai
+    name: MCP Tools Primitive
+    aliases: [mcp server tools, tools/call]
+    level: intermediate
+    prerequisites: [mcp-architecture-overview, tool-schema-definition]
+    source_urls:
+      - https://modelcontextprotocol.io/specification/2025-03-26/server/tools
+
+  - id: mcp-resources-primitive
+    track: agentic-ai
+    name: MCP Resources Primitive
+    aliases: [mcp uri resources, context attachments]
+    level: intermediate
+    prerequisites: [mcp-architecture-overview]
+    source_urls:
+      - https://modelcontextprotocol.io/specification/2025-03-26/server/resources
+
+  - id: mcp-prompts-primitive
+    track: agentic-ai
+    name: MCP Prompts Primitive
+    aliases: [mcp reusable prompt templates]
+    level: intermediate
+    prerequisites: [mcp-architecture-overview]
+    source_urls:
+      - https://modelcontextprotocol.io/specification/2025-03-26/server/prompts
+
+  - id: mcp-sampling-primitive
+    track: agentic-ai
+    name: MCP Sampling (Server-Initiated LLM Calls)
+    aliases: [nested llm calls via mcp]
+    level: advanced
+    prerequisites: [mcp-architecture-overview]
+    source_urls:
+      - https://modelcontextprotocol.io/specification/2025-03-26/client/sampling
+
+  - id: mcp-transports-stdio-http
+    track: agentic-ai
+    name: MCP Transports (stdio vs. Streamable HTTP)
+    aliases: [local vs remote mcp]
+    level: intermediate
+    prerequisites: [mcp-architecture-overview]
+    source_urls:
+      - https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
+
+  - id: mcp-oauth-authorization
+    track: agentic-ai
+    name: MCP OAuth 2.1 Authorization
+    aliases: [remote mcp auth, delegated scopes]
+    level: advanced
+    prerequisites: [mcp-transports-stdio-http, secrets-isolation-in-tools]
+    source_urls:
+      - https://modelcontextprotocol.io/specification/2025-03-26/basic/authorization
+
+  - id: mcp-server-discovery-and-registries
+    track: agentic-ai
+    name: MCP Server Discovery and Registries
+    aliases: [mcp catalog, enterprise mcp gateway]
+    level: intermediate
+    prerequisites: [mcp-tools-primitive]
+    source_urls:
+      - https://modelcontextprotocol.io/docs/learn/architecture
+
+  - id: mcp-with-code-execution
+    track: agentic-ai
+    name: Code Execution with MCP (Programmatic Tool Calling)
+    aliases: [mcp code mode, token-saving mcp]
+    level: advanced
+    prerequisites: [mcp-tools-primitive, code-execution-sandboxes, dynamic-tool-selection]
+    source_urls:
+      - https://www.anthropic.com/engineering/code-execution-with-mcp
+
+  - id: a2a-protocol-overview
+    track: agentic-ai
+    name: Agent2Agent (A2A) Protocol
+    aliases: [cross-vendor agent interoperability]
+    level: intermediate
+    prerequisites: [mcp-architecture-overview]
+    source_urls:
+      - https://a2a-protocol.org/latest/
+
+  - id: a2a-agent-cards
+    track: agentic-ai
+    name: A2A Agent Cards and Capability Discovery
+    aliases: [agent.json, agent capability manifest]
+    level: intermediate
+    prerequisites: [a2a-protocol-overview]
+    source_urls:
+      - https://a2a-protocol.org/latest/specification/
+
+  - id: a2a-task-lifecycle-and-artifacts
+    track: agentic-ai
+    name: A2A Task Lifecycle and Artifacts
+    aliases: [async a2a tasks, agent artifacts]
+    level: intermediate
+    prerequisites: [a2a-agent-cards]
+    source_urls:
+      - https://a2a-protocol.org/latest/specification/
+
+  - id: openapi-to-tool-generation
+    track: agentic-ai
+    name: OpenAPI-to-Tool Schema Generation
+    aliases: [swagger to function calling]
+    level: intermediate
+    prerequisites: [api-wrapper-tools]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html
+
+  - id: opentelemetry-genai-conventions
+    track: agentic-ai
+    name: OpenTelemetry GenAI Semantic Conventions
+    aliases: [otel agent spans, standardized llm telemetry]
+    level: intermediate
+    prerequisites: [token-and-latency-accounting]
+    source_urls:
+      - https://opentelemetry.io/docs/specs/semconv/gen-ai/
+
+  - id: structured-agent-event-schemas
+    track: agentic-ai
+    name: Standardized Agent Event Streams (AG-UI / SSE)
+    aliases: [agent-to-ui protocol, typed agent events]
+    level: intermediate
+    prerequisites: [streaming-agent-events]
+    source_urls:
+      - https://docs.ag-ui.com/introduction
+
+  - id: capability-negotiation-between-agents
+    track: agentic-ai
+    name: Capability Negotiation and Protocol Handshakes
+    aliases: [protocol version negotiation]
+    level: advanced
+    prerequisites: [a2a-agent-cards, tool-versioning-and-deprecation]
+    source_urls:
+      - https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
+
+  - id: cross-framework-tool-portability
+    track: agentic-ai
+    name: Cross-Framework Tool Portability
+    aliases: [framework-agnostic tools]
+    level: intermediate
+    prerequisites: [mcp-tools-primitive]
+    source_urls:
+      - https://modelcontextprotocol.io/docs/learn/architecture
+
+  - id: webhook-and-event-driven-triggers
+    track: agentic-ai
+    name: Webhook and Event-Driven Agent Triggers
+    aliases: [kafka/eventbridge triggered agents]
+    level: intermediate
+    prerequisites: [agent-sdk-abstractions]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography
+
+  - id: async-long-running-callbacks
+    track: agentic-ai
+    name: Asynchronous Long-Running Tool Callbacks
+    aliases: [deferred tool results, webhook callbacks]
+    level: advanced
+    prerequisites: [interruptible-resumable-execution, webhook-and-event-driven-triggers]
+    source_urls:
+      - https://a2a-protocol.org/latest/specification/
+
+  - id: federated-tool-gateways
+    track: agentic-ai
+    name: Enterprise MCP and Tool Gateways
+    aliases: [centralized tool proxy, api gateway for agents]
+    level: advanced
+    prerequisites: [mcp-server-discovery-and-registries, mcp-oauth-authorization]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts
+
+  # =========================================================================
+  # Tier 7: Multi-Agent Systems & Coordination (121-140)
+  # =========================================================================
+  - id: single-vs-multi-agent-tradeoffs
+    track: agentic-ai
+    name: Single-Agent vs. Multi-Agent Tradeoffs
+    aliases: [when to use multi-agent]
+    level: intermediate
+    prerequisites: [orchestrator-workers-pattern]
+    source_urls:
+      - https://www.anthropic.com/engineering/multi-agent-research-system
+
+  - id: supervisor-worker-pattern
+    track: agentic-ai
+    name: Supervisor-Worker Multi-Agent Pattern
+    aliases: [manager-worker, central orchestrator]
+    level: intermediate
+    prerequisites: [single-vs-multi-agent-tradeoffs, graph-based-agent-state]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/multi_agent/
+
+  - id: hierarchical-agent-teams
+    track: agentic-ai
+    name: Hierarchical Multi-Agent Teams
+    aliases: [nested supervisors, multi-tier delegation]
+    level: advanced
+    prerequisites: [supervisor-worker-pattern]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/multi_agent/
+
+  - id: peer-to-peer-handoffs
+    track: agentic-ai
+    name: Peer-to-Peer Agent Handoffs
+    aliases: [agent transfer, swarm handoff]
+    level: intermediate
+    prerequisites: [single-vs-multi-agent-tradeoffs]
+    source_urls:
+      - https://openai.github.io/openai-agents-python/handoffs/
+
+  - id: decentralized-swarm-coordination
+    track: agentic-ai
+    name: Decentralized Swarm Coordination
+    aliases: [emergent swarm, agent mesh]
+    level: advanced
+    prerequisites: [peer-to-peer-handoffs]
+    source_urls:
+      - https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/swarm.html
+
+  - id: multi-agent-debate-and-consensus
+    track: agentic-ai
+    name: Multi-Agent Debate and Consensus
+    aliases: [adversarial debate, ensemble voting]
+    level: intermediate
+    prerequisites: [evaluator-optimizer-pattern, single-vs-multi-agent-tradeoffs]
+    source_urls:
+      - https://arxiv.org/abs/2305.14325
+
+  - id: generator-critic-pairs
+    track: agentic-ai
+    name: Generator-Critic Agent Pairs
+    aliases: [actor-critic agents, maker-checker]
+    level: intermediate
+    prerequisites: [self-critique-and-reflection, supervisor-worker-pattern]
+    source_urls:
+      - https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/teams.html
+
+  - id: router-specialist-architecture
+    track: agentic-ai
+    name: Router-Specialist Agent Architecture
+    aliases: [triage agent, domain specialist routing]
+    level: intermediate
+    prerequisites: [routing-workflow-pattern, peer-to-peer-handoffs]
+    source_urls:
+      - https://openai.github.io/openai-agents-python/handoffs/
+
+  - id: shared-blackboard-pattern
+    track: agentic-ai
+    name: Shared Blackboard and Message Board Pattern
+    aliases: [shared state channel, group chat]
+    level: intermediate
+    prerequisites: [shared-vs-private-agent-memory, supervisor-worker-pattern]
+    source_urls:
+      - https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/teams.html
+
+  - id: role-and-persona-specialization
+    track: agentic-ai
+    name: Role Specialization and Scoped Toolsets
+    aliases: [persona prompting, least-privilege roles]
+    level: intermediate
+    prerequisites: [system-prompt-design, supervisor-worker-pattern]
+    source_urls:
+      - https://docs.crewai.com/en/concepts/agents
+
+  - id: context-isolation-across-subagents
+    track: agentic-ai
+    name: Context Isolation Across Subagents
+    aliases: [clean context delegation, subagent encapsulation]
+    level: intermediate
+    prerequisites: [context-window-budgeting, supervisor-worker-pattern]
+    source_urls:
+      - https://www.anthropic.com/engineering/multi-agent-research-system
+
+  - id: multi-agent-token-amplification
+    track: agentic-ai
+    name: Token and Cost Amplification in Multi-Agent Systems
+    aliases: [multi-agent cost explosion, communication overhead]
+    level: intermediate
+    prerequisites: [token-and-latency-accounting, context-isolation-across-subagents]
+    source_urls:
+      - https://www.anthropic.com/engineering/multi-agent-research-system
+
+  - id: deadlock-and-loop-prevention
+    track: agentic-ai
+    name: Deadlock and Ping-Pong Loop Prevention
+    aliases: [handoff cycle detection, max-turn guards]
+    level: intermediate
+    prerequisites: [stop-conditions-and-budgets, peer-to-peer-handoffs]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/concepts/multi_agent/
+
+  - id: multi-agent-conflict-resolution
+    track: agentic-ai
+    name: Conflict Resolution and Tie-Breaking
+    aliases: [arbiter agent, weighted voting]
+    level: advanced
+    prerequisites: [multi-agent-debate-and-consensus]
+    source_urls:
+      - https://arxiv.org/abs/2305.14325
+
+  - id: map-reduce-fanout-agents
+    track: agentic-ai
+    name: Map-Reduce and Fan-Out/Fan-In Agents
+    aliases: [parallel subagent workers, send api]
+    level: intermediate
+    prerequisites: [orchestrator-workers-pattern, graph-based-agent-state]
+    source_urls:
+      - https://langchain-ai.github.io/langgraph/how-tos/map-reduce/
+
+  - id: pipelined-agent-workflows
+    track: agentic-ai
+    name: Staged Pipeline Agent Workflows
+    aliases: [sequential team, assembly line agents]
+    level: intermediate
+    prerequisites: [prompt-chaining-pattern, role-and-persona-specialization]
+    source_urls:
+      - https://docs.crewai.com/en/concepts/processes
+
+  - id: dynamic-subagent-spawning
+    track: agentic-ai
+    name: Dynamic Subagent Spawning at Runtime
+    aliases: [on-demand worker creation]
+    level: advanced
+    prerequisites: [map-reduce-fanout-agents, context-isolation-across-subagents]
+    source_urls:
+      - https://www.anthropic.com/engineering/multi-agent-research-system
+
+  - id: workspace-isolation-for-parallel-agents
+    track: agentic-ai
+    name: Branched Workspaces for Parallel Coding Agents
+    aliases: [git worktree isolation, parallel repo edits]
+    level: advanced
+    prerequisites: [filesystem-and-workspace-tools, map-reduce-fanout-agents]
+    source_urls:
+      - https://www.anthropic.com/engineering/claude-code-best-practices
+
+  - id: multi-agent-termination-criteria
+    track: agentic-ai
+    name: Multi-Agent Termination Criteria
+    aliases: [speaker selection termination, done signals]
+    level: intermediate
+    prerequisites: [deadlock-and-loop-prevention, shared-blackboard-pattern]
+    source_urls:
+      - https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/termination.html
+
+  - id: multi-agent-failure-modes
+    track: agentic-ai
+    name: Emergent Failure Modes in Multi-Agent Systems
+    aliases: [telephone game effect, cascading hallucinations]
+    level: advanced
+    prerequisites: [multi-agent-token-amplification, multi-agent-termination-criteria]
+    source_urls:
+      - https://arxiv.org/abs/2503.13657
+
+  # =========================================================================
+  # Tier 8: Security, Guardrails & Governance (141-160)
+  # =========================================================================
+  - id: direct-prompt-injection
+    track: agentic-ai
+    name: Direct Prompt Injection in Agents
+    aliases: [jailbreaking, instruction override]
+    level: foundational
+    prerequisites: [system-prompt-design]
+    source_urls:
+      - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+
+  - id: indirect-prompt-injection
+    track: agentic-ai
+    name: Indirect Prompt Injection via Retrieved Data
+    aliases: [data-borne injection, poisoned web/rag content]
+    level: intermediate
+    prerequisites: [direct-prompt-injection, naive-rag-vs-agentic-rag]
+    source_urls:
+      - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+
+  - id: untrusted-data-isolation
+    track: agentic-ai
+    name: Untrusted Data Isolation and Delimiter Fencing
+    aliases: [data-instruction separation, spotlighting]
+    level: intermediate
+    prerequisites: [indirect-prompt-injection]
+    source_urls:
+      - https://arxiv.org/abs/2403.14720
+
+  - id: tool-parameter-injection
+    track: agentic-ai
+    name: Tool-Call Parameter Injection
+    aliases: [sql/command injection via llm]
+    level: intermediate
+    prerequisites: [indirect-prompt-injection, tool-io-validation]
+    source_urls:
+      - https://genai.owasp.org/llm-top-10/
+
+  - id: confused-deputy-in-agents
+    track: agentic-ai
+    name: The Confused Deputy Problem in Agents
+    aliases: [privilege escalation via agent]
+    level: advanced
+    prerequisites: [tool-parameter-injection, metadata-filtering-and-acl-rag]
+    source_urls:
+      - https://genai.owasp.org/llm-top-10/
+
+  - id: least-privilege-tool-permissions
+    track: agentic-ai
+    name: Least-Privilege Tool Permissions
+    aliases: [excessive agency mitigation, scoped capabilities]
+    level: intermediate
+    prerequisites: [read-only-vs-mutating-tools, confused-deputy-in-agents]
+    source_urls:
+      - https://genai.owasp.org/llm-top-10/
+
+  - id: pii-detection-and-redaction
+    track: agentic-ai
+    name: PII Detection and Redaction in Agent Pipelines
+    aliases: [sensitive data masking, dlp for agents]
+    level: intermediate
+    prerequisites: [invariant-and-constraint-checking]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html
+
+  - id: content-and-topic-guardrails
+    track: agentic-ai
+    name: Input/Output Content and Denied-Topic Guardrails
+    aliases: [policy filters, input-output guardrails]
+    level: intermediate
+    prerequisites: [invariant-and-constraint-checking]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+
+  - id: data-exfiltration-prevention
+    track: agentic-ai
+    name: Preventing Data Exfiltration via Agent Tools
+    aliases: [markdown image exfiltration, covert channel defense]
+    level: advanced
+    prerequisites: [indirect-prompt-injection, least-privilege-tool-permissions]
+    source_urls:
+      - https://genai.owasp.org/llm-top-10/
+
+  - id: sandbox-egress-filtering
+    track: agentic-ai
+    name: Network Egress Filtering for Agent Sandboxes
+    aliases: [allowlisted outbound domains, airgapped sandboxes]
+    level: intermediate
+    prerequisites: [container-and-microvm-isolation, data-exfiltration-prevention]
+    source_urls:
+      - https://docs.anthropic.com/en/docs/claude-code/security
+
+  - id: ssrf-prevention-in-agents
+    track: agentic-ai
+    name: SSRF Prevention in Web-Fetching Agents
+    aliases: [metadata endpoint blocking, private ip blocking]
+    level: intermediate
+    prerequisites: [api-wrapper-tools, sandbox-egress-filtering]
+    source_urls:
+      - https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/
+
+  - id: mcp-supply-chain-security
+    track: agentic-ai
+    name: Supply-Chain Security for MCP Servers and Skills
+    aliases: [tool poisoning, rug-pull mcp servers]
+    level: advanced
+    prerequisites: [mcp-server-discovery-and-registries, indirect-prompt-injection]
+    source_urls:
+      - https://modelcontextprotocol.io/specification/2025-03-26/basic/authorization
+
+  - id: immutable-agent-audit-trails
+    track: agentic-ai
+    name: Immutable Audit Logging for Agent Actions
+    aliases: [compliance action logs, tamper-evident traces]
+    level: intermediate
+    prerequisites: [event-sourced-agent-state]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/tracing
+
+  - id: identity-propagation-obo
+    track: agentic-ai
+    name: User Identity Propagation (On-Behalf-Of Auth)
+    aliases: [delegated user identity, obo token flow]
+    level: advanced
+    prerequisites: [confused-deputy-in-agents, mcp-oauth-authorization]
+    source_urls:
+      - https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow
+
+  - id: rbac-abac-for-agent-data
+    track: agentic-ai
+    name: RBAC and ABAC for Agentic Data Access
+    aliases: [fine-grained data authorization]
+    level: intermediate
+    prerequisites: [identity-propagation-obo, metadata-filtering-and-acl-rag]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/role-based-access-control/overview
+
+  - id: risk-tiered-human-approval
+    track: agentic-ai
+    name: Risk-Tiered Human Approval Policies
+    aliases: [blast-radius policy, dynamic approval]
+    level: intermediate
+    prerequisites: [human-in-the-loop-checkpoints, least-privilege-tool-permissions]
+    source_urls:
+      - https://openai.github.io/openai-agents-python/human_in_the_loop/
+
+  - id: agent-kill-switches
+    track: agentic-ai
+    name: Agent Kill Switches and Emergency Circuit Breakers
+    aliases: [runaway agent termination, budget cutoffs]
+    level: intermediate
+    prerequisites: [stop-conditions-and-budgets, tool-rate-limiting-and-circuit-breakers]
+    source_urls:
+      - https://genai.owasp.org/llm-top-10/
+
+  - id: ai-governance-frameworks
+    track: agentic-ai
+    name: Agentic Risk Governance (NIST AI RMF)
+    aliases: [ai risk management, model governance]
+    level: intermediate
+    prerequisites: [immutable-agent-audit-trails]
+    source_urls:
+      - https://www.nist.gov/itl/ai-risk-management-framework
+
+  - id: red-teaming-agentic-systems
+    track: agentic-ai
+    name: Red-Teaming Agentic Systems
+    aliases: [adversarial agent testing, automated attack simulation]
+    level: advanced
+    prerequisites: [indirect-prompt-injection, data-exfiltration-prevention]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/run-scans-ai-red-teaming-agent
+
+  - id: owasp-agentic-top-10
+    track: agentic-ai
+    name: OWASP Top 10 Risks for LLM and Agentic Apps
+    aliases: [owasp llm top 10, agentic threat model]
+    level: foundational
+    prerequisites: [direct-prompt-injection]
+    source_urls:
+      - https://genai.owasp.org/llm-top-10/
+
+  # =========================================================================
+  # Tier 9: Evaluation, Observability & Reliability (161-180)
+  # =========================================================================
+  - id: offline-vs-online-agent-eval
+    track: agentic-ai
+    name: Offline vs. Online Agent Evaluation
+    aliases: [pre-prod benchmarks vs prod monitoring]
+    level: foundational
+    prerequisites: [agent-sdk-abstractions]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: trajectory-evaluation
+    track: agentic-ai
+    name: Trajectory and Step-Level Evaluation
+    aliases: [intermediate step grading, path evaluation]
+    level: intermediate
+    prerequisites: [offline-vs-online-agent-eval, react-agent-loop]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: tool-call-accuracy-eval
+    track: agentic-ai
+    name: Tool-Call Selection and Argument Accuracy
+    aliases: [function calling eval]
+    level: intermediate
+    prerequisites: [trajectory-evaluation, tool-io-validation]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: task-completion-and-pass-at-k
+    track: agentic-ai
+    name: Task Completion Rate and Pass@k Metrics
+    aliases: [pass^k consistency, outcome-based eval]
+    level: intermediate
+    prerequisites: [offline-vs-online-agent-eval]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: llm-as-a-judge-for-agents
+    track: agentic-ai
+    name: LLM-as-a-Judge for Agent Outputs
+    aliases: [rubric-based grading, model-graded evals]
+    level: intermediate
+    prerequisites: [offline-vs-online-agent-eval]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: deterministic-eval-assertions
+    track: agentic-ai
+    name: Deterministic Assertions and Golden Datasets
+    aliases: [unit tests for agents, state-based assertions]
+    level: intermediate
+    prerequisites: [offline-vs-online-agent-eval]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: user-simulation-environments
+    track: agentic-ai
+    name: Simulated Users and Sandbox Eval Environments
+    aliases: [synthetic user simulator, mock environment evals]
+    level: advanced
+    prerequisites: [trajectory-evaluation, deterministic-eval-assertions]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: prompt-and-tool-regression-testing
+    track: agentic-ai
+    name: CI Regression Testing for Prompts and Tools
+    aliases: [eval gates in ci/cd]
+    level: intermediate
+    prerequisites: [deterministic-eval-assertions]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/evaluate-sdk
+
+  - id: agent-latency-profiling
+    track: agentic-ai
+    name: End-to-End Agent Latency Profiling
+    aliases: [ttft, tool latency breakdown]
+    level: intermediate
+    prerequisites: [token-and-latency-accounting, opentelemetry-genai-conventions]
+    source_urls:
+      - https://opentelemetry.io/docs/specs/semconv/gen-ai/
+
+  - id: cost-per-task-telemetry
+    track: agentic-ai
+    name: Cost-per-Successful-Task Telemetry
+    aliases: [unit economics of agents]
+    level: intermediate
+    prerequisites: [token-and-latency-accounting, task-completion-and-pass-at-k]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: distributed-tracing-for-agents
+    track: agentic-ai
+    name: Distributed Tracing for Multi-Step Agents
+    aliases: [span trees, trace context propagation]
+    level: intermediate
+    prerequisites: [opentelemetry-genai-conventions]
+    source_urls:
+      - https://openai.github.io/openai-agents-python/tracing/
+
+  - id: trace-visualization-and-debugging
+    track: agentic-ai
+    name: Trace Visualization and Root-Cause Debugging
+    aliases: [langsmith/foundry trace inspection]
+    level: intermediate
+    prerequisites: [distributed-tracing-for-agents]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/tracing
+
+  - id: agent-error-taxonomy
+    track: agentic-ai
+    name: Agent Error Taxonomy (Tool vs. Reasoning vs. Retrieval)
+    aliases: [failure mode classification]
+    level: intermediate
+    prerequisites: [trace-visualization-and-debugging]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: shadow-and-canary-rollouts
+    track: agentic-ai
+    name: Shadow Deployment and Canary Rollouts for Agents
+    aliases: [progressive delivery, dark launches]
+    level: advanced
+    prerequisites: [prompt-and-tool-regression-testing]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/architecture/patterns/
+
+  - id: ab-testing-agent-versions
+    track: agentic-ai
+    name: Online A/B Testing of Agent Configurations
+    aliases: [experimentation for agents]
+    level: advanced
+    prerequisites: [shadow-and-canary-rollouts, cost-per-task-telemetry]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/evaluate-sdk
+
+  - id: production-drift-detection
+    track: agentic-ai
+    name: Production Drift Detection in Agent Behavior
+    aliases: [model update drift, tool schema drift]
+    level: advanced
+    prerequisites: [agent-error-taxonomy]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: human-feedback-capture-loops
+    track: agentic-ai
+    name: Human Feedback Capture and Flywheel Loops
+    aliases: [thumbs up/down telemetry, error-to-eval pipeline]
+    level: intermediate
+    prerequisites: [agent-error-taxonomy]
+    source_urls:
+      - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+
+  - id: agentic-benchmarks-overview
+    track: agentic-ai
+    name: Agentic Benchmarks (SWE-bench, GAIA, Tau-bench)
+    aliases: [standardized agent leaderboards]
+    level: intermediate
+    prerequisites: [task-completion-and-pass-at-k]
+    source_urls:
+      - https://arxiv.org/abs/2311.12983
+      - https://arxiv.org/abs/2406.12045
+
+  - id: reproducibility-and-version-pinning
+    track: agentic-ai
+    name: Reproducibility and Model/Prompt Version Pinning
+    aliases: [snapshot pinning, deterministic configs]
+    level: intermediate
+    prerequisites: [prompt-and-tool-regression-testing]
+    source_urls:
+      - https://platform.openai.com/docs/guides/evals
+
+  - id: agent-slo-and-sla-design
+    track: agentic-ai
+    name: SLO and SLA Design for Agentic Workloads
+    aliases: [availability, latency, accuracy budgets]
+    level: advanced
+    prerequisites: [agent-latency-profiling, cost-per-task-telemetry]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics
+
+  # =========================================================================
+  # Tier 10: Production Architecture & Azure/AWS Data-AI (181-200)
+  # =========================================================================
+  - id: serverless-vs-long-running-runtimes
+    track: agentic-ai
+    name: Serverless vs. Long-Running Agent Runtimes
+    aliases: [lambda vs containers for agents]
+    level: intermediate
+    prerequisites: [durable-thread-and-session-state]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+
+  - id: queue-based-async-agent-workers
+    track: agentic-ai
+    name: Queue-Based Asynchronous Agent Workers
+    aliases: [sqs/service-bus worker pattern, decoupled agents]
+    level: intermediate
+    prerequisites: [serverless-vs-long-running-runtimes, webhook-and-event-driven-triggers]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling
+
+  - id: event-driven-data-pipeline-agents
+    track: agentic-ai
+    name: Event-Driven Agents in Data Pipelines
+    aliases: [streaming triage agents, pipeline monitors]
+    level: intermediate
+    prerequisites: [queue-based-async-agent-workers, sql-and-pyspark-agent-tools]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography
+
+  - id: azure-ai-foundry-agent-service
+    track: agentic-ai
+    name: Azure AI Foundry Agent Service
+    aliases: [azure ai agent service, managed azure agents]
+    level: intermediate
+    prerequisites: [agent-sdk-abstractions, durable-thread-and-session-state]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview
+
+  - id: azure-ai-search-agentic-retrieval
+    track: agentic-ai
+    name: Azure AI Search for Agentic Retrieval
+    aliases: [azure agentic rag, hybrid + semantic ranker]
+    level: intermediate
+    prerequisites: [azure-ai-foundry-agent-service, hybrid-search-bm25-dense-rrf, cross-encoder-reranking]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/search/search-agentic-retrieval-concept
+
+  - id: semantic-kernel-agent-framework
+    track: agentic-ai
+    name: Semantic Kernel Agent Framework
+    aliases: [microsoft semantic kernel agents]
+    level: intermediate
+    prerequisites: [azure-ai-foundry-agent-service]
+    source_urls:
+      - https://learn.microsoft.com/en-us/semantic-kernel/frameworks/agent/
+
+  - id: microsoft-autogen-framework
+    track: agentic-ai
+    name: Microsoft AutoGen Multi-Agent Framework
+    aliases: [autogen agentchat, autogen core]
+    level: intermediate
+    prerequisites: [supervisor-worker-pattern, shared-blackboard-pattern]
+    source_urls:
+      - https://microsoft.github.io/autogen/stable/
+
+  - id: azure-container-apps-dynamic-sessions
+    track: agentic-ai
+    name: Azure Container Apps Dynamic Sessions
+    aliases: [hyper-v sandboxed python for agents]
+    level: intermediate
+    prerequisites: [container-and-microvm-isolation, azure-ai-foundry-agent-service]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/container-apps/sessions
+
+  - id: azure-durable-functions-agents
+    track: agentic-ai
+    name: Azure Durable Functions for Agent Orchestration
+    aliases: [stateful serverless workflows on azure]
+    level: advanced
+    prerequisites: [serverless-vs-long-running-runtimes, interruptible-resumable-execution]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview
+
+  - id: aws-bedrock-agents
+    track: agentic-ai
+    name: Amazon Bedrock Agents
+    aliases: [managed aws agents, action groups]
+    level: intermediate
+    prerequisites: [agent-sdk-abstractions, api-wrapper-tools]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+
+  - id: aws-bedrock-knowledge-bases
+    track: agentic-ai
+    name: Amazon Bedrock Knowledge Bases
+    aliases: [managed rag on aws]
+    level: intermediate
+    prerequisites: [aws-bedrock-agents, incremental-index-sync-for-rag]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+
+  - id: aws-bedrock-guardrails
+    track: agentic-ai
+    name: Amazon Bedrock Guardrails for Agents
+    aliases: [bedrock content and pii filters]
+    level: intermediate
+    prerequisites: [aws-bedrock-agents, content-and-topic-guardrails, pii-detection-and-redaction]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+
+  - id: aws-bedrock-multi-agent-collaboration
+    track: agentic-ai
+    name: Amazon Bedrock Multi-Agent Collaboration
+    aliases: [bedrock supervisor-collaborator agents]
+    level: intermediate
+    prerequisites: [aws-bedrock-agents, supervisor-worker-pattern]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html
+
+  - id: aws-strands-agents-sdk
+    track: agentic-ai
+    name: AWS Strands Agents SDK
+    aliases: [strands agents, model-driven agent sdk]
+    level: intermediate
+    prerequisites: [agent-sdk-abstractions, mcp-tools-primitive]
+    source_urls:
+      - https://strandsagents.com/latest/
+
+  - id: aws-bedrock-agentcore
+    track: agentic-ai
+    name: Amazon Bedrock AgentCore Runtime
+    aliases: [agentcore runtime, agentcore gateway and memory]
+    level: advanced
+    prerequisites: [aws-strands-agents-sdk, serverless-vs-long-running-runtimes]
+    source_urls:
+      - https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+
+  - id: aws-step-functions-for-agents
+    track: agentic-ai
+    name: AWS Step Functions for Agent Orchestration
+    aliases: [durable workflow state machine on aws]
+    level: advanced
+    prerequisites: [state-machines-for-agents, aws-bedrock-agents]
+    source_urls:
+      - https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+
+  - id: lakehouse-data-agents
+    track: agentic-ai
+    name: Lakehouse Data Agents (Fabric, Databricks, Glue)
+    aliases: [data engineering copilots, catalog-aware agents]
+    level: intermediate
+    prerequisites: [text-to-sql-agents, rbac-abac-for-agent-data]
+    source_urls:
+      - https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent
+
+  - id: pyspark-sql-triage-agents
+    track: agentic-ai
+    name: PySpark and SQL Data-Quality Triage Agents
+    aliases: [automated pipeline root-cause analysis]
+    level: advanced
+    prerequisites: [lakehouse-data-agents, event-driven-data-pipeline-agents]
+    source_urls:
+      - https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent
+
+  - id: prompt-and-semantic-caching
+    track: agentic-ai
+    name: Prompt Caching and Semantic Caching for Agents
+    aliases: [kv-cache prefix reuse, cost reduction]
+    level: intermediate
+    prerequisites: [token-and-latency-accounting, tool-output-caching]
+    source_urls:
+      - https://ai.google.dev/gemini-api/docs/caching
+      - https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
+
+  - id: cicd-and-llmops-for-agents
+    track: agentic-ai
+    name: CI/CD and LLMOps for Production Agents
+    aliases: [agent deployment pipelines, agent promptops]
+    level: advanced
+    prerequisites: [prompt-and-tool-regression-testing, shadow-and-canary-rollouts]
+    source_urls:
+      - https://learn.microsoft.com/en-us/azure/architecture/ai-ml/

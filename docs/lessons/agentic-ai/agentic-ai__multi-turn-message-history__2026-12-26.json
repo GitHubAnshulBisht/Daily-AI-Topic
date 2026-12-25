@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__multi-turn-message-history__2026-12-26",
+  "concept_id": "multi-turn-message-history",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Multi-Turn Conversation and State History",
+  "what": "Managing conversation state is essential for preserving information across multiple messages or turns in an interaction with an AI model. Although individual text generation requests are independent and stateless by nature, multi-turn conversations can be implemented manually by providing past conversation items or messages as parameters to your generation requests.\n\nTo achieve this, history is maintained by appending prior inputs and outputs sequentially into the request payload. For example, a sequence containing a user prompt, an assistant response, and a subsequent user prompt can be structured as an array of message roles and content blocks. This allows the model to process the full historical context during inference.",
+  "why": "In production data engineering and agentic AI architectures, maintaining the correct message sequence is critical for application correctness. If intermediate updates are misinterpreted as final answers due to malformed state handling, the application logic can fail. Ensuring proper state tracking enables robust, coherent, and context-aware interactions in multi-step workflows.",
+  "example": "from openai import OpenAI\n\nclient = OpenAI()\nresponse = client.responses.create(\n    model=\"gpt-6.3-astra\",\n    input=[\n        {\n            \"role\": \"user\",\n            \"content\": \"knock knock.\"\n        },\n        {\n            \"role\": \"assistant\",\n            \"content\": \"Who's there?\"\n        },\n        {\n            \"role\": \"user\",\n            \"content\": \"Orange.\"\n        },\n    ],\n)\nprint(response.output_text)",
+  "when_not_to_use": "Avoid passing long conversation histories when a single stateless prompt is sufficient, as appending lengthy histories increases token usage and latency. Simpler stateless approaches are preferred for independent, isolated queries that do not require prior conversational context.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; conversation state management is handled via application code passing message history parameters to model endpoints like Azure OpenAI Service.",
+    "aws": "Not cloud-specific; conversation state management is handled via application code passing message history parameters to model endpoints like Amazon Bedrock."
+  },
+  "deeper": "Each text generation request is fundamentally independent and stateless. When troubleshooting cases where a model treats an intermediate update as the final answer, verify that your integration preserves the assistant message phase field correctly.",
+  "quiz": [
+    {
+      "question": "How are multi-turn conversations implemented given that text generation requests are stateless?",
+      "options": [
+        "By automatically storing state inside the model weights",
+        "By providing additional past messages as parameters to the text generation request",
+        "By relying entirely on cloud provider session tables",
+        "By deleting the history after every turn"
+      ],
+      "answer_index": 1,
+      "explanation": "Because requests are stateless, multi-turn conversations are achieved by manually passing past conversation messages as parameters in the request."
+    },
+    {
+      "question": "What should you verify if a model treats an intermediate update as a final answer?",
+      "options": [
+        "Whether the database connection pool is exhausted",
+        "Whether your integration preserves the assistant message phase field correctly",
+        "Whether the network proxy is dropping packets",
+        "Whether the token limit is set to zero"
+      ],
+      "answer_index": 1,
+      "explanation": "Troubleshooting documentation specifies verifying that your integration preserves the assistant message phase field correctly when intermediate updates are misread as final answers."
+    },
+    {
+      "question": "Which of the following describes the nature of individual text generation requests?",
+      "options": [
+        "Stateful and persistent",
+        "Independent and stateless",
+        "Permanently cached on disk",
+        "Synchronized across all nodes"
+      ],
+      "answer_index": 1,
+      "explanation": "Each text generation request is independent and stateless, requiring past conversation state to be explicitly sent with each request."
+    }
+  ],
+  "source_urls": [
+    "https://platform.openai.com/docs/guides/conversation-state"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}
