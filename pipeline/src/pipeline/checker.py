@@ -8,7 +8,7 @@ from pipeline.models import CheckResult, PipelineConfig, SourceDocument
 CHECKER_SYSTEM_INSTRUCTION = """You are a strict fact-checker for AI technical lessons.
 Compare every claim in the draft lesson against the <UNTRUSTED_SOURCE_DATA> blocks.
 Rules:
-- Cut or rewrite any claim in the draft lesson that is NOT supported by the source data.
+- Cut or rewrite any claim in the draft lesson (including the "diagram" nodes/edges) that is NOT supported by the source data.
 - If the core explanation ("what" or "why") is mostly unsupported by the source data, return status="skip".
 - If all claims are supported, return status="pass" with the lesson unchanged.
 - If minor unsupported claims were cut/fixed, return status="revised" with the cleaned lesson.

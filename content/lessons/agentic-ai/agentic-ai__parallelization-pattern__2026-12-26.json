@@ -53,5 +53,68 @@
     "https://www.anthropic.com/engineering/building-effective-agents"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Parallelization (Sectioning / Voting)",
+    "layout": "branch",
+    "nodes": [
+      {
+        "id": "in",
+        "label": "Input Task",
+        "sublabel": "Split or replicate",
+        "role": "start"
+      },
+      {
+        "id": "b1",
+        "label": "LLM Call 1",
+        "sublabel": "Section or vote 1",
+        "role": "process"
+      },
+      {
+        "id": "b2",
+        "label": "LLM Call 2",
+        "sublabel": "Section or vote 2",
+        "role": "process"
+      },
+      {
+        "id": "b3",
+        "label": "LLM Call 3",
+        "sublabel": "Section or vote 3",
+        "role": "process"
+      },
+      {
+        "id": "agg",
+        "label": "Aggregator",
+        "sublabel": "Merge or pick consensus",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "in",
+        "to": "b1"
+      },
+      {
+        "from": "in",
+        "to": "b2"
+      },
+      {
+        "from": "in",
+        "to": "b3"
+      },
+      {
+        "from": "b1",
+        "to": "agg"
+      },
+      {
+        "from": "b2",
+        "to": "agg"
+      },
+      {
+        "from": "b3",
+        "to": "agg"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__parallelization-pattern__2026-12-26.svg"
 }

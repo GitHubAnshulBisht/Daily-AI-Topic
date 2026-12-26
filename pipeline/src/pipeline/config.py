@@ -38,6 +38,11 @@ def load_config(config_path: Path | None = None, env_path: Path | None = None) -
             if paths_raw.get("feed_health_file")
             else None
         ),
+        diagrams_dir=(
+            (cfg_dir / paths_raw["diagrams_dir"]).resolve()
+            if paths_raw.get("diagrams_dir")
+            else (cfg_dir / paths_raw["lessons_dir"]).resolve().parent / "diagrams"
+        ),
     )
 
     models = ModelConfig(**raw["models"])

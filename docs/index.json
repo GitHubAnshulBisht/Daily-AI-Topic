@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "generated_at": "2026-12-26T16:23:59.832819+00:00",
+  "version": "1.1",
+  "generated_at": "2026-12-26T19:48:10.187319+00:00",
   "tracks": [
     "agentic-ai",
     "ai-models",
@@ -3176,7 +3176,8 @@
       "type": "concept",
       "title": "Dry-Run Modes and Confirmation Gates",
       "published_on": "2026-12-26",
-      "path": "lessons/agentic-ai/agentic-ai__dry-run-and-confirmation-gates__2026-12-26.json"
+      "path": "lessons/agentic-ai/agentic-ai__dry-run-and-confirmation-gates__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__dry-run-and-confirmation-gates__2026-12-26.svg"
     },
     {
       "id": "agentic-ai__evaluator-optimizer-pattern__2026-12-26",
@@ -3185,7 +3186,8 @@
       "type": "concept",
       "title": "The Evaluator-Optimizer Loop",
       "published_on": "2026-12-26",
-      "path": "lessons/agentic-ai/agentic-ai__evaluator-optimizer-pattern__2026-12-26.json"
+      "path": "lessons/agentic-ai/agentic-ai__evaluator-optimizer-pattern__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__evaluator-optimizer-pattern__2026-12-26.svg"
     },
     {
       "id": "agentic-ai__function-calling-basics__2026-12-25",
@@ -3194,7 +3196,8 @@
       "type": "concept",
       "title": "Function Calling and Tool Use Fundamentals",
       "published_on": "2026-12-25",
-      "path": "lessons/agentic-ai/agentic-ai__function-calling-basics__2026-12-25.json"
+      "path": "lessons/agentic-ai/agentic-ai__function-calling-basics__2026-12-25.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__function-calling-basics__2026-12-25.svg"
     },
     {
       "id": "agentic-ai__multi-turn-message-history__2026-12-26",
@@ -3203,7 +3206,8 @@
       "type": "concept",
       "title": "Multi-Turn Conversation and State History",
       "published_on": "2026-12-26",
-      "path": "lessons/agentic-ai/agentic-ai__multi-turn-message-history__2026-12-26.json"
+      "path": "lessons/agentic-ai/agentic-ai__multi-turn-message-history__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__multi-turn-message-history__2026-12-26.svg"
     },
     {
       "id": "agentic-ai__orchestrator-workers-pattern__2026-12-26",
@@ -3212,7 +3216,8 @@
       "type": "concept",
       "title": "Orchestrator-Workers Pattern",
       "published_on": "2026-12-26",
-      "path": "lessons/agentic-ai/agentic-ai__orchestrator-workers-pattern__2026-12-26.json"
+      "path": "lessons/agentic-ai/agentic-ai__orchestrator-workers-pattern__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__orchestrator-workers-pattern__2026-12-26.svg"
     },
     {
       "id": "agentic-ai__parallelization-pattern__2026-12-26",
@@ -3221,7 +3226,8 @@
       "type": "concept",
       "title": "Sectioning and Voting Parallelization in Agentic Systems",
       "published_on": "2026-12-26",
-      "path": "lessons/agentic-ai/agentic-ai__parallelization-pattern__2026-12-26.json"
+      "path": "lessons/agentic-ai/agentic-ai__parallelization-pattern__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__parallelization-pattern__2026-12-26.svg"
     },
     {
       "id": "agentic-ai__prompt-chaining-pattern__2026-12-26",
@@ -3230,7 +3236,8 @@
       "type": "concept",
       "title": "Prompt Chaining Workflow",
       "published_on": "2026-12-26",
-      "path": "lessons/agentic-ai/agentic-ai__prompt-chaining-pattern__2026-12-26.json"
+      "path": "lessons/agentic-ai/agentic-ai__prompt-chaining-pattern__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__prompt-chaining-pattern__2026-12-26.svg"
     },
     {
       "id": "agentic-ai__react-agent-loop__2026-12-25",
@@ -3239,7 +3246,8 @@
       "type": "concept",
       "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
       "published_on": "2026-12-25",
-      "path": "lessons/agentic-ai/agentic-ai__react-agent-loop__2026-12-25.json"
+      "path": "lessons/agentic-ai/agentic-ai__react-agent-loop__2026-12-25.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__react-agent-loop__2026-12-25.svg"
     },
     {
       "id": "agentic-ai__read-only-vs-mutating-tools__2026-12-26",
@@ -3248,7 +3256,8 @@
       "type": "concept",
       "title": "Model Context Protocol Tool Definitions and Annotations",
       "published_on": "2026-12-26",
-      "path": "lessons/agentic-ai/agentic-ai__read-only-vs-mutating-tools__2026-12-26.json"
+      "path": "lessons/agentic-ai/agentic-ai__read-only-vs-mutating-tools__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__read-only-vs-mutating-tools__2026-12-26.svg"
     },
     {
       "id": "agentic-ai__routing-workflow-pattern__2026-12-26",
@@ -3257,7 +3266,8 @@
       "type": "concept",
       "title": "Intent Routing Workflow in Agentic Systems",
       "published_on": "2026-12-26",
-      "path": "lessons/agentic-ai/agentic-ai__routing-workflow-pattern__2026-12-26.json"
+      "path": "lessons/agentic-ai/agentic-ai__routing-workflow-pattern__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__routing-workflow-pattern__2026-12-26.svg"
     },
     {
       "id": "agentic-ai__stop-conditions-and-budgets__2026-12-25",
@@ -3266,7 +3276,8 @@
       "type": "concept",
       "title": "Controlling Autonomous Agent Loops with Stop Conditions and Step Budgets",
       "published_on": "2026-12-25",
-      "path": "lessons/agentic-ai/agentic-ai__stop-conditions-and-budgets__2026-12-25.json"
+      "path": "lessons/agentic-ai/agentic-ai__stop-conditions-and-budgets__2026-12-25.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__stop-conditions-and-budgets__2026-12-25.svg"
     },
     {
       "id": "agentic-ai__structured-outputs__2026-12-25",
@@ -3275,7 +3286,8 @@
       "type": "concept",
       "title": "Structured Outputs and JSON Schema Enforcement",
       "published_on": "2026-12-25",
-      "path": "lessons/agentic-ai/agentic-ai__structured-outputs__2026-12-25.json"
+      "path": "lessons/agentic-ai/agentic-ai__structured-outputs__2026-12-25.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__structured-outputs__2026-12-25.svg"
     },
     {
       "id": "agentic-ai__system-prompt-design__2026-12-26",
@@ -3284,7 +3296,8 @@
       "type": "concept",
       "title": "Prompt Engineering, Message Roles, and the Responses API",
       "published_on": "2026-12-26",
-      "path": "lessons/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.json"
+      "path": "lessons/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.svg"
     },
     {
       "id": "agentic-ai__tool-schema-definition__2026-12-26",
@@ -3293,7 +3306,8 @@
       "type": "concept",
       "title": "Defining Tool Schemas and Descriptions for Model Invocation",
       "published_on": "2026-12-26",
-      "path": "lessons/agentic-ai/agentic-ai__tool-schema-definition__2026-12-26.json"
+      "path": "lessons/agentic-ai/agentic-ai__tool-schema-definition__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__tool-schema-definition__2026-12-26.svg"
     },
     {
       "id": "agentic-ai__workflow-vs-agent__2026-12-25",
@@ -3302,7 +3316,8 @@
       "type": "concept",
       "title": "Workflows vs. Autonomous Agents in Agentic Systems",
       "published_on": "2026-12-25",
-      "path": "lessons/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.json"
+      "path": "lessons/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.svg"
     },
     {
       "id": "ai-models__self-attention-mechanism__2026-12-26",
@@ -3311,7 +3326,8 @@
       "type": "concept",
       "title": "Attention-Based Architectures in the Transformer",
       "published_on": "2026-12-26",
-      "path": "lessons/ai-models/ai-models__self-attention-mechanism__2026-12-26.json"
+      "path": "lessons/ai-models/ai-models__self-attention-mechanism__2026-12-26.json",
+      "diagram_path": "diagrams/ai-models/ai-models__self-attention-mechanism__2026-12-26.svg"
     },
     {
       "id": "azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26",
@@ -3320,7 +3336,8 @@
       "type": "concept",
       "title": "Azure AI Foundry vs. Amazon Bedrock Architecture",
       "published_on": "2026-12-26",
-      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26.json"
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26.json",
+      "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26.svg"
     },
     {
       "id": "azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26",
@@ -3329,7 +3346,8 @@
       "type": "concept",
       "title": "Entra Managed Identities vs. AWS IAM Roles for AI",
       "published_on": "2026-12-26",
-      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26.json"
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26.json",
+      "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26.svg"
     },
     {
       "id": "azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26",
@@ -3338,7 +3356,8 @@
       "type": "concept",
       "title": "Private Networking and PrivateLink for AI and Platform Services",
       "published_on": "2026-12-26",
-      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26.json"
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26.json",
+      "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26.svg"
     },
     {
       "id": "genai__tokenization-and-bpe__2026-12-26",
@@ -3347,7 +3366,8 @@
       "type": "concept",
       "title": "Text Generation and Model Interactions",
       "published_on": "2026-12-26",
-      "path": "lessons/genai/genai__tokenization-and-bpe__2026-12-26.json"
+      "path": "lessons/genai/genai__tokenization-and-bpe__2026-12-26.json",
+      "diagram_path": "diagrams/genai/genai__tokenization-and-bpe__2026-12-26.svg"
     }
   ]
 }

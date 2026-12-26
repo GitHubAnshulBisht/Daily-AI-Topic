@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.time.Instant
@@ -81,20 +82,27 @@ class LessonRepository(
             val index = json.decodeFromString<SiteIndexDto>(indexText)
             upsertConcepts(index)
 
-            val existingIds = db.lessonDao().getAllIds().toSet()
-            val newLessons = index.lessons
-                .filter { it.id !in existingIds }
+            val existingById = db.lessonDao().getAll().associateBy { it.id }
+            val updatedLessons = index.lessons
+                .filter { entry ->
+                    val existing = existingById[entry.id]
+                    existing == null || (existing.diagramPath == null && entry.diagramPath != null)
+                }
                 .mapNotNull { entry ->
                     runCatching {
                         val raw = fetchHttpsText("$baseUrl${entry.path.trimStart('/')}")
-                        json.decodeFromString<LessonDto>(raw).toEntity()
+                        val dto = json.decodeFromString<LessonDto>(raw)
+                        dto.diagramPath?.let { relPath ->
+                            downloadDiagramIfMissing(baseUrl, relPath)
+                        }
+                        dto.toEntity()
                     }.getOrNull()
                 }
 
-            if (newLessons.isNotEmpty()) {
-                db.lessonDao().upsertAll(newLessons)
+            if (updatedLessons.isNotEmpty()) {
+                db.lessonDao().upsertAll(updatedLessons)
             }
-            newLessons.size
+            updatedLessons.size
         }
     }
 
@@ -340,18 +348,32 @@ class LessonRepository(
         azureMapping = azureAwsMapping.azure,
         awsMapping = azureAwsMapping.aws,
         deeper = deeper,
+        diagramPath = diagramPath,
         quizJson = json.encodeToString(quiz),
         sourceUrlsJson = json.encodeToString(sourceUrls),
         publishedOn = publishedOn,
         version = version
     )
 
-    private fun fetchHttpsText(urlString: String): String {
+    private fun downloadDiagramIfMissing(baseUrl: String, relPath: String) {
+        if (!relPath.startsWith("diagrams/") || !relPath.endsWith(".svg") || relPath.contains("..")) return
+        val target = File(context.filesDir, relPath)
+        if (target.exists() && target.length() > 0L) return
+        runCatching {
+            val svgText = fetchHttpsText("$baseUrl${relPath.trimStart('/')}", accept = "image/svg+xml")
+            target.parentFile?.mkdirs()
+            val tmp = File(target.parentFile, "${target.name}.tmp")
+            tmp.writeText(svgText, Charsets.UTF_8)
+            tmp.renameTo(target)
+        }
+    }
+
+    private fun fetchHttpsText(urlString: String, accept: String = "application/json"): String {
         val conn = (URL(urlString).openConnection() as HttpURLConnection).apply {
             connectTimeout = 10_000
             readTimeout = 15_000
             requestMethod = "GET"
-            setRequestProperty("Accept", "application/json")
+            setRequestProperty("Accept", accept)
         }
         return conn.useInputStreamText()
     }

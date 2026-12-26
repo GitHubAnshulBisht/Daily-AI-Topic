@@ -31,11 +31,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import coil.decode.SvgDecoder
+import coil.request.ImageRequest
 import com.aidailytopic.app.data.repository.LessonWithProgress
+import java.io.File
 
 @Composable
 fun TodayScreen(
@@ -153,6 +159,11 @@ fun LessonDetailView(
         }
 
         SectionCard("What it is", lesson.what)
+
+        lesson.diagramPath?.takeIf { it.isNotBlank() }?.let { relPath ->
+            DiagramCard(diagramPath = relPath, title = lesson.title)
+        }
+
         SectionCard("Why it matters", lesson.why)
 
         Card(modifier = Modifier.fillMaxWidth()) {
@@ -269,6 +280,44 @@ fun LessonDetailView(
         }
 
         Spacer(Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun DiagramCard(diagramPath: String, title: String) {
+    val context = LocalContext.current
+    val dataSource = remember(diagramPath) {
+        val cachedFile = File(context.filesDir, diagramPath)
+        if (cachedFile.exists() && cachedFile.length() > 0L) {
+            cachedFile
+        } else {
+            "file:///android_asset/seed/${diagramPath.trimStart('/')}"
+        }
+    }
+    val request = remember(context, dataSource) {
+        ImageRequest.Builder(context)
+            .data(dataSource)
+            .decoderFactory(SvgDecoder.Factory())
+            .crossfade(true)
+            .build()
+    }
+
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Visual Overview", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Surface(
+                color = Color.White,
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                AsyncImage(
+                    model = request,
+                    contentDescription = "Diagram for $title",
+                    contentScale = ContentScale.FillWidth,
+                    modifier = Modifier.fillMaxWidth().padding(4.dp)
+                )
+            }
+        }
     }
 }
 

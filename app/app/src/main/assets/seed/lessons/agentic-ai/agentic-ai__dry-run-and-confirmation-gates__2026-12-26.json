@@ -53,5 +53,53 @@
     "https://openai.github.io/openai-agents-python/human_in_the_loop/"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Dry-Run & Confirmation Gate Flow",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "req",
+        "label": "Agent Tool Call",
+        "sublabel": "Proposes sensitive action",
+        "role": "start"
+      },
+      {
+        "id": "dry",
+        "label": "Dry-Run Preview",
+        "sublabel": "Inspect planned changes",
+        "role": "process"
+      },
+      {
+        "id": "gate",
+        "label": "Human Approval Gate",
+        "sublabel": "Approve or reject call",
+        "role": "decision"
+      },
+      {
+        "id": "exec",
+        "label": "Execute or Abort",
+        "sublabel": "Run only when approved",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "req",
+        "to": "dry",
+        "label": "preview"
+      },
+      {
+        "from": "dry",
+        "to": "gate",
+        "label": "pause"
+      },
+      {
+        "from": "gate",
+        "to": "exec",
+        "label": "decision"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__dry-run-and-confirmation-gates__2026-12-26.svg"
 }

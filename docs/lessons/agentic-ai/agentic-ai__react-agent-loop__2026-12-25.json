@@ -53,5 +53,57 @@
     "https://arxiv.org/abs/2210.03629"
   ],
   "published_on": "2026-12-25",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "ReAct Loop: Reason + Act",
+    "layout": "cycle",
+    "nodes": [
+      {
+        "id": "goal",
+        "label": "Task / Question",
+        "sublabel": "User objective",
+        "role": "start"
+      },
+      {
+        "id": "thought",
+        "label": "Thought (Reason)",
+        "sublabel": "Plan next action",
+        "role": "process"
+      },
+      {
+        "id": "act",
+        "label": "Action + Observation",
+        "sublabel": "Call tool, read result",
+        "role": "decision"
+      },
+      {
+        "id": "ans",
+        "label": "Final Answer",
+        "sublabel": "Grounded in observations",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "goal",
+        "to": "thought"
+      },
+      {
+        "from": "thought",
+        "to": "act",
+        "label": "act"
+      },
+      {
+        "from": "act",
+        "to": "ans",
+        "label": "solved"
+      },
+      {
+        "from": "act",
+        "to": "thought",
+        "label": "observe"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__react-agent-loop__2026-12-25.svg"
 }

@@ -53,5 +53,56 @@
     "https://www.anthropic.com/engineering/building-effective-agents"
   ],
   "published_on": "2026-12-25",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Agent Loop with Stop Conditions",
+    "layout": "cycle",
+    "nodes": [
+      {
+        "id": "init",
+        "label": "Start + Budget",
+        "sublabel": "Max steps / cost / tokens",
+        "role": "start"
+      },
+      {
+        "id": "step",
+        "label": "Agent Step",
+        "sublabel": "LLM call + tool action",
+        "role": "process"
+      },
+      {
+        "id": "check",
+        "label": "Stop Condition Check",
+        "sublabel": "Done or limit reached?",
+        "role": "decision"
+      },
+      {
+        "id": "exit",
+        "label": "Exit Gracefully",
+        "sublabel": "Return result or fallback",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "init",
+        "to": "step"
+      },
+      {
+        "from": "step",
+        "to": "check"
+      },
+      {
+        "from": "check",
+        "to": "exit",
+        "label": "stop"
+      },
+      {
+        "from": "check",
+        "to": "step",
+        "label": "continue"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__stop-conditions-and-budgets__2026-12-25.svg"
 }

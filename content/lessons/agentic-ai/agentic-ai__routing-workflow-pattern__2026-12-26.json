@@ -53,5 +53,53 @@
     "https://www.anthropic.com/engineering/building-effective-agents"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Intent Routing Workflow",
+    "layout": "branch",
+    "nodes": [
+      {
+        "id": "router",
+        "label": "Classifier / Router LLM",
+        "sublabel": "Detects input intent",
+        "role": "decision"
+      },
+      {
+        "id": "h1",
+        "label": "Billing Handler",
+        "sublabel": "Specialized prompt/tool",
+        "role": "process"
+      },
+      {
+        "id": "h2",
+        "label": "Tech Support",
+        "sublabel": "Specialized prompt/tool",
+        "role": "process"
+      },
+      {
+        "id": "h3",
+        "label": "General Inquiry",
+        "sublabel": "Fallback handler",
+        "role": "process"
+      }
+    ],
+    "edges": [
+      {
+        "from": "router",
+        "to": "h1",
+        "label": "billing"
+      },
+      {
+        "from": "router",
+        "to": "h2",
+        "label": "support"
+      },
+      {
+        "from": "router",
+        "to": "h3",
+        "label": "other"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__routing-workflow-pattern__2026-12-26.svg"
 }

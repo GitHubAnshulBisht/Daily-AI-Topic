@@ -33,6 +33,18 @@ def validate_lesson(
                 f"quiz[{idx}].answer_index ({q['answer_index']}) out of range for {len(q['options'])} options"
             )
 
+    diagram = lesson.get("diagram")
+    if isinstance(diagram, dict):
+        node_ids = [n["id"] for n in diagram.get("nodes", [])]
+        if len(node_ids) != len(set(node_ids)):
+            raise SchemaValidationError("diagram.nodes contains duplicate node ids")
+        node_id_set = set(node_ids)
+        for idx, edge in enumerate(diagram.get("edges", [])):
+            if edge["from"] not in node_id_set:
+                raise SchemaValidationError(f"diagram.edges[{idx}].from references unknown node '{edge['from']}'")
+            if edge["to"] not in node_id_set:
+                raise SchemaValidationError(f"diagram.edges[{idx}].to references unknown node '{edge['to']}'")
+
     if allowed_domains is not None:
         for url in lesson["source_urls"]:
             if not is_allowed_url(url, allowed_domains):

@@ -9,6 +9,7 @@ from pipeline.cli import run_pipeline
 from pipeline.collector import collect_feeds, fetch_url_document, load_sources_config
 from pipeline.config import load_config
 from pipeline.deduplicator import find_duplicate_lesson, load_existing_lessons
+from pipeline.diagram_svg import save_diagram_svg
 from pipeline.feed_health import update_feed_health
 from pipeline.llm_client import GeminiClient
 from pipeline.models import Concept, FeedItem, PipelineConfig
@@ -117,6 +118,10 @@ def _try_news_or_update_for_track(
             check = check_lesson(draft, [doc], config=config, llm=llm)
             if check.status == "skip" or check.lesson is None:
                 continue
+            if config.paths.diagrams_dir is not None and isinstance(check.lesson.get("diagram"), dict):
+                rel_svg = save_diagram_svg(check.lesson, config.paths.diagrams_dir)
+                if rel_svg:
+                    check.lesson["diagram_path"] = rel_svg
             validate_lesson(check.lesson, config.paths.schema_file, allowed_domains=allowed_domains)
             save_lesson(check.lesson, config.paths.lessons_dir)
             write_track_index(config.paths.lessons_dir, track)

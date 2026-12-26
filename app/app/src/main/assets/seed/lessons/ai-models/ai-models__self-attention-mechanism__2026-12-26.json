@@ -1,0 +1,104 @@
+{
+  "id": "ai-models__self-attention-mechanism__2026-12-26",
+  "concept_id": "self-attention-mechanism",
+  "track": "ai-models",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Attention-Based Architectures in the Transformer",
+  "what": "Dominant sequence transduction models traditionally relied on complex recurrent neural networks (RNNs) or convolutional neural networks (CNNs) structured within an encoder-decoder configuration. While high-performing models connected the encoder and decoder components using an attention mechanism, they retained recurrent or convolutional layers as their computational backbone.\n\nThe Transformer introduces an architecture based solely on attention mechanisms, completely dispensing with recurrence and convolutions. By eliminating recurrent steps and convolutions, sequence modeling tasks are handled entirely through attention connections across the network.\n\nIn addition to translation tasks, this attention-only architecture generalizes across distinct sequence transduction challenges, including English constituency parsing under both large and limited training data regimes.",
+  "why": "Relying purely on attention mechanisms addresses key limitations of recurrence and convolution in sequence processing. Because it dispenses with recurrence, the Transformer architecture is more parallelizable during training, leading to significantly reduced training times compared to recurrent baselines.\n\nEmpirical benchmarks demonstrate substantial quality and efficiency gains. On the WMT 2014 English-to-German task, the architecture attained 28.4 BLEU, outperforming existing results (including ensembles) by over 2 BLEU. On the WMT 2014 English-to-French task, it reached a state-of-the-art 41.8 BLEU score after training for just 3.5 days on eight GPUs—a small fraction of the training costs reported for previous top models.",
+  "example": "-- Evaluating benchmark performance and training efficiency metrics reported for the Transformer\nWITH model_benchmarks AS (\n    SELECT \n        'Transformer' AS architecture,\n        'WMT 2014 English-to-German' AS task,\n        28.4 AS bleu_score,\n        NULL AS training_days,\n        NULL AS gpu_count\n    UNION ALL\n    SELECT \n        'Transformer' AS architecture,\n        'WMT 2014 English-to-French' AS task,\n        41.8 AS bleu_score,\n        3.5 AS training_days,\n        8 AS gpu_count\n)\nSELECT \n    architecture,\n    task,\n    bleu_score,\n    training_days,\n    gpu_count\nFROM model_benchmarks;",
+  "when_not_to_use": "The provided source text does not specify explicit scenarios or trade-offs where the attention-only Transformer should be avoided. It positions the architecture as superior in quality, more parallelizable, less compute-intensive to train, and capable of generalizing across both large and limited data scenarios compared to recurrent and convolutional approaches.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; the provided source text does not reference Azure services, describing training on eight GPUs.",
+    "aws": "Not cloud-specific; the provided source text does not reference AWS services, describing training on eight GPUs."
+  },
+  "deeper": "The source identifies the standard paradigm for sequence transduction as an encoder-decoder configuration. Prior state-of-the-art designs used attention solely as an interconnect between recurrent or convolutional encoder and decoder blocks. The Transformer proves that recurrence and convolution are not necessary prerequisites for sequence modeling. Dispensing with them yields a model that trains at a fraction of the cost of previous architectures while establishing new state-of-the-art BLEU scores (41.8 single-model on WMT 2014 English-to-French) and transferring cleanly to tasks with limited supervision, such as constituency parsing.",
+  "quiz": [
+    {
+      "question": "How does the Transformer architecture fundamentally change sequence transduction compared to prior dominant models?",
+      "options": [
+        "It relies solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+        "It integrates convolutional networks into recurrent loops without an encoder.",
+        "It discards attention mechanisms in favor of larger recurrent networks.",
+        "It requires sequence transduction models to avoid encoder-decoder structures."
+      ],
+      "answer_index": 0,
+      "explanation": "The Transformer proposes a simple network architecture based solely on attention mechanisms, dispensing with recurrence and convolutions entirely."
+    },
+    {
+      "question": "What training setup and duration produced the Transformer's 41.8 BLEU score on the WMT 2014 English-to-French task?",
+      "options": [
+        "10 days on 16 GPUs",
+        "3.5 days on eight GPUs",
+        "3.5 weeks on a single GPU",
+        "24 hours on eight CPUs"
+      ],
+      "answer_index": 1,
+      "explanation": "The paper notes that the model established a state-of-the-art 41.8 BLEU score on the WMT 2014 English-to-French task after training for 3.5 days on eight GPUs."
+    },
+    {
+      "question": "To which task did the Transformer successfully generalize using both large and limited training data?",
+      "options": [
+        "Speech-to-text recognition",
+        "Image classification",
+        "English constituency parsing",
+        "Reinforcement learning control"
+      ],
+      "answer_index": 2,
+      "explanation": "The source explicitly states that the Transformer generalizes well by being applied successfully to English constituency parsing both with large and limited training data."
+    }
+  ],
+  "source_urls": [
+    "https://arxiv.org/abs/1706.03762"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.1",
+  "diagram": {
+    "title": "Transformer Self-Attention Flow",
+    "layout": "layers",
+    "nodes": [
+      {
+        "id": "emb",
+        "label": "Input Tokens + Positions",
+        "sublabel": "Embedded sequence vectors",
+        "role": "start"
+      },
+      {
+        "id": "qkv",
+        "label": "Query, Key, Value",
+        "sublabel": "Compare every token pair",
+        "role": "process"
+      },
+      {
+        "id": "wt",
+        "label": "Attention Weights",
+        "sublabel": "Focus on relevant tokens",
+        "role": "decision"
+      },
+      {
+        "id": "out",
+        "label": "Contextual Representation",
+        "sublabel": "Passed to next layer",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "emb",
+        "to": "qkv"
+      },
+      {
+        "from": "qkv",
+        "to": "wt",
+        "label": "score"
+      },
+      {
+        "from": "wt",
+        "to": "out",
+        "label": "weighted sum"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/ai-models/ai-models__self-attention-mechanism__2026-12-26.svg"
+}

@@ -74,6 +74,56 @@
       "type": "string",
       "minLength": 1
     },
+    "diagram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "layout", "nodes", "edges"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "layout": {
+          "type": "string",
+          "enum": ["flow", "cycle", "branch", "layers"]
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 },
+              "sublabel": { "type": "string" },
+              "role": {
+                "type": "string",
+                "enum": ["start", "process", "decision", "store", "end"]
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "string", "minLength": 1 },
+              "to": { "type": "string", "minLength": 1 },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "diagram_path": {
+      "type": ["string", "null"],
+      "pattern": "^diagrams/[a-z0-9-]+/[A-Za-z0-9._-]+\\.svg$"
+    },
     "quiz": {
       "type": "array",
       "minItems": 3,

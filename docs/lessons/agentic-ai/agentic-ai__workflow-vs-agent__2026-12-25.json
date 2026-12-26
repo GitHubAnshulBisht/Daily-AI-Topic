@@ -53,5 +53,42 @@
     "https://www.anthropic.com/engineering/building-effective-agents"
   ],
   "published_on": "2026-12-25",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Workflow vs. Autonomous Agent",
+    "layout": "branch",
+    "nodes": [
+      {
+        "id": "q",
+        "label": "Task Predictability",
+        "sublabel": "Choose control pattern",
+        "role": "decision"
+      },
+      {
+        "id": "wf",
+        "label": "Workflow",
+        "sublabel": "Predefined code paths",
+        "role": "process"
+      },
+      {
+        "id": "ag",
+        "label": "Autonomous Agent",
+        "sublabel": "LLM directs tools & loop",
+        "role": "start"
+      }
+    ],
+    "edges": [
+      {
+        "from": "q",
+        "to": "wf",
+        "label": "known steps"
+      },
+      {
+        "from": "q",
+        "to": "ag",
+        "label": "open-ended"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.svg"
 }

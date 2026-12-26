@@ -53,5 +53,51 @@
     "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Tool Schema Declaration Flow",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "def",
+        "label": "Define Tool Contract",
+        "sublabel": "Name, description, input schema",
+        "role": "start"
+      },
+      {
+        "id": "api",
+        "label": "Send in API Request",
+        "sublabel": "Exposed to model",
+        "role": "process"
+      },
+      {
+        "id": "pick",
+        "label": "Model Chooses & Fills Args",
+        "sublabel": "Guided by clear description",
+        "role": "decision"
+      },
+      {
+        "id": "run",
+        "label": "Client Runs Tool",
+        "sublabel": "Validates & executes",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "def",
+        "to": "api"
+      },
+      {
+        "from": "api",
+        "to": "pick"
+      },
+      {
+        "from": "pick",
+        "to": "run",
+        "label": "tool_use"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__tool-schema-definition__2026-12-26.svg"
 }

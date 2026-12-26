@@ -53,5 +53,57 @@
     "https://platform.openai.com/docs/guides/conversation-state"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Multi-Turn Conversation State",
+    "layout": "cycle",
+    "nodes": [
+      {
+        "id": "hist",
+        "label": "Message History",
+        "sublabel": "Prior user & assistant turns",
+        "role": "store"
+      },
+      {
+        "id": "msg",
+        "label": "New User Turn",
+        "sublabel": "Appended to context",
+        "role": "start"
+      },
+      {
+        "id": "llm",
+        "label": "Stateless LLM Call",
+        "sublabel": "Processes full list",
+        "role": "process"
+      },
+      {
+        "id": "reply",
+        "label": "Assistant Reply",
+        "sublabel": "Saved back to history",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "hist",
+        "to": "msg",
+        "label": "load"
+      },
+      {
+        "from": "msg",
+        "to": "llm",
+        "label": "send all"
+      },
+      {
+        "from": "llm",
+        "to": "reply"
+      },
+      {
+        "from": "reply",
+        "to": "hist",
+        "label": "append"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__multi-turn-message-history__2026-12-26.svg"
 }

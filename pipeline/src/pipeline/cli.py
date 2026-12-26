@@ -7,6 +7,7 @@ from pipeline.checker import check_lesson
 from pipeline.collector import collect_feeds, fetch_url_document, load_sources_config
 from pipeline.config import load_config
 from pipeline.deduplicator import filter_unseen_concepts, find_duplicate_lesson, load_existing_lessons
+from pipeline.diagram_svg import save_diagram_svg
 from pipeline.llm_client import GeminiClient
 from pipeline.models import PipelineConfig, SourceDocument
 from pipeline.selector import load_concepts, select_candidates
@@ -97,7 +98,11 @@ def run_pipeline(
 
             final_lesson = check.lesson
 
-            # 6. Validate against shared JSON Schema
+            # 6. Render diagram SVG (if present) and validate against shared JSON Schema
+            if config.paths.diagrams_dir is not None and isinstance(final_lesson.get("diagram"), dict):
+                rel_svg = save_diagram_svg(final_lesson, config.paths.diagrams_dir)
+                if rel_svg:
+                    final_lesson["diagram_path"] = rel_svg
             validate_lesson(final_lesson, config.paths.schema_file, allowed_domains=allowed_domains)
 
             # 7. Save atomically

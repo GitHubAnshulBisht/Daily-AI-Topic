@@ -53,5 +53,71 @@
     "https://www.anthropic.com/engineering/building-effective-agents"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Orchestrator-Workers Pattern",
+    "layout": "branch",
+    "nodes": [
+      {
+        "id": "orch",
+        "label": "Orchestrator LLM",
+        "sublabel": "Breaks task down dynamically",
+        "role": "decision"
+      },
+      {
+        "id": "w1",
+        "label": "Worker A",
+        "sublabel": "Subtask 1",
+        "role": "process"
+      },
+      {
+        "id": "w2",
+        "label": "Worker B",
+        "sublabel": "Subtask 2",
+        "role": "process"
+      },
+      {
+        "id": "w3",
+        "label": "Worker C",
+        "sublabel": "Subtask 3",
+        "role": "process"
+      },
+      {
+        "id": "syn",
+        "label": "Synthesize Results",
+        "sublabel": "Combine into final output",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "orch",
+        "to": "w1",
+        "label": "delegate"
+      },
+      {
+        "from": "orch",
+        "to": "w2",
+        "label": "delegate"
+      },
+      {
+        "from": "orch",
+        "to": "w3",
+        "label": "delegate"
+      },
+      {
+        "from": "w1",
+        "to": "syn"
+      },
+      {
+        "from": "w2",
+        "to": "syn"
+      },
+      {
+        "from": "w3",
+        "to": "syn"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__orchestrator-workers-pattern__2026-12-26.svg"
 }

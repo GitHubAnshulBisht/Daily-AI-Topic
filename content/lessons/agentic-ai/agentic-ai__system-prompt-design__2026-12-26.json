@@ -53,5 +53,51 @@
     "https://platform.openai.com/docs/guides/text"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Message Roles & Instruction Hierarchy",
+    "layout": "layers",
+    "nodes": [
+      {
+        "id": "sys",
+        "label": "Developer / System Role",
+        "sublabel": "High-priority behavior & guardrails",
+        "role": "start"
+      },
+      {
+        "id": "ctx",
+        "label": "Examples & Context",
+        "sublabel": "Reference data & formatting rules",
+        "role": "store"
+      },
+      {
+        "id": "usr",
+        "label": "User Role",
+        "sublabel": "Current task or question",
+        "role": "process"
+      },
+      {
+        "id": "asst",
+        "label": "Assistant Output",
+        "sublabel": "Follows role hierarchy",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sys",
+        "to": "ctx"
+      },
+      {
+        "from": "ctx",
+        "to": "usr"
+      },
+      {
+        "from": "usr",
+        "to": "asst",
+        "label": "generate"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.svg"
 }

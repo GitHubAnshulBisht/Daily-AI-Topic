@@ -19,6 +19,7 @@ data class LessonEntity(
     @ColumnInfo(name = "azure_mapping") val azureMapping: String,
     @ColumnInfo(name = "aws_mapping") val awsMapping: String,
     val deeper: String,
+    @ColumnInfo(name = "diagram_path") val diagramPath: String? = null,
     @ColumnInfo(name = "quiz_json") val quizJson: String,
     @ColumnInfo(name = "source_urls_json") val sourceUrlsJson: String,
     @ColumnInfo(name = "published_on") val publishedOn: String,

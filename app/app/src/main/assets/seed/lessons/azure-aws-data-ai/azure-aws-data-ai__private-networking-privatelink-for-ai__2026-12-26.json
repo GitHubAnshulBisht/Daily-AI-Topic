@@ -1,0 +1,105 @@
+{
+  "id": "azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26",
+  "concept_id": "private-networking-privatelink-for-ai",
+  "track": "azure-aws-data-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Private Networking and PrivateLink for AI and Platform Services",
+  "what": "Private networking features like Azure Private Link and AWS PrivateLink (via interface VPC endpoints) allow you to securely connect your virtual network to platform services, PaaS resources, or managed AI capabilities (such as Amazon Bedrock) without routing traffic through the public internet. Instead of exposing resources or requiring internet gateways, NAT devices, or VPNs, traffic flows securely over the provider's internal backbone network.\n\nIn Azure, you map a private endpoint to a specific instance of a PaaS resource within your virtual network, preventing access to any other resource in the broader service to protect against data leakage. Similarly, in AWS, creating an interface VPC endpoint provisions requester-managed network interfaces in your subnets that act as entry points for traffic destined for services like Amazon Bedrock.\n\nWhen configuring these endpoints, you can choose to enable private DNS hostnames. If private DNS is enabled, your code and SDK clients can continue using standard regional DNS names without any code modifications. If private DNS is disabled, you must explicitly target the specific endpoint URL using configuration flags like `--endpoint-url` in the CLI or passing an `endpoint_url` parameter in code libraries like `boto3`.",
+  "why": "In production AI and data engineering, enterprise security mandates that sensitive prompts, model inputs, and proprietary datasets never traverse the public internet. Private endpoints and interface VPC endpoints provide critical protection against data leakage by ensuring that connections to AI models or data stores remain entirely inside the cloud provider's secure backbone.\n\nFurthermore, these private connections make it possible to securely bridge on-premises environments (via ExpressRoute private peering or VPN tunnels) and peered virtual networks to cloud-hosted AI components without configuring public peering or traversing public networks. This enables seamless, secure workload migration and hybrid architecture design.",
+  "example": "import boto3\n\n# Connecting to Amazon Bedrock securely via a VPC endpoint when private DNS is not enabled\nclient = boto3.client(\n    \"bedrock-runtime\",\n    region_name=\"us-east-1\",\n    endpoint_url=\"https://vpce-029dea71225152fde.bedrock-runtime.us-east-1.vpce.amazonaws.com\"\n)\n\nresponse = client.converse(\n    modelId=\"anthropic.claude-sonnet-4-6-v1\",\n    messages=[\n        {\n            \"role\": \"user\", \n            \"content\": [\n                {\n                    \"text\": \"Hello\"\n                }\n            ]\n        }\n    ]\n)",
+  "when_not_to_use": "If your AI application requires broad, public internet connectivity, or if you are working with lightweight, non-sensitive public datasets where network isolation overhead outweighs security benefits, simpler public internet or standard routing approaches may be preferred. Additionally, if you cannot manage custom DNS configurations or explicit endpoint URLs in environments where private DNS is disabled, implementation complexity increases.",
+  "azure_aws_mapping": {
+    "azure": "Azure Private Link and Private Endpoints, which map to Azure PaaS services and customer-owned services over the Microsoft backbone network.",
+    "aws": "AWS PrivateLink and interface VPC endpoints, which provision requester-managed network interfaces in subnets for services like Amazon Bedrock."
+  },
+  "deeper": "Both platforms allow granular access control over private connections. In AWS, you can attach custom JSON endpoint policies to your interface endpoints to specify exact principals, actions (such as `bedrock:InvokeModel`), and resources. In Azure, private endpoints map specifically to a single resource instance rather than an entire service, and integration with Azure Monitor enables logging of data processed (IN/OUT) by private endpoints and NAT port availability.",
+  "quiz": [
+    {
+      "question": "What happens when you enable private DNS for an AWS interface VPC endpoint?",
+      "options": [
+        "You must explicitly specify the VPC endpoint ID in every API call.",
+        "No code changes are needed because API calls automatically route through the endpoint using standard service DNS names.",
+        "The endpoint blocks all traffic from reaching Amazon Bedrock.",
+        "You are required to use FIPS endpoints exclusively."
+      ],
+      "answer_index": 1,
+      "explanation": "If you enable private DNS, applications can make API requests to Amazon Bedrock using its default Regional DNS names without modifying connection URLs or code."
+    },
+    {
+      "question": "How does Azure Private Link protect against data leakage?",
+      "options": [
+        "By encrypting all public internet traffic with VPN tunnels.",
+        "By mapping a private endpoint to a specific instance of a PaaS resource instead of the entire service.",
+        "By routing all traffic exclusively through Microsoft Entra tenants.",
+        "By disabling all inbound communication rules permanently."
+      ],
+      "answer_index": 1,
+      "explanation": "A private endpoint is mapped to a specific resource instance, meaning consumers can only connect to that specific resource while access to any other resource in the service is blocked."
+    },
+    {
+      "question": "Which parameter is used in the AWS CLI to route requests through a specific VPC endpoint when private DNS is not enabled?",
+      "options": [
+        "--vpc-endpoint-id",
+        "--private-dns",
+        "--endpoint-url",
+        "--cli-binary-format"
+      ],
+      "answer_index": 2,
+      "explanation": "When private DNS is not enabled, you must use the `--endpoint-url` flag to explicitly point requests to your VPC endpoint DNS address."
+    }
+  ],
+  "source_urls": [
+    "https://learn.microsoft.com/en-us/azure/private-link/private-link-overview",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.1",
+  "diagram": {
+    "title": "PrivateLink Network Path",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "vnet",
+        "label": "VNet / VPC Workload",
+        "sublabel": "Private subnet",
+        "role": "start"
+      },
+      {
+        "id": "ep",
+        "label": "Private Endpoint",
+        "sublabel": "Azure PE / AWS Interface VPCE",
+        "role": "decision"
+      },
+      {
+        "id": "bb",
+        "label": "Cloud Backbone",
+        "sublabel": "No public internet traversal",
+        "role": "process"
+      },
+      {
+        "id": "paas",
+        "label": "AI / PaaS Service",
+        "sublabel": "Private DNS resolves endpoint",
+        "role": "store"
+      }
+    ],
+    "edges": [
+      {
+        "from": "vnet",
+        "to": "ep",
+        "label": "private IP"
+      },
+      {
+        "from": "ep",
+        "to": "bb",
+        "label": "encrypted"
+      },
+      {
+        "from": "bb",
+        "to": "paas"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26.svg"
+}

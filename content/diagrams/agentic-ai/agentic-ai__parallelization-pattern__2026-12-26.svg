@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 401" width="760" height="401" role="img" aria-label="Parallelization (Sectioning / Voting)">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-loop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="399" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  <text x="380.0" y="34" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Parallelization (Sectioning / Voting)</text>
+  <line x1="28" y1="48" x2="732" y2="48" stroke="#F1F5F9" stroke-width="1.5" />
+  <path d="M 380.0 131.0 L 380.0 157.0 L 147.3 157.0 L 147.3 183.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 380.0 131.0 L 380.0 157.0 L 380.0 157.0 L 380.0 183.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 380.0 131.0 L 380.0 157.0 L 612.7 157.0 L 612.7 183.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 147.3 250.0 L 147.3 276.0 L 380.0 276.0 L 380.0 302.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 380.0 250.0 L 380.0 276.0 L 380.0 276.0 L 380.0 302.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 612.7 250.0 L 612.7 276.0 L 380.0 276.0 L 380.0 302.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="170.0" y="66.0" width="420.0" height="65.0" rx="22" fill="#EEF2FF" stroke="#6366F1" stroke-width="2" />
+  <text x="380.0" y="94.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#312E81">Input Task</text>
+  <text x="380.0" y="117.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Split or replicate</text>
+  <rect x="40.0" y="185.0" width="214.7" height="65.0" rx="12" fill="#F8FAFC" stroke="#3B82F6" stroke-width="2" />
+  <text x="147.3" y="213.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">LLM Call 1</text>
+  <text x="147.3" y="236.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Section or vote 1</text>
+  <rect x="272.7" y="185.0" width="214.7" height="65.0" rx="12" fill="#F8FAFC" stroke="#3B82F6" stroke-width="2" />
+  <text x="380.0" y="213.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">LLM Call 2</text>
+  <text x="380.0" y="236.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Section or vote 2</text>
+  <rect x="505.3" y="185.0" width="214.7" height="65.0" rx="12" fill="#F8FAFC" stroke="#3B82F6" stroke-width="2" />
+  <text x="612.7" y="213.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">LLM Call 3</text>
+  <text x="612.7" y="236.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Section or vote 3</text>
+  <rect x="170.0" y="304.0" width="420.0" height="65.0" rx="22" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+  <text x="380.0" y="332.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#134E4A">Aggregator</text>
+  <text x="380.0" y="355.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Merge or pick consensus</text>
+</svg>

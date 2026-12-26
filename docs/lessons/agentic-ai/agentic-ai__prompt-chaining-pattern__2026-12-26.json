@@ -53,5 +53,52 @@
     "https://www.anthropic.com/engineering/building-effective-agents"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Prompt Chaining with Gate",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "in",
+        "label": "Initial Input",
+        "sublabel": "Raw task data",
+        "role": "start"
+      },
+      {
+        "id": "s1",
+        "label": "LLM Call 1",
+        "sublabel": "First transformation",
+        "role": "process"
+      },
+      {
+        "id": "gate",
+        "label": "Programmatic Gate",
+        "sublabel": "Validate intermediate result",
+        "role": "decision"
+      },
+      {
+        "id": "s2",
+        "label": "LLM Call 2 -> Output",
+        "sublabel": "Final polished step",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "in",
+        "to": "s1"
+      },
+      {
+        "from": "s1",
+        "to": "gate",
+        "label": "check"
+      },
+      {
+        "from": "gate",
+        "to": "s2",
+        "label": "pass"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__prompt-chaining-pattern__2026-12-26.svg"
 }

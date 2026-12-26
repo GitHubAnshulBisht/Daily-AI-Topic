@@ -53,5 +53,50 @@
     "https://platform.openai.com/docs/guides/text"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "LLM Text Generation Request",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "in",
+        "label": "Developer Prompt",
+        "sublabel": "Instructions + user input",
+        "role": "start"
+      },
+      {
+        "id": "api",
+        "label": "Model API Call",
+        "sublabel": "Sends text to hosted LLM",
+        "role": "process"
+      },
+      {
+        "id": "gen",
+        "label": "Predicts Next Tokens",
+        "sublabel": "Generates text response",
+        "role": "process"
+      },
+      {
+        "id": "out",
+        "label": "Text Output",
+        "sublabel": "Returned to application",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "in",
+        "to": "api"
+      },
+      {
+        "from": "api",
+        "to": "gen"
+      },
+      {
+        "from": "gen",
+        "to": "out"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/genai/genai__tokenization-and-bpe__2026-12-26.svg"
 }

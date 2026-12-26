@@ -53,5 +53,52 @@
     "https://platform.openai.com/docs/guides/function-calling"
   ],
   "published_on": "2026-12-25",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Function Calling Round-Trip",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "User Prompt + Tool Specs",
+        "sublabel": "Sent to model",
+        "role": "start"
+      },
+      {
+        "id": "model",
+        "label": "Model Selects Tool",
+        "sublabel": "Returns structured args",
+        "role": "decision"
+      },
+      {
+        "id": "app",
+        "label": "App Executes Function",
+        "sublabel": "Calls external API/DB",
+        "role": "process"
+      },
+      {
+        "id": "res",
+        "label": "Tool Result to Model",
+        "sublabel": "Generates final answer",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "user",
+        "to": "model"
+      },
+      {
+        "from": "model",
+        "to": "app",
+        "label": "tool call"
+      },
+      {
+        "from": "app",
+        "to": "res",
+        "label": "output"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__function-calling-basics__2026-12-25.svg"
 }

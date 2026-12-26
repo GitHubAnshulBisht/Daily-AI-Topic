@@ -31,6 +31,7 @@ data class LessonDto(
     @SerialName("when_not_to_use") val whenNotToUse: String,
     @SerialName("azure_aws_mapping") val azureAwsMapping: AzureAwsMapping,
     val deeper: String,
+    @SerialName("diagram_path") val diagramPath: String? = null,
     val quiz: List<QuizQuestion>,
     @SerialName("source_urls") val sourceUrls: List<String>,
     @SerialName("published_on") val publishedOn: String,
@@ -54,7 +55,8 @@ data class LessonIndexEntryDto(
     val type: String,
     val title: String,
     @SerialName("published_on") val publishedOn: String,
-    val path: String
+    val path: String,
+    @SerialName("diagram_path") val diagramPath: String? = null
 )
 
 @Serializable

@@ -53,5 +53,52 @@
     "https://arxiv.org/abs/1706.03762"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Transformer Self-Attention Flow",
+    "layout": "layers",
+    "nodes": [
+      {
+        "id": "emb",
+        "label": "Input Tokens + Positions",
+        "sublabel": "Embedded sequence vectors",
+        "role": "start"
+      },
+      {
+        "id": "qkv",
+        "label": "Query, Key, Value",
+        "sublabel": "Compare every token pair",
+        "role": "process"
+      },
+      {
+        "id": "wt",
+        "label": "Attention Weights",
+        "sublabel": "Focus on relevant tokens",
+        "role": "decision"
+      },
+      {
+        "id": "out",
+        "label": "Contextual Representation",
+        "sublabel": "Passed to next layer",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "emb",
+        "to": "qkv"
+      },
+      {
+        "from": "qkv",
+        "to": "wt",
+        "label": "score"
+      },
+      {
+        "from": "wt",
+        "to": "out",
+        "label": "weighted sum"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/ai-models/ai-models__self-attention-mechanism__2026-12-26.svg"
 }

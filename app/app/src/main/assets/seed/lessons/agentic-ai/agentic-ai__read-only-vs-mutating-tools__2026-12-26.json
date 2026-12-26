@@ -53,5 +53,52 @@
     "https://modelcontextprotocol.io/specification/2025-03-26/server/tools"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "MCP Tool Discovery & Annotations",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "srv",
+        "label": "MCP Server",
+        "sublabel": "Exposes tool definitions",
+        "role": "store"
+      },
+      {
+        "id": "ann",
+        "label": "Tool Metadata & Hints",
+        "sublabel": "Read-only vs mutating",
+        "role": "decision"
+      },
+      {
+        "id": "llm",
+        "label": "Model Selects Tool",
+        "sublabel": "Based on prompt context",
+        "role": "process"
+      },
+      {
+        "id": "call",
+        "label": "Client Invokes Tool",
+        "sublabel": "Applies policy & executes",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "srv",
+        "to": "ann",
+        "label": "list tools"
+      },
+      {
+        "from": "ann",
+        "to": "llm"
+      },
+      {
+        "from": "llm",
+        "to": "call",
+        "label": "invoke"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__read-only-vs-mutating-tools__2026-12-26.svg"
 }

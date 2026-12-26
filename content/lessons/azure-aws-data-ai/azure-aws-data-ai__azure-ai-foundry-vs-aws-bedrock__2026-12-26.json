@@ -54,5 +54,50 @@
     "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Managed Enterprise AI Platform Layers",
+    "layout": "layers",
+    "nodes": [
+      {
+        "id": "app",
+        "label": "AI Apps & Agents",
+        "sublabel": "Evaluations, guardrails, orchestration",
+        "role": "start"
+      },
+      {
+        "id": "api",
+        "label": "Unified Model API",
+        "sublabel": "Foundry Models vs Bedrock API",
+        "role": "process"
+      },
+      {
+        "id": "data",
+        "label": "Enterprise Data & RAG",
+        "sublabel": "ADLS / AI Search vs S3 / Knowledge Bases",
+        "role": "store"
+      },
+      {
+        "id": "gov",
+        "label": "Security & Governance",
+        "sublabel": "Entra / Private Link vs IAM / PrivateLink",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "api"
+      },
+      {
+        "from": "api",
+        "to": "data"
+      },
+      {
+        "from": "data",
+        "to": "gov"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26.svg"
 }

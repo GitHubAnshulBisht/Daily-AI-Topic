@@ -54,5 +54,53 @@
     "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
   ],
   "published_on": "2026-12-26",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Keyless Identity Access for AI",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "wk",
+        "label": "AI Workload / Compute",
+        "sublabel": "No hard-coded secrets",
+        "role": "start"
+      },
+      {
+        "id": "idp",
+        "label": "Managed Identity / IAM Role",
+        "sublabel": "Issues short-lived token",
+        "role": "decision"
+      },
+      {
+        "id": "rbac",
+        "label": "Least-Privilege Policy",
+        "sublabel": "Entra RBAC / IAM Policy",
+        "role": "process"
+      },
+      {
+        "id": "res",
+        "label": "Target AI / Data Service",
+        "sublabel": "Authorized access",
+        "role": "store"
+      }
+    ],
+    "edges": [
+      {
+        "from": "wk",
+        "to": "idp",
+        "label": "request token"
+      },
+      {
+        "from": "idp",
+        "to": "rbac",
+        "label": "verify"
+      },
+      {
+        "from": "rbac",
+        "to": "res",
+        "label": "allow"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26.svg"
 }

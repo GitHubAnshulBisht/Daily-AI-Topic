@@ -45,17 +45,25 @@ def build_static_site(output_dir: Path | None = None) -> Path:
                 continue
             lesson = json.loads(lesson_file.read_text(encoding="utf-8"))
             shutil.copy2(lesson_file, track_dst / lesson_file.name)
-            lessons_index.append(
-                {
-                    "id": lesson["id"],
-                    "concept_id": lesson["concept_id"],
-                    "track": lesson["track"],
-                    "type": lesson["type"],
-                    "title": lesson["title"],
-                    "published_on": lesson["published_on"],
-                    "path": f"lessons/{track}/{lesson_file.name}",
-                }
-            )
+            diagram_rel = lesson.get("diagram_path")
+            if diagram_rel and cfg.paths.diagrams_dir is not None:
+                src_svg = cfg.paths.lessons_dir.parent / diagram_rel
+                if src_svg.exists():
+                    dst_svg = site_dir / diagram_rel
+                    dst_svg.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src_svg, dst_svg)
+            entry: dict[str, Any] = {
+                "id": lesson["id"],
+                "concept_id": lesson["concept_id"],
+                "track": lesson["track"],
+                "type": lesson["type"],
+                "title": lesson["title"],
+                "published_on": lesson["published_on"],
+                "path": f"lessons/{track}/{lesson_file.name}",
+            }
+            if diagram_rel:
+                entry["diagram_path"] = diagram_rel
+            lessons_index.append(entry)
 
     root_index = {
         "version": cfg.pipeline.lesson_version,

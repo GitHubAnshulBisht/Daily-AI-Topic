@@ -53,5 +53,51 @@
     "https://platform.openai.com/docs/guides/structured-outputs"
   ],
   "published_on": "2026-12-25",
-  "version": "1.0"
+  "version": "1.1",
+  "diagram": {
+    "title": "Structured Outputs Enforcement",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "schema",
+        "label": "JSON Schema",
+        "sublabel": "Required keys & types",
+        "role": "store"
+      },
+      {
+        "id": "req",
+        "label": "Prompt + Schema",
+        "sublabel": "Passed to model API",
+        "role": "start"
+      },
+      {
+        "id": "gen",
+        "label": "Constrained Generation",
+        "sublabel": "Adheres to schema rules",
+        "role": "process"
+      },
+      {
+        "id": "out",
+        "label": "Typed JSON Output",
+        "sublabel": "Safe for downstream code",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "schema",
+        "to": "req"
+      },
+      {
+        "from": "req",
+        "to": "gen"
+      },
+      {
+        "from": "gen",
+        "to": "out",
+        "label": "valid JSON"
+      }
+    ]
+  },
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__structured-outputs__2026-12-25.svg"
 }

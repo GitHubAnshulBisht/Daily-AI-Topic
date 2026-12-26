@@ -29,6 +29,7 @@ class PathsConfig:
     exports_dir: Path
     schema_file: Path
     feed_health_file: Path | None = None
+    diagrams_dir: Path | None = None
 
 
 @dataclass(frozen=True)
