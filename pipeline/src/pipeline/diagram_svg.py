@@ -330,11 +330,11 @@ def render_diagram_svg(diagram: dict[str, Any]) -> str:
         f'width="{width}" height="{height}" role="img" aria-label="{escape(title)}">',
         "  <defs>",
         '    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" '
-        'markerWidth="7" markerHeight="7" orient="auto-start-reverse">',
+        'markerWidth="7" markerHeight="7" orient="auto">',
         '      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />',
         "    </marker>",
         '    <marker id="arrow-loop" viewBox="0 0 10 10" refX="8" refY="5" '
-        'markerWidth="7" markerHeight="7" orient="auto-start-reverse">',
+        'markerWidth="7" markerHeight="7" orient="auto">',
         '      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5" />',
         "    </marker>",
         "  </defs>",

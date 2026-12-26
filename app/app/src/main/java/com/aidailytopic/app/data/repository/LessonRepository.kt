@@ -83,26 +83,34 @@ class LessonRepository(
             upsertConcepts(index)
 
             val existingById = db.lessonDao().getAll().associateBy { it.id }
+            var refreshedCount = 0
             val updatedLessons = index.lessons
-                .filter { entry ->
-                    val existing = existingById[entry.id]
-                    existing == null || (existing.diagramPath == null && entry.diagramPath != null)
-                }
                 .mapNotNull { entry ->
-                    runCatching {
-                        val raw = fetchHttpsText("$baseUrl${entry.path.trimStart('/')}")
-                        val dto = json.decodeFromString<LessonDto>(raw)
-                        dto.diagramPath?.let { relPath ->
-                            downloadDiagramIfMissing(baseUrl, relPath)
+                    val existing = existingById[entry.id]
+                    val needsLessonFetch = existing == null || (existing.diagramPath == null && entry.diagramPath != null)
+                    if (needsLessonFetch) {
+                        runCatching {
+                            val raw = fetchHttpsText("$baseUrl${entry.path.trimStart('/')}")
+                            val dto = json.decodeFromString<LessonDto>(raw)
+                            dto.diagramPath?.let { relPath ->
+                                downloadDiagramIfMissing(baseUrl, relPath)
+                            }
+                            dto.toEntity()
+                        }.getOrNull()
+                    } else {
+                        entry.diagramPath?.let { relPath ->
+                            if (downloadDiagramIfMissing(baseUrl, relPath)) {
+                                refreshedCount++
+                            }
                         }
-                        dto.toEntity()
-                    }.getOrNull()
+                        null
+                    }
                 }
 
             if (updatedLessons.isNotEmpty()) {
                 db.lessonDao().upsertAll(updatedLessons)
             }
-            updatedLessons.size
+            updatedLessons.size + refreshedCount
         }
     }
 
@@ -355,17 +363,17 @@ class LessonRepository(
         version = version
     )
 
-    private fun downloadDiagramIfMissing(baseUrl: String, relPath: String) {
-        if (!relPath.startsWith("diagrams/") || !relPath.endsWith(".svg") || relPath.contains("..")) return
+    private fun downloadDiagramIfMissing(baseUrl: String, relPath: String): Boolean {
+        if (!relPath.startsWith("diagrams/") || !relPath.endsWith(".svg") || relPath.contains("..")) return false
         val target = File(context.filesDir, relPath)
-        if (target.exists() && target.length() > 0L) return
-        runCatching {
+        if (target.exists() && target.length() > 0L) return false
+        return runCatching {
             val svgText = fetchHttpsText("$baseUrl${relPath.trimStart('/')}", accept = "image/svg+xml")
             target.parentFile?.mkdirs()
             val tmp = File(target.parentFile, "${target.name}.tmp")
             tmp.writeText(svgText, Charsets.UTF_8)
             tmp.renameTo(target)
-        }
+        }.getOrDefault(false)
     }
 
     private fun fetchHttpsText(urlString: String, accept: String = "application/json"): String {

@@ -1,8 +1,12 @@
 package com.aidailytopic.app.ui
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.net.Uri
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,15 +36,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
-import coil.decode.SvgDecoder
-import coil.request.ImageRequest
 import com.aidailytopic.app.data.repository.LessonWithProgress
+import com.caverock.androidsvg.SVG
 import java.io.File
 
 @Composable
@@ -286,20 +289,31 @@ fun LessonDetailView(
 @Composable
 private fun DiagramCard(diagramPath: String, title: String) {
     val context = LocalContext.current
-    val dataSource = remember(diagramPath) {
-        val cachedFile = File(context.filesDir, diagramPath)
-        if (cachedFile.exists() && cachedFile.length() > 0L) {
-            cachedFile
-        } else {
-            "file:///android_asset/seed/${diagramPath.trimStart('/')}"
+    val result = remember(diagramPath) {
+        runCatching {
+            val cachedFile = File(context.filesDir, diagramPath)
+            val svgText = if (cachedFile.exists() && cachedFile.length() > 0L) {
+                cachedFile.readText(Charsets.UTF_8)
+            } else {
+                context.assets.open("seed/${diagramPath.trimStart('/')}")
+                    .bufferedReader(Charsets.UTF_8)
+                    .use { it.readText() }
+            }
+            val svg = SVG.getFromString(svgText)
+            val vb = svg.documentViewBox
+            val docW = (vb?.width() ?: svg.documentWidth).takeIf { it > 0f } ?: 760f
+            val docH = (vb?.height() ?: svg.documentHeight).takeIf { it > 0f } ?: 480f
+            val scale = 2f
+            val bmpW = (docW * scale).toInt().coerceIn(320, 1800)
+            val bmpH = (docH * scale).toInt().coerceIn(200, 2400)
+            svg.documentWidth = bmpW.toFloat()
+            svg.documentHeight = bmpH.toFloat()
+            val bitmap = Bitmap.createBitmap(bmpW, bmpH, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            canvas.drawColor(android.graphics.Color.WHITE)
+            svg.renderToCanvas(canvas)
+            bitmap.asImageBitmap() to (docW / docH)
         }
-    }
-    val request = remember(context, dataSource) {
-        ImageRequest.Builder(context)
-            .data(dataSource)
-            .decoderFactory(SvgDecoder.Factory())
-            .crossfade(true)
-            .build()
     }
 
     Card(modifier = Modifier.fillMaxWidth()) {
@@ -310,12 +324,26 @@ private fun DiagramCard(diagramPath: String, title: String) {
                 shape = MaterialTheme.shapes.medium,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                AsyncImage(
-                    model = request,
-                    contentDescription = "Diagram for $title",
-                    contentScale = ContentScale.FillWidth,
-                    modifier = Modifier.fillMaxWidth().padding(4.dp)
-                )
+                val rendered = result.getOrNull()
+                if (rendered != null) {
+                    val (imageBitmap, aspectRatio) = rendered
+                    Image(
+                        bitmap = imageBitmap,
+                        contentDescription = "Diagram for $title",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(aspectRatio)
+                            .padding(4.dp)
+                    )
+                } else {
+                    val err = result.exceptionOrNull()
+                    Text(
+                        text = "Diagram error: ${err?.javaClass?.simpleName}: ${err?.message ?: "unknown"}",
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
             }
         }
     }
