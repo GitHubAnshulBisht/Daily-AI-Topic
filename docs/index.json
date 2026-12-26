@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-26T15:49:10.808405+00:00",
+  "generated_at": "2026-12-26T16:23:59.832819+00:00",
   "tracks": [
     "agentic-ai",
     "ai-models",
@@ -3330,6 +3330,15 @@
       "title": "Entra Managed Identities vs. AWS IAM Roles for AI",
       "published_on": "2026-12-26",
       "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26.json"
+    },
+    {
+      "id": "azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26",
+      "concept_id": "private-networking-privatelink-for-ai",
+      "track": "azure-aws-data-ai",
+      "type": "concept",
+      "title": "Private Networking and PrivateLink for AI and Platform Services",
+      "published_on": "2026-12-26",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26.json"
     },
     {
       "id": "genai__tokenization-and-bpe__2026-12-26",

@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "azure-aws-data-ai",
-  "generated_at": "2026-12-26T15:49:10.646050+00:00",
-  "count": 2,
+  "generated_at": "2026-12-26T16:23:59.629355+00:00",
+  "count": 3,
   "lessons": [
     {
       "id": "azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26",
@@ -21,6 +21,15 @@
       "title": "Entra Managed Identities vs. AWS IAM Roles for AI",
       "published_on": "2026-12-26",
       "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26.json"
+    },
+    {
+      "id": "azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26",
+      "concept_id": "private-networking-privatelink-for-ai",
+      "track": "azure-aws-data-ai",
+      "type": "concept",
+      "title": "Private Networking and PrivateLink for AI and Platform Services",
+      "published_on": "2026-12-26",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26.json"
     }
   ]
 }
