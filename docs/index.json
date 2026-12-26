@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-25T19:30:27.111067+00:00",
+  "generated_at": "2026-12-26T15:35:55.228603+00:00",
   "tracks": [
     "agentic-ai",
     "ai-models",
@@ -3287,6 +3287,15 @@
       "path": "lessons/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.json"
     },
     {
+      "id": "agentic-ai__tool-schema-definition__2026-12-26",
+      "concept_id": "tool-schema-definition",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Defining Tool Schemas and Descriptions for Model Invocation",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__tool-schema-definition__2026-12-26.json"
+    },
+    {
       "id": "agentic-ai__workflow-vs-agent__2026-12-25",
       "concept_id": "workflow-vs-agent",
       "track": "agentic-ai",
@@ -3294,6 +3303,33 @@
       "title": "Workflows vs. Autonomous Agents in Agentic Systems",
       "published_on": "2026-12-25",
       "path": "lessons/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.json"
+    },
+    {
+      "id": "ai-models__self-attention-mechanism__2026-12-26",
+      "concept_id": "self-attention-mechanism",
+      "track": "ai-models",
+      "type": "concept",
+      "title": "Attention-Based Architectures in the Transformer",
+      "published_on": "2026-12-26",
+      "path": "lessons/ai-models/ai-models__self-attention-mechanism__2026-12-26.json"
+    },
+    {
+      "id": "azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26",
+      "concept_id": "azure-ai-foundry-vs-aws-bedrock",
+      "track": "azure-aws-data-ai",
+      "type": "concept",
+      "title": "Azure AI Foundry vs. Amazon Bedrock Architecture",
+      "published_on": "2026-12-26",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26.json"
+    },
+    {
+      "id": "genai__tokenization-and-bpe__2026-12-26",
+      "concept_id": "tokenization-and-bpe",
+      "track": "genai",
+      "type": "concept",
+      "title": "Text Generation and Model Interactions",
+      "published_on": "2026-12-26",
+      "path": "lessons/genai/genai__tokenization-and-bpe__2026-12-26.json"
     }
   ]
 }

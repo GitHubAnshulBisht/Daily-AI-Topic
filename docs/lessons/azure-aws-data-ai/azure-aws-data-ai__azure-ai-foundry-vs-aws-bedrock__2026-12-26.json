@@ -1,0 +1,58 @@
+{
+  "id": "azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26",
+  "concept_id": "azure-ai-foundry-vs-aws-bedrock",
+  "track": "azure-aws-data-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Azure AI Foundry vs. Amazon Bedrock Architecture",
+  "what": "Microsoft Foundry (formerly Azure AI Foundry / Azure AI Studio) and Amazon Bedrock are managed enterprise cloud platforms designed to build, run, and govern generative AI workloads and foundation models.\n\nMicrosoft Foundry unifies models, agents, and tools under a single management plane and resource provider namespace. It hosts a catalog of over 10,000 models (from providers like Microsoft, OpenAI, Anthropic, and Meta) and features the Foundry Agent Service. The Agent Service supports declarative prompt agents, managed voice-based prompt agents via Voice Live, and custom-code hosted agents running frameworks like LangChain, Semantic Kernel, or the Microsoft Agent Framework. It consolidates management using Microsoft Entra identity, unified RBAC, Azure Policy, content filters, and built-in tracing dashboards.\n\nAmazon Bedrock is a fully managed AWS service providing secure, enterprise access to over 100 foundation models from providers including Amazon, Anthropic, DeepSeek, Moonshot AI, MiniMax, OpenAI, and xAI. Inference is primarily conducted against the `bedrock-runtime` endpoint using APIs such as the Converse API, Invoke API, Anthropic Messages API, or OpenAI-compatible Responses and Chat Completions APIs. For autonomous workflows and governance, Bedrock includes Claude Managed Agents, regional/geographic inference profiles, and Amazon Bedrock Gateway with smart routing.",
+  "why": "Enterprise AI architectures require unified governance, network isolation, cost controls, and flexible deployment models beyond raw LLM inference. Both platforms address these operational requirements differently.\n\nIn Azure, Microsoft Foundry eliminates multi-resource sprawl by transitioning from separate Azure OpenAI, Azure AI Services, and Hub-and-Spoke configurations to a single Foundry resource with unified project endpoints, v1 stable routes (`/openai/v1/`), and integrated agent runtimes.\n\nIn AWS, Amazon Bedrock allows data teams to interact with multiple model families through standardized APIs like the Converse API or direct model provider interfaces. It provides infrastructure governance through AWS IAM, CloudWatch, and CloudTrail, along with geographic inference profiles that restrict data processing to specific boundaries (e.g., India, Japan, UK) and smart routing capabilities to redirect simpler prompts to lower-cost models while testing in shadow mode.",
+  "example": "Both platforms support standard developer APIs for model inference. Below is an example of querying models using Amazon Bedrock's standardized Converse API in Python via `boto3`, contrasted with the OpenAI-compatible Responses API format supported across both platforms.\n\n```python\n# Amazon Bedrock: Standardized Converse API call using boto3\nimport boto3\n\nbedrock_client = boto3.client('bedrock-runtime', region_name='us-east-1')\n\nbedrock_response = bedrock_client.converse(\n    modelId='anthropic.claude-opus-4-7',\n    messages=[\n        {\n            'role': 'user',\n            'content': [{'text': 'Explain foundation model governance.'}]\n        }\n    ]\n)\nprint(bedrock_response)\n\n# Universal Responses API integration pattern (supported in Bedrock and Foundry v2)\nfrom openai import OpenAI\n\n# Pointing to standard unified project or runtime endpoints\nclient = OpenAI()\nresponse = client.responses.create(\n    model=\"global.openai.gpt-5.6-sol\",\n    input=\"Explain foundation model governance.\"\n)\nprint(response)\n```",
+  "when_not_to_use": "Do not deploy complex orchestration platforms, Hosted Agents, or Claude Managed Agents if your architecture only requires stateless, single model calls with no external tools, retrieval, or autonomous actions. In Microsoft Foundry, creating hosted agent containers adds operational overhead when simple direct model calls suffice. In Amazon Bedrock, configuring Bedrock Gateway, smart routing, or managed agent infrastructure is unnecessary for static pipelines that interact with a single fixed model without dynamic cost-routing or tool execution requirements.",
+  "azure_aws_mapping": {
+    "azure": "Microsoft Foundry (single Foundry resource namespace with project endpoints, Foundry Agent Service for prompt/hosted agents, Foundry Toolbox for memory and retrieval, and Entra RBAC/Azure Policy governance).",
+    "aws": "Amazon Bedrock (`bedrock-runtime` endpoint, Converse and Invoke APIs, Claude Managed Agents, Amazon Bedrock Gateway with smart routing, and IAM/CloudTrail/CloudWatch governance)."
+  },
+  "deeper": "Architecturally, both platforms have evolved to streamline developer surfaces and runtime execution:\n\n- **Microsoft Foundry Evolution**: Foundry transitions legacy architectures from the Hub + Azure OpenAI + Azure AI Services model into a single Foundry resource containing projects. It migrates older Assistants API (Agents v0.5/v1) concepts (Threads, Messages, Runs, Assistants) to the Responses API (Agents v2) paradigm (Conversations, Items, Responses, Agent Versions) using stable `/openai/v1/` routes. Agent runtime options range from fully declarative prompt agents (no code or containers) to Hosted Agents where custom container images or source code are deployed directly to managed endpoints with automated scaling and tracing.\n\n- **Amazon Bedrock Runtime and Routing**: Amazon Bedrock utilizes the `bedrock-runtime` data plane endpoint. To manage cross-boundary compliance and latency, it provides geographic inference profiles (such as dedicated in-country profiles for India and Japan, or in-Region processing in `eu-west-2`) alongside US and Global cross-Region profiles. For agent workflows, Claude Managed Agents execute tools and run code directly within an AWS account under IAM control. To optimize costs and model access, Amazon Bedrock Gateway offers spending limits and smart routing, which sends simpler requests to lower-cost models with shadow-mode evaluation.",
+  "quiz": [
+    {
+      "question": "In Microsoft Foundry, which agent deployment model is designed for running custom frameworks (such as LangChain or Semantic Kernel) packaged as code or container images on managed endpoints?",
+      "options": [
+        "Prompt agents",
+        "Hosted agents",
+        "Voice-based prompt agents",
+        "Classic hub agents"
+      ],
+      "answer_index": 1,
+      "explanation": "Hosted agents allow developers to bring their own code or frameworks, deploying them as source code or container images where Foundry manages endpoints, scaling, identity, and observability."
+    },
+    {
+      "question": "Which Amazon Bedrock feature controls model access, enforces spending limits, monitors inference, and allows routing simpler requests to lower-cost models with shadow mode evaluation?",
+      "options": [
+        "Bedrock Converse API",
+        "Claude Managed Agents",
+        "Amazon Bedrock Gateway and smart routing",
+        "Geographic inference profiles"
+      ],
+      "answer_index": 2,
+      "explanation": "Amazon Bedrock Gateway and smart routing provide access control, spending limits, inference monitoring, and the ability to route simpler requests to cheaper models with shadow-mode testing."
+    },
+    {
+      "question": "According to Microsoft Foundry documentation, what API and terminology paradigm replaces the legacy Assistants API (Agents v0.5/v1) and its Threads, Messages, Runs, and Assistants concepts?",
+      "options": [
+        "The Responses API (Agents v2) using Conversations, Items, Responses, and Agent Versions",
+        "The Converse API using Chat, Payloads, and Invocations",
+        "The Monthly api-version parameters using Prompts and Completions",
+        "The Hub Management API using Workspaces and Deployments"
+      ],
+      "answer_index": 0,
+      "explanation": "Microsoft Foundry shifted from the Assistants API (v0.5/v1) to the Responses API (Agents v2), replacing Threads, Messages, Runs, and Assistants with Conversations, Items, Responses, and Agent Versions."
+    }
+  ],
+  "source_urls": [
+    "https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}
