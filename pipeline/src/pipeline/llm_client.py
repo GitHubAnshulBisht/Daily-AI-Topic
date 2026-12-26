@@ -1,4 +1,5 @@
 import json
+import logging
 import random
 import time
 from typing import Any, Callable
@@ -9,6 +10,10 @@ from google.genai import errors, types
 from pipeline.models import PipelineConfig
 
 
+logger = logging.getLogger(__name__)
+GEMINI_REQUEST_TIMEOUT_MS = 300_000
+
+
 class LLMError(RuntimeError):
     """Raised when both primary and fallback model calls fail."""
 
@@ -17,7 +22,7 @@ def _is_retryable_error(exc: Exception) -> bool:
     if isinstance(exc, errors.APIError):
         return exc.code in (429, 500, 502, 503, 504)
     msg = str(exc).lower()
-    return "429" in msg or "resource_exhausted" in msg or "rate limit" in msg or "timeout" in msg
+    return "429" in msg or "resource_exhausted" in msg or "rate limit" in msg or "timeout" in msg or "timed out" in msg
 
 
 def _strip_json_fences(text: str) -> str:
@@ -53,19 +58,35 @@ class GeminiClient:
             self._client = genai.Client(
                 api_key=config.gemini_api_key,
                 http_options=types.HttpOptions(
-                    retry_options=types.HttpRetryOptions(attempts=1)
+                    timeout=GEMINI_REQUEST_TIMEOUT_MS,
+                    retry_options=types.HttpRetryOptions(attempts=1),
                 ),
             )
 
     def _call_once(self, model: str, system_instruction: str, prompt: str) -> dict[str, Any]:
-        response = self._client.models.generate_content(
-            model=model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=system_instruction,
-                response_mime_type="application/json",
-                temperature=0.2,
-            ),
+        started_at = time.monotonic()
+        logger.info("Gemini request started: model=%s", model)
+        try:
+            response = self._client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
+                    response_mime_type="application/json",
+                    temperature=0.2,
+                ),
+            )
+        except Exception:
+            logger.exception(
+                "Gemini request failed: model=%s elapsed_seconds=%.1f",
+                model,
+                time.monotonic() - started_at,
+            )
+            raise
+        logger.info(
+            "Gemini request completed: model=%s elapsed_seconds=%.1f",
+            model,
+            time.monotonic() - started_at,
         )
         raw_text = _strip_json_fences(response.text or "")
         if not raw_text:
@@ -88,6 +109,14 @@ class GeminiClient:
                     raise
                 jitter = rl.jitter_seconds * self._rand()
                 wait_for = min(delay + jitter, rl.max_backoff_seconds)
+                logger.warning(
+                    "Retrying Gemini request: model=%s attempt=%d/%d wait_seconds=%.1f error=%s",
+                    model,
+                    attempt + 1,
+                    rl.max_retries + 1,
+                    wait_for,
+                    exc,
+                )
                 self._sleep(wait_for)
                 delay = min(delay * 2.0, rl.max_backoff_seconds)
 

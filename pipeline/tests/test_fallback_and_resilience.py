@@ -1,9 +1,10 @@
 import json
+import logging
 from pathlib import Path
 from types import SimpleNamespace
 
 from pipeline.cli import run_pipeline
-from pipeline.llm_client import GeminiClient
+from pipeline.llm_client import GEMINI_REQUEST_TIMEOUT_MS, GeminiClient
 from pipeline.models import (
     ModelConfig,
     PathsConfig,
@@ -44,6 +45,41 @@ def _make_config(tmp_path: Path) -> PipelineConfig:
         ),
         gemini_api_key="test-key",
     )
+
+
+def test_gemini_client_configures_request_timeout(tmp_path: Path, monkeypatch):
+    cfg = _make_config(tmp_path)
+    captured = {}
+
+    def fake_client(**kwargs):
+        captured.update(kwargs)
+        return SimpleNamespace()
+
+    monkeypatch.setattr("pipeline.llm_client.genai.Client", fake_client)
+    GeminiClient(cfg)
+
+    assert captured["http_options"].timeout == GEMINI_REQUEST_TIMEOUT_MS
+
+
+def test_gemini_request_logs_duration(tmp_path: Path, caplog):
+    cfg = _make_config(tmp_path)
+
+    class FakeModels:
+        def generate_content(self, model: str, contents: str, config=None):
+            return SimpleNamespace(text='{"ok": true}')
+
+    client = GeminiClient(cfg, client=SimpleNamespace(models=FakeModels()))
+
+    with caplog.at_level(logging.INFO, logger="pipeline.llm_client"):
+        data, _ = client.generate_json(
+            prompt="hello",
+            system_instruction="sys",
+            primary_model=cfg.models.writer,
+        )
+
+    assert data == {"ok": True}
+    assert "Gemini request started: model=gemini-3.8-flash" in caplog.text
+    assert "Gemini request completed: model=gemini-3.8-flash elapsed_seconds=" in caplog.text
 
 
 class _RateLimitError(Exception):
