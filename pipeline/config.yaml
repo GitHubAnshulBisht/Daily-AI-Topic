@@ -10,6 +10,7 @@ rate_limits:
   max_retries: 10
   initial_backoff_seconds: 1.5
   max_backoff_seconds: 300.0
+  max_retry_elapsed_seconds: 900.0
   jitter_seconds: 0.5
   request_delay_seconds: 0.5
 

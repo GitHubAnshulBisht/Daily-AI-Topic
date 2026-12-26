@@ -18,6 +18,7 @@ class RateLimitConfig:
     max_backoff_seconds: float
     jitter_seconds: float
     request_delay_seconds: float
+    max_retry_elapsed_seconds: float = 900.0
 
 
 @dataclass(frozen=True)

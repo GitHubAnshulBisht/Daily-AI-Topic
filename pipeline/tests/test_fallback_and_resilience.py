@@ -1,10 +1,13 @@
 import json
 import logging
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from pipeline.cli import run_pipeline
-from pipeline.llm_client import GEMINI_REQUEST_TIMEOUT_MS, GeminiClient
+from pipeline.llm_client import GEMINI_REQUEST_TIMEOUT_MS, GeminiClient, LLMError
 from pipeline.models import (
     ModelConfig,
     PathsConfig,
@@ -29,6 +32,7 @@ def _make_config(tmp_path: Path) -> PipelineConfig:
             max_backoff_seconds=300.0,
             jitter_seconds=0.0,
             request_delay_seconds=0.0,
+            max_retry_elapsed_seconds=900.0,
         ),
         pipeline=PipelineSettings(
             max_source_chars=5000,
@@ -113,6 +117,45 @@ def test_backoff_and_fallback_to_checker_model(tmp_path: Path):
     assert used_model == "gemini-3.5-flash-lite"
     assert calls == ["gemini-3.8-flash"] * 11 + ["gemini-3.5-flash-lite"]
     assert sleeps == [1.5, 3.0, 6.0, 12.0, 24.0, 48.0, 96.0, 192.0, 300.0, 300.0]
+
+
+def test_retries_stop_at_cumulative_time_budget(tmp_path: Path, monkeypatch):
+    cfg = _make_config(tmp_path)
+    cfg = replace(
+        cfg,
+        rate_limits=replace(cfg.rate_limits, max_retry_elapsed_seconds=3.0),
+    )
+    clock = [0.0]
+    sleeps: list[float] = []
+    calls: list[str] = []
+
+    def fake_sleep(seconds: float) -> None:
+        sleeps.append(seconds)
+        clock[0] += seconds
+
+    monkeypatch.setattr("pipeline.llm_client.time.monotonic", lambda: clock[0])
+
+    class FakeModels:
+        def generate_content(self, model: str, contents: str, config=None):
+            calls.append(model)
+            raise _RateLimitError()
+
+    client = GeminiClient(
+        cfg,
+        client=SimpleNamespace(models=FakeModels()),
+        sleep_fn=fake_sleep,
+        rand_fn=lambda: 0.0,
+    )
+
+    with pytest.raises(LLMError, match="retry time budget"):
+        client.generate_json(
+            prompt="hello",
+            system_instruction="sys",
+            primary_model=cfg.models.writer,
+        )
+
+    assert calls == [cfg.models.writer, cfg.models.writer]
+    assert sleeps == [1.5, 1.5]
 
 
 def test_failed_lesson_does_not_stop_run(tmp_path: Path, monkeypatch):

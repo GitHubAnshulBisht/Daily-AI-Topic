@@ -95,26 +95,43 @@ class GeminiClient:
 
     def _call_with_backoff(self, model: str, system_instruction: str, prompt: str) -> dict[str, Any]:
         rl = self._config.rate_limits
+        started_at = time.monotonic()
+        deadline = started_at + rl.max_retry_elapsed_seconds
         delay = rl.initial_backoff_seconds
         last_exc: Exception | None = None
 
         for attempt in range(rl.max_retries + 1):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise LLMError(
+                    f"Model {model} exceeded retry time budget of {rl.max_retry_elapsed_seconds:.0f} seconds"
+                ) from last_exc
             try:
                 if rl.request_delay_seconds > 0 and attempt == 0:
-                    self._sleep(rl.request_delay_seconds)
+                    self._sleep(min(rl.request_delay_seconds, remaining))
+                if time.monotonic() >= deadline:
+                    raise LLMError(
+                        f"Model {model} exceeded retry time budget of {rl.max_retry_elapsed_seconds:.0f} seconds"
+                    ) from last_exc
                 return self._call_once(model, system_instruction, prompt)
             except Exception as exc:
                 last_exc = exc
                 if not _is_retryable_error(exc) or attempt >= rl.max_retries:
                     raise
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise LLMError(
+                        f"Model {model} exceeded retry time budget of {rl.max_retry_elapsed_seconds:.0f} seconds"
+                    ) from exc
                 jitter = rl.jitter_seconds * self._rand()
-                wait_for = min(delay + jitter, rl.max_backoff_seconds)
+                wait_for = min(delay + jitter, rl.max_backoff_seconds, remaining)
                 logger.warning(
-                    "Retrying Gemini request: model=%s attempt=%d/%d wait_seconds=%.1f error=%s",
+                    "Retrying Gemini request: model=%s attempt=%d/%d wait_seconds=%.1f budget_remaining_seconds=%.1f error=%s",
                     model,
                     attempt + 1,
                     rl.max_retries + 1,
                     wait_for,
+                    remaining,
                     exc,
                 )
                 self._sleep(wait_for)
