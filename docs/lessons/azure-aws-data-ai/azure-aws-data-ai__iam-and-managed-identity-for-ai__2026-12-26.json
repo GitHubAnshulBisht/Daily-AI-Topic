@@ -1,0 +1,58 @@
+{
+  "id": "azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26",
+  "concept_id": "iam-and-managed-identity-for-ai",
+  "track": "azure-aws-data-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Entra Managed Identities vs. AWS IAM Roles for AI",
+  "what": "A common challenge for developers and data engineers is managing secrets, credentials, certificates, and keys used to secure communication between services. Manual handling of secrets is a known source of security issues and outages. Both Azure and AWS provide credential-free identity solutions—Microsoft Entra Managed Identities and AWS IAM Roles—which eliminate the need to embed long-term keys inside your applications or workloads.\n\nAn AWS IAM role is an identity you can create that has specific permissions, but instead of being uniquely associated with a human person, it is intended to be assumable by anyone or any service that needs it. When assumed, it provides temporary security credentials instead of long-term passwords or access keys. Similarly, an Azure Managed Identity can be assigned to an Azure compute resource or app hosting platform, allowing the application to obtain Microsoft Entra tokens without managing credentials.\n\nBoth mechanisms support service-to-service communication, allowing AI workloads and data pipelines to authenticate securely to downstream resources like storage accounts, databases, or object storage. They rely on short-term security tokens or sessions rather than static credentials.",
+  "why": "In production AI and data engineering pipelines, embedding static keys or database passwords in code or configuration files introduces severe security vulnerabilities and compliance risks. If a credential leaks, unauthorized entities can access sensitive training datasets or enterprise vector databases.\n\nUsing AWS IAM roles or Azure Managed Identities removes these long-term secrets entirely. Applications running on compute resources automatically retrieve temporary tokens through local environments or SDKs (such as Azure.Identity or AWS STS), ensuring secure, credential-free authorization to downstream cloud services without manual rotation overhead.",
+  "example": "Not cloud-specific; conceptual illustration of using a managed identity or assumed role token via code:\n\n```python\n# Conceptual example using Azure.Identity with a managed identity to access storage\nfrom azure.identity import DefaultAzureCredential\nfrom azure.storage.blob import BlobServiceClient\n\n# Automatically resolves the managed identity assigned to the compute resource\ncredential = DefaultAzureCredential()\n\nblob_service_client = BlobServiceClient(\n    account_url=\"https://mystorageaccount.blob.core.windows.net\",\n    credential=credential\n)\n\ncontainer_client = blob_service_client.get_container_client(\"ai-training-data\")\nprint([blob.name for blob in container_client.list_blobs()])\n```",
+  "when_not_to_use": "You should not use managed identities or IAM roles when running workloads from external locations that cannot utilize temporary credential mechanisms (such as certain third-party plugins). In such specific situations, long-term access keys or service-specific credentials may be necessary. Additionally, simple local development outside of cloud environments often relies on local credentials or profiles rather than native cloud managed identities.",
+  "azure_aws_mapping": {
+    "azure": "Microsoft Entra Managed Identities (System-assigned tied to resource lifecycle, or User-assigned as standalone resources that can be shared across multiple compute nodes).",
+    "aws": "AWS IAM Roles (Assumable identities with a trust policy and permissions policy, including service roles, service-linked roles, and role chaining capabilities)."
+  },
+  "deeper": "In Azure, managed identities come in two forms: system-assigned (tied directly to the lifecycle of a single Azure compute resource) and user-assigned (independent standalone resources that can be shared across multiple resources). Managed identities can also be used as Federated Identity Credentials (FIC) on Entra ID applications up to a limit of 20 FICs.\n\nIn AWS, IAM roles involve trust policies and permissions policies. Trust policies define which principals are trusted to assume the role. AWS also supports 'role chaining' (using one role to assume a second role), which limits the role session duration to a maximum of one hour regardless of individual role settings. AWS IAM also features a preview of agent and workload identity where a verifiable identity can be carried through role sessions.",
+  "quiz": [
+    {
+      "question": "What is a primary benefit of using Microsoft Entra Managed Identities or AWS IAM Roles?",
+      "options": [
+        "They require manual rotation of static database passwords every 30 days.",
+        "They eliminate the need to embed long-term secrets or access keys in application code.",
+        "They allow wildcard characters in the principal element of AWS trust policies.",
+        "They extend role chaining sessions indefinitely beyond 12 hours."
+      ],
+      "answer_index": 1,
+      "explanation": "Managed identities and IAM roles eliminate the need to handle secrets manually, removing long-term credentials from code."
+    },
+    {
+      "question": "What is the key difference between system-assigned and user-assigned managed identities in Azure?",
+      "options": [
+        "System-assigned identities are standalone resources that can be shared across multiple compute services.",
+        "User-assigned identities share the exact lifecycle of a single virtual machine and are deleted when it is deleted.",
+        "System-assigned identities are tied to the lifecycle of a single Azure resource, whereas user-assigned identities are standalone and can be shared.",
+        "User-assigned identities cannot be used with Azure Role-Based Access Control (RBAC)."
+      ],
+      "answer_index": 2,
+      "explanation": "System-assigned identities share the lifecycle of the parent resource, while user-assigned identities are standalone and can be assigned to multiple resources."
+    },
+    {
+      "question": "What happens to a role session duration when you use AWS role chaining?",
+      "options": [
+        "It can be configured up to 43,200 hours.",
+        "It defaults to exactly 24 hours.",
+        "It is limited to a maximum of one hour, regardless of individual role settings.",
+        "It disables all permissions boundaries automatically."
+      ],
+      "answer_index": 2,
+      "explanation": "When using role chaining in AWS, the session is limited to a maximum of one hour regardless of configured duration limits."
+    }
+  ],
+  "source_urls": [
+    "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}
