@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "track": "genai",
+  "generated_at": "2026-12-26T08:31:17.427267+00:00",
+  "count": 1,
+  "lessons": [
+    {
+      "id": "genai__tokenization-and-bpe__2026-12-26",
+      "concept_id": "tokenization-and-bpe",
+      "track": "genai",
+      "type": "concept",
+      "title": "Text Generation and Model Interactions",
+      "published_on": "2026-12-26",
+      "path": "lessons/genai/genai__tokenization-and-bpe__2026-12-26.json"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "agentic-ai",
-  "generated_at": "2026-12-25T18:48:49.710625+00:00",
-  "count": 14,
+  "generated_at": "2026-12-26T08:36:12.677942+00:00",
+  "count": 15,
   "lessons": [
     {
       "id": "agentic-ai__dry-run-and-confirmation-gates__2026-12-26",
@@ -120,6 +120,15 @@
       "title": "Prompt Engineering, Message Roles, and the Responses API",
       "published_on": "2026-12-26",
       "path": "lessons/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__tool-schema-definition__2026-12-26",
+      "concept_id": "tool-schema-definition",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Defining Tool Schemas and Descriptions for Model Invocation",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__tool-schema-definition__2026-12-26.json"
     },
     {
       "id": "agentic-ai__workflow-vs-agent__2026-12-25",

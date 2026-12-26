@@ -1,0 +1,57 @@
+{
+  "id": "agentic-ai__tool-schema-definition__2026-12-26",
+  "concept_id": "tool-schema-definition",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Defining Tool Schemas and Descriptions for Model Invocation",
+  "what": "Tool input schema definition is the mechanism used to declare client tools to a model, enabling it to invoke external functions with structured inputs. In the Claude Messages API, client tools are provided via the top-level `tools` parameter. Each user-defined tool requires three core attributes: a `name` matching the regex `^[a-zA-Z0-9_-]{1,128}$`, a detailed plain-text `description` outlining the tool's behavior and boundaries, and an `input_schema` defined as a JSON Schema object specifying the expected parameter structure, types, and required fields.\n\nWhen a request includes tools, the API automatically constructs a specialized system prompt incorporating the tool definitions, tool configurations, and any user system prompt. This instructs the model on parameter formatting: string and scalar values are passed as-is, while lists and objects are formatted in JSON. Spaces for string values are preserved, and output parameters are parsed with regular expressions.\n\nIn addition to the core fields, definitions can include an optional `input_examples` array containing valid input objects according to the `input_schema`. Client tools also support optional configuration properties such as `cache_control`, `strict`, `defer_loading`, and `allowed_callers`.",
+  "why": "Detailed tool descriptions are the single most important factor governing tool invocation accuracy. Concise or ambiguous tool definitions lead models to guess parameter meanings or invoke the wrong functions. High-performing definitions require 3 to 4 sentences explaining precisely what the tool does, when to call it, when to avoid calling it, what each parameter alters, and explicit limitations (such as data the tool does not provide).\n\nFrom a systems architecture standpoint, schema consolidation and naming directly impact model context and execution stability. Rather than exposing separate granular tools (like `create_pr`, `review_pr`, and `merge_pr`), consolidating operations under a single tool with an `action` parameter reduces selection ambiguity. Adding clear namespacing (such as `github_list_prs` or `slack_send_message`) prevents conflicts as tool libraries expand.",
+  "example": "import anthropic\n\n# Defining a consolidated, namespaced tool definition\nclient = anthropic.Anthropic()\n\ntool_definition = {\n    \"name\": \"db_manage_records\",\n    \"description\": (\n        \"Performs operations on customer records in the analytics store. \"\n        \"Use this tool when you need to fetch or update customer status. \"\n        \"Do not use this tool for raw SQL execution or schema changes. \"\n        \"Returns only the record status and updated timestamp.\"\n    ),\n    \"input_schema\": {\n        \"type\": \"object\",\n        \"properties\": {\n            \"action\": {\n                \"type\": \"string\",\n                \"enum\": [\"get_status\", \"set_status\"],\n                \"description\": \"The specific database operation to perform.\"\n            },\n            \"customer_id\": {\n                \"type\": \"string\",\n                \"description\": \"The unique customer identifier, e.g. cust_12345.\"\n            },\n            \"status\": {\n                \"type\": \"string\",\n                \"enum\": [\"active\", \"suspended\"],\n                \"description\": \"The target status; required only if action is set_status.\"\n            }\n        },\n        \"required\": [\"action\", \"customer_id\"]\n    },\n    \"input_examples\": [\n        {\"action\": \"get_status\", \"customer_id\": \"cust_101\"},\n        {\"action\": \"set_status\", \"customer_id\": \"cust_101\", \"status\": \"active\"}\n    ]\n}\n\nresponse = client.messages.create(\n    model=\"claude-opus-5-6\",\n    max_tokens=1024,\n    tools=[tool_definition],\n    messages=[{\"role\": \"user\", \"content\": \"Check the status for customer cust_101.\"}]\n)\nprint(response)",
+  "when_not_to_use": "Do not break every sub-action into standalone tools; having distinct tools for each atomic action creates unnecessary selection ambiguity compared to grouping related functions under a single tool with an `action` parameter. Additionally, avoid relying strictly on tool descriptions when tools accept complex nested objects or format-sensitive inputs; in those cases, supplement the schema with `input_examples`. Avoid designing parameters that ask the model for step-by-step thinking or internal reasoning, as this can trigger a `reasoning_extraction` refusal; request short explanations or supporting evidence instead.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; tool definitions can be registered directly with Claude Messages API or Anthropic SDK endpoints running across application runtimes such as Azure Container Apps or Azure Virtual Machines.",
+    "aws": "Not cloud-specific; tools can be defined and passed via the Messages API using Anthropic SDK clients hosted on services like AWS Lambda, Amazon ECS, or Amazon EC2."
+  },
+  "deeper": "Under the hood, user-defined tool schemas are injected into a structured system prompt where parameters are interpreted: string and scalar values remain unstripped and preserved as-is, while lists and objects are represented in JSON Schema format. Outputs generated by the model are parsed via regular expressions rather than XML parsers.\n\nKey edge cases and behavioral failure modes include:\n- **Naming constraints:** Tool names that do not match `^[a-zA-Z0-9_-]{1,128}$` are rejected.\n- **Reasoning Extraction Refusals:** If schema parameters explicitly prompt the model to supply internal step-by-step reasoning rather than factual explanations or evidence, Claude may refuse the request with a `reasoning_extraction` error.\n- **Input Example Validation:** When providing `input_examples`, every example object must strictly validate against the defined `input_schema`.\n- **Context Bloat:** Response payloads returned as `tool_result` must focus on high-signal semantic identifiers (UUIDs, slugs) rather than bloated internal references, as excess returned data degrades Claude's reasoning ability across iterations.",
+  "quiz": [
+    {
+      "question": "Which regular expression must a user-defined tool name strictly match?",
+      "options": [
+        "^[a-z_]{1,64}$",
+        "^[a-zA-Z0-9_-]{1,128}$",
+        "^[a-zA-Z0-9.]{1,256}$",
+        "^[a-zA-Z_-]{3,64}$"
+      ],
+      "answer_index": 1,
+      "explanation": "According to the tool definition specification, a tool's `name` must match the regex `^[a-zA-Z0-9_-]{1,128}$`."
+    },
+    {
+      "question": "What is an architectural best practice recommended when organizing related operations across a service?",
+      "options": [
+        "Create an isolated tool for every separate function (e.g., create_pr, review_pr, merge_pr) to minimize payload size.",
+        "Prefix tool names with random GUIDs to guarantee unique naming across sessions.",
+        "Consolidate related operations into fewer tools using an 'action' parameter and namespace names with the service prefix.",
+        "Avoid using input_schema so the model dynamically infers required properties."
+      ],
+      "answer_index": 2,
+      "explanation": "Consolidating operations into fewer tools with an `action` parameter reduces selection ambiguity, and prefixing with service names (e.g., `github_list_prs`) ensures clear namespacing."
+    },
+    {
+      "question": "Why should tool schema parameters request a short explanation rather than the model's step-by-step thinking?",
+      "options": [
+        "The model cannot produce JSON if strings exceed 100 characters.",
+        "Asking for step-by-step thinking or reasoning can lead to a reasoning_extraction refusal.",
+        "Scalar parameters cannot hold text with spaces.",
+        "The API only permits boolean flags for explanatory parameters."
+      ],
+      "answer_index": 1,
+      "explanation": "If a parameter asks for the model's thinking or step-by-step reasoning, it can trigger a `reasoning_extraction` refusal; schema designers should ask for a short explanation or supporting evidence instead."
+    }
+  ],
+  "source_urls": [
+    "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.0"
+}
