@@ -7,9 +7,9 @@ models:
   fallback: "gemini-3.5-flash-lite"
 
 rate_limits:
-  max_retries: 2
+  max_retries: 10
   initial_backoff_seconds: 1.5
-  max_backoff_seconds: 20.0
+  max_backoff_seconds: 300.0
   jitter_seconds: 0.5
   request_delay_seconds: 0.5
 

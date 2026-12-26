@@ -24,9 +24,9 @@ def _make_config(tmp_path: Path) -> PipelineConfig:
             fallback="gemini-3.5-flash-lite",
         ),
         rate_limits=RateLimitConfig(
-            max_retries=2,
-            initial_backoff_seconds=1.0,
-            max_backoff_seconds=8.0,
+            max_retries=10,
+            initial_backoff_seconds=1.5,
+            max_backoff_seconds=300.0,
             jitter_seconds=0.0,
             request_delay_seconds=0.0,
         ),
@@ -111,14 +111,8 @@ def test_backoff_and_fallback_to_checker_model(tmp_path: Path):
 
     assert data == {"ok": True}
     assert used_model == "gemini-3.5-flash-lite"
-    # 1 initial + 2 retries on writer, then 1 call on fallback
-    assert calls == [
-        "gemini-3.8-flash",
-        "gemini-3.8-flash",
-        "gemini-3.8-flash",
-        "gemini-3.5-flash-lite",
-    ]
-    assert sleeps == [1.0, 2.0]
+    assert calls == ["gemini-3.8-flash"] * 11 + ["gemini-3.5-flash-lite"]
+    assert sleeps == [1.5, 3.0, 6.0, 12.0, 24.0, 48.0, 96.0, 192.0, 300.0, 300.0]
 
 
 def test_failed_lesson_does_not_stop_run(tmp_path: Path, monkeypatch):
