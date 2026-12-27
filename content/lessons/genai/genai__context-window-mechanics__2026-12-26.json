@@ -1,0 +1,94 @@
+{
+  "id": "genai__context-window-mechanics__2026-12-26",
+  "concept_id": "context-window-mechanics",
+  "track": "genai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Understanding and Counting Tokens in the Gemini API",
+  "what": "According to the source documentation, this concept centers on how to understand and count tokens when working with the Gemini API and Google AI Studio.\n\nTokens are the underlying units handled by the Gemini API. Counting and understanding tokens provides insight into the size and structure of inputs and outputs handled in Google AI Studio and through Gemini API calls.",
+  "why": "Understanding and counting tokens is foundational for managing interactions with the Gemini API. In production pipelines and developer environments like Google AI Studio, keeping track of token counts allows engineers to quantify the data processed by the model.\n\nBy measuring token counts accurately, engineers can monitor workload scale and design interfaces that respect the operational boundaries of the Gemini API.",
+  "example": "-- Conceptual flow based on the provided Gemini API documentation\n-- Task: Understand and count tokens within the Gemini API ecosystem\n\nSELECT \n    'Gemini API' AS api_service,\n    'Google AI Studio' AS development_environment,\n    'Understand and count tokens' AS operation;",
+  "when_not_to_use": "Explicit token counting and analysis are not necessary when workflows do not utilize the Gemini API or Google AI Studio, or when interacting with systems that abstract away token-level measurements entirely.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; the provided documentation focuses exclusively on understanding and counting tokens within the Gemini API and Google AI Studio.",
+    "aws": "Not cloud-specific; the provided documentation focuses exclusively on understanding and counting tokens within the Gemini API and Google AI Studio."
+  },
+  "deeper": "The source material designates 'Understand and count tokens' as a core operational feature of the Gemini API and Google AI Studio. Further architectural specifics, algorithmic tokenization details, and explicit token limits are not documented in the provided source text.",
+  "diagram": {
+    "title": "Token Understanding and Counting Workflow",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "input_data",
+        "label": "Input Data",
+        "sublabel": "Payload to process",
+        "role": "start"
+      },
+      {
+        "id": "token_process",
+        "label": "Count Tokens",
+        "sublabel": "Gemini API",
+        "role": "process"
+      },
+      {
+        "id": "studio_view",
+        "label": "Google AI Studio",
+        "sublabel": "Understand token count",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "input_data",
+        "to": "token_process",
+        "label": "submit"
+      },
+      {
+        "from": "token_process",
+        "to": "studio_view",
+        "label": "inspect"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What primary functionality is described in the provided Gemini API source documentation?",
+      "options": [
+        "Understand and count tokens",
+        "Manage VPC peering connections",
+        "Optimize distributed SQL joins",
+        "Deploy containerized microservices"
+      ],
+      "answer_index": 0,
+      "explanation": "The source document title specifically defines the topic as 'Understand and count tokens - Gemini API | Google AI Studio'."
+    },
+    {
+      "question": "Which development environment is specifically referenced alongside the Gemini API in the source documentation?",
+      "options": [
+        "AWS Cloud9",
+        "Azure ML Studio",
+        "Google AI Studio",
+        "Databricks Notebooks"
+      ],
+      "answer_index": 2,
+      "explanation": "The source explicitly pairs the Gemini API with 'Google AI Studio'."
+    },
+    {
+      "question": "What entity is being measured and understood according to the Gemini API documentation title?",
+      "options": [
+        "Network packets",
+        "Tokens",
+        "Virtual CPU cores",
+        "Database partitions"
+      ],
+      "answer_index": 1,
+      "explanation": "The documentation title focuses explicitly on how to 'Understand and count tokens'."
+    }
+  ],
+  "source_urls": [
+    "https://ai.google.dev/gemini-api/docs/tokens"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.1",
+  "diagram_path": "diagrams/genai/genai__context-window-mechanics__2026-12-26.svg"
+}

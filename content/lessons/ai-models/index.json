@@ -1,9 +1,18 @@
 {
   "version": "1.0",
   "track": "ai-models",
-  "generated_at": "2026-12-26T19:48:08.826780+00:00",
-  "count": 1,
+  "generated_at": "2026-12-27T00:02:27.755248+00:00",
+  "count": 2,
   "lessons": [
+    {
+      "id": "ai-models__positional-encodings-rope-alibi__2026-12-26",
+      "concept_id": "positional-encodings-rope-alibi",
+      "track": "ai-models",
+      "type": "concept",
+      "title": "Rotary Position Embedding (RoPE) in Transformer Architectures",
+      "published_on": "2026-12-26",
+      "path": "lessons/ai-models/ai-models__positional-encodings-rope-alibi__2026-12-26.json"
+    },
     {
       "id": "ai-models__self-attention-mechanism__2026-12-26",
       "concept_id": "self-attention-mechanism",

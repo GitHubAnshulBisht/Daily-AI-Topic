@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "agentic-ai",
-  "generated_at": "2026-12-26T19:48:08.800240+00:00",
-  "count": 15,
+  "generated_at": "2026-12-26T23:56:21.196448+00:00",
+  "count": 16,
   "lessons": [
     {
       "id": "agentic-ai__dry-run-and-confirmation-gates__2026-12-26",
@@ -120,6 +120,15 @@
       "title": "Prompt Engineering, Message Roles, and the Responses API",
       "published_on": "2026-12-26",
       "path": "lessons/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__tool-result-handling__2026-12-26",
+      "concept_id": "tool-result-handling",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Tool Execution and High-Signal Result Injection",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__tool-result-handling__2026-12-26.json"
     },
     {
       "id": "agentic-ai__tool-schema-definition__2026-12-26",

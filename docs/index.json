@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-26T20:28:15.096378+00:00",
+  "generated_at": "2026-12-27T00:17:37.916094+00:00",
   "tracks": [
     "agentic-ai",
     "ai-models",
@@ -3300,6 +3300,16 @@
       "diagram_path": "diagrams/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.svg"
     },
     {
+      "id": "agentic-ai__tool-result-handling__2026-12-26",
+      "concept_id": "tool-result-handling",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Tool Execution and High-Signal Result Injection",
+      "published_on": "2026-12-26",
+      "path": "lessons/agentic-ai/agentic-ai__tool-result-handling__2026-12-26.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__tool-result-handling__2026-12-26.svg"
+    },
+    {
       "id": "agentic-ai__tool-schema-definition__2026-12-26",
       "concept_id": "tool-schema-definition",
       "track": "agentic-ai",
@@ -3318,6 +3328,16 @@
       "published_on": "2026-12-25",
       "path": "lessons/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.json",
       "diagram_path": "diagrams/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.svg"
+    },
+    {
+      "id": "ai-models__positional-encodings-rope-alibi__2026-12-26",
+      "concept_id": "positional-encodings-rope-alibi",
+      "track": "ai-models",
+      "type": "concept",
+      "title": "Rotary Position Embedding (RoPE) in Transformer Architectures",
+      "published_on": "2026-12-26",
+      "path": "lessons/ai-models/ai-models__positional-encodings-rope-alibi__2026-12-26.json",
+      "diagram_path": "diagrams/ai-models/ai-models__positional-encodings-rope-alibi__2026-12-26.svg"
     },
     {
       "id": "ai-models__self-attention-mechanism__2026-12-26",
@@ -3358,6 +3378,26 @@
       "published_on": "2026-12-26",
       "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26.json",
       "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26.svg"
+    },
+    {
+      "id": "azure-aws-data-ai__ptu-vs-paygo-and-provisioned-throughput__2026-12-27",
+      "concept_id": "ptu-vs-paygo-and-provisioned-throughput",
+      "track": "azure-aws-data-ai",
+      "type": "concept",
+      "title": "Provisioned Throughput (Azure PTU vs. Bedrock PT) vs. PAYGO",
+      "published_on": "2026-12-27",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__ptu-vs-paygo-and-provisioned-throughput__2026-12-27.json",
+      "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__ptu-vs-paygo-and-provisioned-throughput__2026-12-27.svg"
+    },
+    {
+      "id": "genai__context-window-mechanics__2026-12-26",
+      "concept_id": "context-window-mechanics",
+      "track": "genai",
+      "type": "concept",
+      "title": "Understanding and Counting Tokens in the Gemini API",
+      "published_on": "2026-12-26",
+      "path": "lessons/genai/genai__context-window-mechanics__2026-12-26.json",
+      "diagram_path": "diagrams/genai/genai__context-window-mechanics__2026-12-26.svg"
     },
     {
       "id": "genai__tokenization-and-bpe__2026-12-26",

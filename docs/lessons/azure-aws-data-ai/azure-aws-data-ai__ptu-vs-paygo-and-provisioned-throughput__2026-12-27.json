@@ -1,0 +1,106 @@
+{
+  "id": "azure-aws-data-ai__ptu-vs-paygo-and-provisioned-throughput__2026-12-27",
+  "concept_id": "ptu-vs-paygo-and-provisioned-throughput",
+  "track": "azure-aws-data-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Provisioned Throughput (Azure PTU vs. Bedrock PT) vs. PAYGO",
+  "what": "Standard or pay-as-you-go (PAYGO) deployment types bill per token, sharing inference capacity across customers where throughput can vary with demand. This is ideal for development, testing, and variable traffic workloads.\n\nProvisioned Throughput holds a fixed amount of processing capacity exclusively for your deployment's use whether or not requests are being made. In Microsoft Foundry, capacity is measured in Provisioned Throughput Units (PTUs), whereas Amazon Bedrock measures capacity in Model Units (MUs). Both options guarantee dedicated throughput and consistent low latency for mission-critical, high-scale production workloads.",
+  "why": "Production-scale AI applications like real-time chat, copilots, or agents require predictable performance and strict latency SLAs. PAYGO models can suffer from variable throughput under peak public load and can become prohibitively expensive at high volume. Provisioned throughput ensures that applications have dedicated processing capacity with fixed costs per hour, avoiding rate limits and degraded user experiences.",
+  "example": "When sizing a provisioned deployment, you calculate required capacity based on expected requests per minute (RPM), prompt size, output-to-input token ratios, and cache rates. For custom models in Amazon Bedrock, purchasing Provisioned Throughput is mandatory to run model inference.",
+  "when_not_to_use": "Standard PAYGO deployments remain a better fit for development, testing, low-volume usage, or highly variable traffic where sizing a dedicated deployment in advance is difficult. Additionally, if regional capacity is unavailable, you cannot create a provisioned deployment until capacity frees up or quotas are approved.",
+  "azure_aws_mapping": {
+    "azure": "Microsoft Foundry (formerly Azure OpenAI) provides Provisioned Throughput Units (PTUs) via hourly billing or Azure Reservations (1-month or 1-year commitments). Deployments can be Global Provisioned, Data Zone Provisioned, or Regional Provisioned.",
+    "aws": "Amazon Bedrock provides Provisioned Throughput using Model Units (MUs). Pricing is billed hourly, and commitment durations include no commitment, 1 month, or 6 months for discounted rates. Customized models require purchasing Provisioned Throughput to be used."
+  },
+  "deeper": "Capacity is a dynamic, finite resource. Having a high quota (a policy limit enforced by Azure or AWS with no cost) does not guarantee that physical capacity is available in a specific region. If regional capacity is exhausted, deployment requests fail. Azure supports an optional 'spillover' configuration to route excess requests from provisioned deployments to standard deployments during traffic bursts, though this is limited to specific models.",
+  "diagram": {
+    "title": "Provisioned Throughput and Capacity Workflow",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "step_1",
+        "label": "Determine Sizing",
+        "sublabel": "Calculate RPM & Tokens",
+        "role": "start"
+      },
+      {
+        "id": "step_2",
+        "label": "Verify Capacity",
+        "sublabel": "Check regional availability",
+        "role": "decision"
+      },
+      {
+        "id": "step_3",
+        "label": "Deploy & Reserve",
+        "sublabel": "Commit to PTUs or MUs",
+        "role": "store"
+      },
+      {
+        "id": "step_4",
+        "label": "Run Inference",
+        "sublabel": "Dedicated predictable latency",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "step_1",
+        "to": "step_2",
+        "label": "estimate load"
+      },
+      {
+        "from": "step_2",
+        "to": "step_3",
+        "label": "capacity available"
+      },
+      {
+        "from": "step_3",
+        "to": "step_4",
+        "label": "ready"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What is the primary difference between standard PAYGO and provisioned throughput deployments?",
+      "options": [
+        "Standard deployments are only for custom models, while provisioned is for base models.",
+        "Standard deployments share inference capacity and bill per token, whereas provisioned deployments hold dedicated capacity exclusively for your use at an hourly rate.",
+        "Provisioned throughput is always cheaper regardless of token volume.",
+        "Standard deployments guarantee strict latency SLAs."
+      ],
+      "answer_index": 1,
+      "explanation": "Standard deployments share capacity across customers and use per-token billing without latency SLAs, while provisioned deployments reserve dedicated compute capacity billed per hour (or via reservations)."
+    },
+    {
+      "question": "Does having an approved PTU quota guarantee that you can immediately create a provisioned deployment?",
+      "options": [
+        "Yes, quota guarantees physical capacity is always ready.",
+        "No, capacity is a separate, finite resource that must be verified as available in the region at deployment time.",
+        "Yes, as long as you use a 1-year Azure reservation.",
+        "No, quota only applies to AWS Bedrock, not Azure."
+      ],
+      "answer_index": 1,
+      "explanation": "Quota is merely an Azure policy limit; physical capacity is dynamically changing and must be available in the region for deployment to succeed."
+    },
+    {
+      "question": "What unit of measure does Amazon Bedrock use for Provisioned Throughput?",
+      "options": [
+        "Provisioned Throughput Units (PTUs)",
+        "Model Units (MUs)",
+        "Request Units (RUs)",
+        "Compute Units (CUs)"
+      ],
+      "answer_index": 1,
+      "explanation": "Amazon Bedrock specifies throughput using Model Units (MUs), whereas Azure Foundry uses Provisioned Throughput Units (PTUs)."
+    }
+  ],
+  "source_urls": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/provisioned-throughput",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+  ],
+  "published_on": "2026-12-27",
+  "version": "1.1",
+  "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__ptu-vs-paygo-and-provisioned-throughput__2026-12-27.svg"
+}

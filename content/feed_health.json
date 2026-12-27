@@ -1,93 +1,93 @@
 {
   "feeds": {
     "openai-news": {
-      "last_non_empty_at": "2026-12-26T08:30:53.649061+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 20,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "google-ai-blog": {
-      "last_non_empty_at": "2026-12-26T08:30:53.649061+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 20,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "aws-ml-blog": {
-      "last_non_empty_at": "2026-12-26T16:08:42.046116+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 20,
-      "last_checked_at": "2026-12-26T16:08:42.046116+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "azure-blog": {
-      "last_non_empty_at": "2026-12-26T16:08:42.046116+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 10,
-      "last_checked_at": "2026-12-26T16:08:42.046116+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "semantic-kernel-blog": {
-      "last_non_empty_at": "2026-12-26T16:08:42.046116+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 10,
-      "last_checked_at": "2026-12-26T16:08:42.046116+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "langchain-blog": {
       "empty_since": "2026-12-26T08:30:53.649061+00:00",
       "last_count": 0,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "huggingface-blog": {
-      "last_non_empty_at": "2026-12-26T08:30:53.649061+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 20,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "mcp-spec-releases": {
-      "last_non_empty_at": "2026-12-26T08:30:53.649061+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 9,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "openai-agents-python-releases": {
-      "last_non_empty_at": "2026-12-26T08:30:53.649061+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 10,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "langgraph-releases": {
-      "last_non_empty_at": "2026-12-26T08:30:53.649061+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 10,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "autogen-releases": {
-      "last_non_empty_at": "2026-12-26T08:30:53.649061+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 10,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "strands-agents-releases": {
-      "last_non_empty_at": "2026-12-26T16:08:42.046116+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 10,
-      "last_checked_at": "2026-12-26T16:08:42.046116+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "arxiv-cs-ai": {
       "empty_since": "2026-12-26T08:30:53.649061+00:00",
       "last_count": 0,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "arxiv-cs-ma": {
       "empty_since": "2026-12-26T08:30:53.649061+00:00",
       "last_count": 0,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     },
     "huggingface-daily-papers": {
-      "last_non_empty_at": "2026-12-26T08:30:53.649061+00:00",
+      "last_non_empty_at": "2026-12-26T23:53:01.719846+00:00",
       "empty_since": null,
       "last_count": 20,
-      "last_checked_at": "2026-12-26T08:30:53.649061+00:00"
+      "last_checked_at": "2026-12-26T23:53:01.719846+00:00"
     }
   },
-  "updated_at": "2026-12-26T16:08:42.046116+00:00",
+  "updated_at": "2026-12-26T23:53:01.719846+00:00",
   "stale_feeds": []
 }

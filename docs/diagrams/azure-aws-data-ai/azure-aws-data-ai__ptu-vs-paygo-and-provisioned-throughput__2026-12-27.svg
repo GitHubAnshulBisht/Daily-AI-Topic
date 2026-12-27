@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 474" width="760" height="474" role="img" aria-label="Provisioned Throughput and Capacity Workflow">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-loop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="472" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  <text x="380.0" y="34" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Provisioned Throughput and Capacity Workflow</text>
+  <line x1="28" y1="48" x2="732" y2="48" stroke="#F1F5F9" stroke-width="1.5" />
+  <line x1="380.0" y1="134.0" x2="380.0" y2="169.0" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="323.9" y="140.5" width="112.2" height="21" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" /><text x="380.0" y="155.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">estimate load</text>
+  <line x1="380.0" y1="237.0" x2="380.0" y2="272.0" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="305.4" y="243.5" width="149.2" height="21" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" /><text x="380.0" y="258.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">capacity available</text>
+  <line x1="380.0" y1="340.0" x2="380.0" y2="375.0" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="353.5" y="346.5" width="53.0" height="21" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" /><text x="380.0" y="361.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">ready</text>
+  <rect x="100.0" y="68.0" width="560.0" height="65.0" rx="22" fill="#EEF2FF" stroke="#6366F1" stroke-width="2" />
+  <text x="380.0" y="96.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#312E81">Determine Sizing</text>
+  <text x="380.0" y="119.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Calculate RPM &amp; Tokens</text>
+  <rect x="100.0" y="171.0" width="560.0" height="65.0" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+  <rect x="101.0" y="172.0" width="6" height="63.0" rx="3" fill="#D97706" />
+  <text x="380.0" y="199.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#78350F">Verify Capacity</text>
+  <text x="380.0" y="222.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Check regional availability</text>
+  <rect x="100.0" y="274.0" width="560.0" height="65.0" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  <text x="380.0" y="302.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Deploy &amp; Reserve</text>
+  <text x="380.0" y="325.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Commit to PTUs or MUs</text>
+  <rect x="100.0" y="377.0" width="560.0" height="65.0" rx="22" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+  <text x="380.0" y="405.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#134E4A">Run Inference</text>
+  <text x="380.0" y="428.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Dedicated predictable latency</text>
+</svg>

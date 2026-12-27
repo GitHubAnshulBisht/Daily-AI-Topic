@@ -1,0 +1,105 @@
+{
+  "id": "agentic-ai__tool-result-handling__2026-12-26",
+  "concept_id": "tool-result-handling",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Tool Execution and High-Signal Result Injection",
+  "what": "Tool execution and result injection describes how client applications provide tools to a model, capture requested function calls, and feed the outputs back into the conversation. When interacting via the Messages API, client tools are declared in the top-level `tools` request parameter, and the outputs of those executed tools are returned back to the model as `tool_result` blocks. In Managed Agents environments, custom tools are declared with `type: \"custom\"`, and invocations arrive via `agent.custom_tool_use` events.\n\nWhen a request contains tools, the API constructs a synthesized system prompt. This generated prompt combines formatting instructions, tool definitions expressed in JSON Schema, user system prompts, and tool configurations. The model uses this context to determine whether to output regular text or generate tool calls with specific parameter inputs matching the tool's schema.\n\nOnce client tools execute, the resulting data must be formatted and injected into the context window. Good tool responses return semantic, stable identifiers (such as slugs or UUIDs) rather than opaque internal references, and include only the high-signal fields the model needs to determine its subsequent action.",
+  "why": "Designing clean result injection and tool descriptions prevents context exhaustion and reasoning failures in production agentic workflows. Bloated tool responses waste context tokens and degrade the model's ability to extract and focus on critical fields needed for its next reasoning step.\n\nFurthermore, the framing of tool inputs and outputs directly impacts safety and refusal behaviors. If a tool definition requests that the model provide its step-by-step reasoning or internal thinking within a parameter, it can trigger a `reasoning_extraction` refusal. Requesting a short explanation or supporting evidence instead ensures stable execution while preserving auditability.",
+  "example": "```python\nimport anthropic\n\nclient = anthropic.Anthropic()\n\n# 1. Define tool with detailed schema, stable namespacing, and input examples\ntools = [\n    {\n        \"name\": \"get_weather\",\n        \"description\": (\n            \"Get the current weather in a given location. \"\n            \"Use this when the user asks for temperature or forecasts in a city. \"\n            \"Returns the current conditions and temperature in the specified unit.\"\n        ),\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"location\": {\n                    \"type\": \"string\",\n                    \"description\": \"The city and state, e.g. San Francisco, CA\",\n                },\n                \"unit\": {\n                    \"type\": \"string\",\n                    \"enum\": [\"celsius\", \"fahrenheit\"],\n                    \"description\": \"The unit of temperature\",\n                },\n            },\n            \"required\": [\"location\"],\n        },\n        \"input_examples\": [\n            {\"location\": \"San Francisco, CA\", \"unit\": \"fahrenheit\"},\n            {\"location\": \"Tokyo, Japan\", \"unit\": \"celsius\"},\n        ],\n    }\n]\n\n# 2. Model issues tool call; results return as high-signal tool_result blocks\nresponse = client.messages.create(\n    model=\"claude-opus-5-6\",\n    max_tokens=1024,\n    tools=tools,\n    messages=[{\"role\": \"user\", \"content\": \"What's the weather like in San Francisco?\"}],\n)\n```",
+  "when_not_to_use": "Avoid creating fine-grained, fragmented tools for every individual sub-operation (such as separate `create_pr`, `review_pr`, and `merge_pr` tools). Instead, consolidate related operations into a single tool that accepts an `action` parameter to reduce selection ambiguity. Additionally, do not inject full, unpruned database rows or opaque payloads back into the context; bloated tool outputs increase token overhead and degrade extraction accuracy.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; integrates with cloud hosting patterns like Microsoft Foundry data handling environments referenced in Claude Platform configurations.",
+    "aws": "Not cloud-specific; client execution patterns apply when integrating Claude Messages API endpoints with AWS Lambda or ECS-based agent workers."
+  },
+  "deeper": "Under the hood, the API dynamically compiles an internal system prompt from declared tools. This prompt instructs the model that string and scalar parameters should be produced as is, while lists and objects must use JSON format. Notably, spaces for string values are not stripped, and tool outputs from the model are parsed using regular expressions rather than requiring strictly valid XML.\n\nTool definitions enforce specific schema constraints:\n- Tool `name` must match the regular expression `^[a-zA-Z0-9_-]{1,128}$`.\n- Optional single tool properties include `cache_control`, `strict`, `defer_loading`, and `allowed_callers`.\n- Client toolsets (such as computer use and browser use) accept `cache_control` and `allowed_callers` at the entry level and automatically set `defer_loading` for each member tool.\n- User-defined tool schemas support an optional `input_examples` array containing valid schema instances to guide formatting on complex or nested inputs.",
+  "diagram": {
+    "title": "Messages API Tool Definition and Result Injection Loop",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "declare_tools",
+        "label": "Declare Tools",
+        "sublabel": "tools parameter with JSON Schema",
+        "role": "start"
+      },
+      {
+        "id": "system_prompt",
+        "label": "Construct System Prompt",
+        "sublabel": "Combines tools, config & rules",
+        "role": "process"
+      },
+      {
+        "id": "client_exec",
+        "label": "Execute Tool",
+        "sublabel": "Run client-side function",
+        "role": "process"
+      },
+      {
+        "id": "result_inject",
+        "label": "Inject tool_result",
+        "sublabel": "High-signal payload block",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "declare_tools",
+        "to": "system_prompt",
+        "label": "API compiles"
+      },
+      {
+        "from": "system_prompt",
+        "to": "client_exec",
+        "label": "Model calls tool"
+      },
+      {
+        "from": "client_exec",
+        "to": "result_inject",
+        "label": "Return tool output"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "How are execution outputs returned to the model when using the Messages API versus Managed Agents?",
+      "options": [
+        "Messages API uses tool_result blocks; Managed Agents receive calls as agent.custom_tool_use events.",
+        "Messages API uses agent.custom_tool_use events; Managed Agents use tool_result blocks.",
+        "Both APIs require embedding raw JSON directly into the user system prompt.",
+        "Messages API returns XML strings; Managed Agents return binary payloads."
+      ],
+      "answer_index": 0,
+      "explanation": "According to the documentation, the Messages API requires sending execution results as tool_result blocks, whereas Managed Agents declare tools with type 'custom' and receive calls as agent.custom_tool_use events."
+    },
+    {
+      "question": "What regular expression must a tool name match?",
+      "options": [
+        "^[a-z_]{1,64}$",
+        "^[a-zA-Z0-9_-]{1,128}$",
+        "^[A-Z0-9]{1,256}$",
+        "^[a-z0-9.]{1,128}$"
+      ],
+      "answer_index": 1,
+      "explanation": "The documentation specifies that a tool name must match the regex ^[a-zA-Z0-9_-]{1,128}$."
+    },
+    {
+      "question": "Why should tool definitions ask for a brief explanation rather than the model's step-by-step thinking or reasoning?",
+      "options": [
+        "The model cannot produce strings longer than 128 characters.",
+        "Asking for thinking or step-by-step reasoning can cause a reasoning_extraction refusal.",
+        "JSON Schema cannot validate fields that contain reasoning sentences.",
+        "Tool descriptions become unparseable if reasoning fields are present."
+      ],
+      "answer_index": 1,
+      "explanation": "If a parameter asks for the model's thinking or step-by-step reasoning, it might lead to a reasoning_extraction refusal; developers should instead ask for a short explanation or supporting evidence."
+    }
+  ],
+  "source_urls": [
+    "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use"
+  ],
+  "published_on": "2026-12-26",
+  "version": "1.1",
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__tool-result-handling__2026-12-26.svg"
+}

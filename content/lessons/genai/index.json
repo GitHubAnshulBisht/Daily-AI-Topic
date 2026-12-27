@@ -1,9 +1,18 @@
 {
   "version": "1.0",
   "track": "genai",
-  "generated_at": "2026-12-26T19:48:08.907752+00:00",
-  "count": 1,
+  "generated_at": "2026-12-26T23:53:49.977157+00:00",
+  "count": 2,
   "lessons": [
+    {
+      "id": "genai__context-window-mechanics__2026-12-26",
+      "concept_id": "context-window-mechanics",
+      "track": "genai",
+      "type": "concept",
+      "title": "Understanding and Counting Tokens in the Gemini API",
+      "published_on": "2026-12-26",
+      "path": "lessons/genai/genai__context-window-mechanics__2026-12-26.json"
+    },
     {
       "id": "genai__tokenization-and-bpe__2026-12-26",
       "concept_id": "tokenization-and-bpe",
