@@ -1,0 +1,121 @@
+{
+  "id": "azure-aws-data-ai__cross-region-inference-and-spillover__2026-12-28",
+  "concept_id": "cross-region-inference-and-spillover",
+  "track": "azure-aws-data-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Amazon Bedrock Cross-Region Inference Routing",
+  "what": "Amazon Bedrock cross-Region inference enables routing of foundation model inference requests across commercial AWS Regions. It utilizes compute resources across different regions via inference profiles, which define a specific foundation model (FM) and the set of AWS Regions eligible to process the workload.\n\nBedrock provides two primary inference profile types: Geographic cross-Region inference and Global cross-Region inference. Geographic profiles tie routing to defined geographic boundaries (such as US, EU, or APAC), automatically selecting an AWS Region inside that geography. Global profiles route requests across any supported AWS commercial Region worldwide.\n\nAll data transmitted across AWS Regions stays entirely on the AWS network, never traversing the public internet, and is encrypted in transit. Furthermore, cross-Region inference can dispatch requests to destination AWS Regions even if those regions are not manually enabled in the caller's AWS account.",
+  "why": "Cross-Region inference optimizes availability and pricing without introducing extra routing costs. Pricing is calculated solely based on the AWS Region from which the inference profile is called. Global cross-Region inference delivers approximately 10% cost savings over standard pricing for workloads that do not require regional data locality.\n\nFor enterprise governance, the separation between Geographic and Global profiles allows architectures to strictly enforce data residency regulations when needed, while offering maximum compute pool availability and cost efficiency when geographic restrictions are not present.",
+  "example": "Cross-Region inference events are logged in the source Region's AWS CloudTrail. You can use PySpark to inspect CloudTrail logs and analyze where Bedrock routed inference requests using the `additionalEventData.inferenceRegion` field:\n\n```python\nfrom pyspark.sql import SparkSession\nfrom pyspark.sql.functions import col\n\nspark = SparkSession.builder.appName(\"BedrockRoutingAudit\").getOrCreate()\n\n# Read CloudTrail logs recorded in the source calling region\ncloudtrail_df = spark.read.json(\"s3://audit-bucket/AWSLogs/123456789012/CloudTrail/us-east-1/*/*/*/\")\n\n# Filter for Bedrock inference events and extract the target inference region\nrouting_audit_df = cloudtrail_df.filter(\n    col(\"eventSource\") == \"bedrock.amazonaws.com\"\n).select(\n    col(\"eventTime\"),\n    col(\"awsRegion\").alias(\"source_region\"),\n    col(\"additionalEventData.inferenceRegion\").alias(\"routed_inference_region\"),\n    col(\"requestParameters\")\n)\n\n# Display distribution of destination execution regions\nrouting_audit_df.groupBy(\"source_region\", \"routed_inference_region\").count().show()\n```",
+  "when_not_to_use": "Do not attempt to use cross-Region inference profiles if your workload relies on Provisioned Throughput, as inference profiles currently do not support Provisioned Throughput. Avoid Global cross-Region inference when strict data residency rules mandate that processing remain within defined jurisdictions (such as the EU or US); choose Geographic cross-Region inference instead. Additionally, do not use Global profiles if organizational Service Control Policies (SCPs) prohibit setting `\"aws:RequestedRegion\": \"unspecified\"`.",
+  "azure_aws_mapping": {
+    "azure": "Not covered in the source documentation.",
+    "aws": "Amazon Bedrock inference profiles (Geographic and Global cross-Region inference), logged via AWS CloudTrail using the additionalEventData.inferenceRegion field."
+  },
+  "deeper": "Security and auditing are centralized in cross-Region inference. CloudTrail logs every invocation directly in the source Region from which the profile was called; engineers must inspect `additionalEventData.inferenceRegion` to verify the actual execution destination. Service Control Policies (SCPs) must be aligned with the chosen profile type: Geographic inference requires SCPs to allow every destination Region enumerated in the profile (for example, `us-east-1`, `us-east-2`, and `us-west-2` for a US profile), whereas Global inference requires the SCP to allow `\"aws:RequestedRegion\": \"unspecified\"`. To achieve end-to-end availability targets, source documentation notes that client applications should incorporate bounded retries alongside multi-Region or multi-model fallback mechanisms.",
+  "diagram": {
+    "title": "Amazon Bedrock Cross-Region Inference Routing Architecture",
+    "layout": "branch",
+    "nodes": [
+      {
+        "id": "client_call",
+        "label": "Call Source Region",
+        "sublabel": "Using inference profile",
+        "role": "start"
+      },
+      {
+        "id": "profile_check",
+        "label": "Select Profile Type",
+        "sublabel": "Geographic vs Global",
+        "role": "decision"
+      },
+      {
+        "id": "geo_route",
+        "label": "Route Within Geography",
+        "sublabel": "e.g., US, EU, APAC",
+        "role": "process"
+      },
+      {
+        "id": "global_route",
+        "label": "Route Worldwide",
+        "sublabel": "Any commercial region",
+        "role": "process"
+      },
+      {
+        "id": "cloudtrail_log",
+        "label": "Log in Source Region",
+        "sublabel": "additionalEventData.inferenceRegion",
+        "role": "store"
+      }
+    ],
+    "edges": [
+      {
+        "from": "client_call",
+        "to": "profile_check",
+        "label": "Invoke FM"
+      },
+      {
+        "from": "profile_check",
+        "to": "geo_route",
+        "label": "Geographic profile"
+      },
+      {
+        "from": "profile_check",
+        "to": "global_route",
+        "label": "Global profile"
+      },
+      {
+        "from": "geo_route",
+        "to": "cloudtrail_log",
+        "label": "Record event"
+      },
+      {
+        "from": "global_route",
+        "to": "cloudtrail_log",
+        "label": "Record event"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which inference profile type routes requests worldwide across commercial AWS regions and offers approximately 10% cost savings?",
+      "options": [
+        "Geographic cross-Region inference",
+        "Global cross-Region inference",
+        "Provisioned Throughput profile",
+        "Manual multi-Region failover profile"
+      ],
+      "answer_index": 1,
+      "explanation": "Global cross-Region inference routes requests across all supported commercial AWS Regions worldwide and provides approximately 10% savings compared to standard pricing."
+    },
+    {
+      "question": "Where does AWS CloudTrail log cross-Region inference events, and which field indicates the processing Region?",
+      "options": [
+        "In the destination Region under 'responseElements.destinationRegion'",
+        "In the source Region under 'additionalEventData.inferenceRegion'",
+        "In an S3 global bucket under 'userIdentity.executionRegion'",
+        "In the primary billing Region under 'requestParameters.targetRegion'"
+      ],
+      "answer_index": 1,
+      "explanation": "CloudTrail records all cross-Region inference calls in the source Region where the request originated, storing the execution location in 'additionalEventData.inferenceRegion'."
+    },
+    {
+      "question": "What is a stated limitation regarding Provisioned Throughput and Bedrock inference profiles?",
+      "options": [
+        "Provisioned Throughput is supported only on Global inference profiles.",
+        "Provisioned Throughput requires data to traverse the public internet.",
+        "Inference profiles currently do not support Provisioned Throughput.",
+        "Inference profiles require manual Region enablement before purchasing Provisioned Throughput."
+      ],
+      "answer_index": 2,
+      "explanation": "According to the documentation, inference profiles currently do not support Provisioned Throughput."
+    }
+  ],
+  "source_urls": [
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+  ],
+  "published_on": "2026-12-28",
+  "version": "1.1",
+  "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__cross-region-inference-and-spillover__2026-12-28.svg"
+}

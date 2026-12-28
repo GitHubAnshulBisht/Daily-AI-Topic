@@ -1,0 +1,94 @@
+{
+  "id": "agentic-ai__parallel-tool-calling__2026-12-28",
+  "concept_id": "parallel-tool-calling",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Function Calling with the Gemini API",
+  "what": "Based on the provided source, function calling is documented as a capability of the Gemini API within Google AI Studio.\n\nThe source document provides the reference context \"Function calling with the Gemini API - Gemini API | Google AI Studio\". However, detailed technical specifications or specific parallel invocation semantics are not elaborated within the provided source text.",
+  "why": "Understanding the availability of function calling within the Gemini API and Google AI Studio establishes the entry point for connecting Gemini models to external functions and tools.\n\nBecause the provided reference text is limited strictly to the document title, production architecture decisions must recognize that further behavioral details require explicit documentation from the platform.",
+  "example": "-- Grounded representation of the source document reference\nSELECT \n    'Gemini API' AS api_name,\n    'Google AI Studio' AS platform,\n    'Function calling' AS feature;",
+  "when_not_to_use": "Direct implementation should not proceed based solely on the provided text, as the source contains only the reference title and omits specific operational constraints, parameter definitions, or trade-offs.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; the provided source text references only the Gemini API and Google AI Studio, with no Azure mapping provided.",
+    "aws": "Not cloud-specific; the provided source text references only the Gemini API and Google AI Studio, with no AWS mapping provided."
+  },
+  "deeper": "The provided source text is restricted to \"Function calling with the Gemini API - Gemini API | Google AI Studio\". Technical details regarding underlying execution models, error handling, edge cases, payload schemas, and parallel execution limits are not present in the source text.",
+  "diagram": {
+    "title": "Gemini API Function Calling Reference",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "studio",
+        "label": "Google AI Studio",
+        "sublabel": "Source platform",
+        "role": "start"
+      },
+      {
+        "id": "api",
+        "label": "Gemini API",
+        "sublabel": "Target API",
+        "role": "process"
+      },
+      {
+        "id": "function_calling",
+        "label": "Function Calling",
+        "sublabel": "Documented feature",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "studio",
+        "to": "api",
+        "label": "hosts"
+      },
+      {
+        "from": "api",
+        "to": "function_calling",
+        "label": "provides"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which API is explicitly named in the source document for function calling?",
+      "options": [
+        "Gemini API",
+        "Vertex Search API",
+        "OpenAI API",
+        "Bedrock API"
+      ],
+      "answer_index": 0,
+      "explanation": "The source document title explicitly states 'Function calling with the Gemini API'."
+    },
+    {
+      "question": "Which platform or environment is associated with the Gemini API in the source text?",
+      "options": [
+        "AWS Bedrock Console",
+        "Google AI Studio",
+        "Azure AI Foundry",
+        "Databricks Workspace"
+      ],
+      "answer_index": 1,
+      "explanation": "The source text references 'Gemini API | Google AI Studio'."
+    },
+    {
+      "question": "What core API capability is referenced in the source documentation title?",
+      "options": [
+        "Vector search",
+        "Batch prediction",
+        "Function calling",
+        "Prompt caching"
+      ],
+      "answer_index": 2,
+      "explanation": "The document title is 'Function calling with the Gemini API - Gemini API | Google AI Studio'."
+    }
+  ],
+  "source_urls": [
+    "https://ai.google.dev/gemini-api/docs/function-calling"
+  ],
+  "published_on": "2026-12-28",
+  "version": "1.1",
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__parallel-tool-calling__2026-12-28.svg"
+}

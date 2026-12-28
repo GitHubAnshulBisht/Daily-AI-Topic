@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "azure-aws-data-ai",
-  "generated_at": "2026-12-27T00:17:37.795273+00:00",
-  "count": 4,
+  "generated_at": "2026-12-28T00:36:13.748644+00:00",
+  "count": 5,
   "lessons": [
     {
       "id": "azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26",
@@ -12,6 +12,15 @@
       "title": "Azure AI Foundry vs. Amazon Bedrock Architecture",
       "published_on": "2026-12-26",
       "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26.json"
+    },
+    {
+      "id": "azure-aws-data-ai__cross-region-inference-and-spillover__2026-12-28",
+      "concept_id": "cross-region-inference-and-spillover",
+      "track": "azure-aws-data-ai",
+      "type": "concept",
+      "title": "Amazon Bedrock Cross-Region Inference Routing",
+      "published_on": "2026-12-28",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__cross-region-inference-and-spillover__2026-12-28.json"
     },
     {
       "id": "azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26",

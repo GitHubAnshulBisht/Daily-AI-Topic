@@ -1,0 +1,94 @@
+{
+  "id": "ai-models__encoder-decoder-vs-decoder-only__2026-12-28",
+  "concept_id": "encoder-decoder-vs-decoder-only",
+  "track": "ai-models",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Encoder-Only, Encoder-Decoder, and Decoder-Only Models",
+  "what": "Transformer models are broadly grouped into three categories based on their architecture blocks: encoder-only (auto-encoding), decoder-only (auto-regressive), and encoder-decoder (sequence-to-sequence). The encoder receives an input and builds a representation or features to acquire understanding, making it optimal for tasks like sentence classification and named entity recognition. The decoder uses the encoder's representation along with other inputs to generate a target sequence, optimizing the model for text generation or translation.",
+  "why": "Understanding these architectural boundaries is essential for production data engineering and AI deployments. Choosing the correct model type matches the workload requirements—such as choosing encoder-only models for classification tasks or decoder-only models for zero-shot text generation—thereby avoiding wasted compute resources, excessive training footprints, and suboptimal task performance.",
+  "example": "Not cloud-specific; conceptual grouping of architectures. In practice, selecting an architecture depends on the downstream task: using a causal language model (decoder-only) for predicting the next word given $n$ previous words, or a sequence-to-sequence model (encoder-decoder) like T5 for translation and summarization.",
+  "when_not_to_use": "Simpler statistical methods or non-transformer approaches should be used if training and inference resources are constrained and latency requirements cannot accommodate the massive parameter size of large Transformers. Similarly, avoid encoder-decoder models if a lightweight decoder-only model can handle zero-shot generation effectively for the task.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; deploy these Transformer architectures using Azure Machine Learning endpoints with Hugging Face integration.",
+    "aws": "Not cloud-specific; deploy these Transformer architectures using Amazon SageMaker endpoints with Hugging Face container support."
+  },
+  "deeper": "The original Transformer architecture featured both an encoder and a decoder for translation tasks. The encoder attention layers can access all words in a sentence, while the decoder works sequentially and uses an attention mask to restrict access only to past words it has already generated. In decoder blocks, the second attention layer uses the encoder's output to access the entire input sentence. Models are distinct from checkpoints: an architecture defines the skeleton of layers and operations, whereas a checkpoint refers to the loaded weights.",
+  "diagram": {
+    "title": "Transformer Architecture Blocks",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "step_1",
+        "label": "Encoder Block",
+        "sublabel": "Builds input representation",
+        "role": "process"
+      },
+      {
+        "id": "step_2",
+        "label": "Decoder Block",
+        "sublabel": "Generates target sequence",
+        "role": "process"
+      },
+      {
+        "id": "step_3",
+        "label": "Model Output",
+        "sublabel": "Classification or generation",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "step_1",
+        "to": "step_2",
+        "label": "features"
+      },
+      {
+        "from": "step_2",
+        "to": "step_3",
+        "label": "target"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which model family is best suited for generative tasks that require an input, such as translation or summarization?",
+      "options": [
+        "Encoder-only models",
+        "Decoder-only models",
+        "Encoder-decoder models",
+        "Auto-encoding models"
+      ],
+      "answer_index": 2,
+      "explanation": "Encoder-decoder models (or sequence-to-sequence models) are ideal for generative tasks that require an input, such as translation or summarization."
+    },
+    {
+      "question": "What is the primary function of the encoder block in a Transformer model?",
+      "options": [
+        "To generate target sequences sequentially",
+        "To receive an input and build a representation of it",
+        "To mask future words during training",
+        "To initialize random model weights"
+      ],
+      "answer_index": 1,
+      "explanation": "The encoder receives an input and builds a representation (features) of it, optimized to acquire understanding from the input."
+    },
+    {
+      "question": "What is the difference between an architecture and a checkpoint?",
+      "options": [
+        "An architecture is the model weights, while a checkpoint is the skeleton.",
+        "An architecture defines the layer skeleton, while checkpoints are the weights loaded into it.",
+        "There is no difference; they are interchangeable terms.",
+        "An architecture is only used for training, while checkpoints are only used for inference."
+      ],
+      "answer_index": 1,
+      "explanation": "Architecture defines the skeleton of layers and operations, whereas checkpoints are the weights loaded into a given architecture."
+    }
+  ],
+  "source_urls": [
+    "https://huggingface.co/learn/llm-course/chapter1/4"
+  ],
+  "published_on": "2026-12-28",
+  "version": "1.1",
+  "diagram_path": "diagrams/ai-models/ai-models__encoder-decoder-vs-decoder-only__2026-12-28.svg"
+}

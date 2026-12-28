@@ -1,0 +1,110 @@
+{
+  "id": "genai__autoregressive-next-token-prediction__2026-12-28",
+  "concept_id": "autoregressive-next-token-prediction",
+  "track": "genai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Autoregressive Next-Token Prediction in LLMs",
+  "what": "Autoregressive next-token prediction is the foundational mechanism behind text generation in Large Language Models (LLMs). The model is trained to generate the next token given an initial input prompt combined with all of its own previously generated tokens. This process runs iteratively, appending newly predicted tokens to the sequence until reaching a predefined length limit or an end-of-sequence (EOS) token.\n\nIn the Hugging Face Transformers library, this autoregressive cycle is managed by the `generate()` API. In decoder-only architectures, the model takes tokenized input IDs and continues expanding the sequence token by token, ultimately returning the combined input prompt and the newly generated tokens for decoding.",
+  "why": "Understanding autoregressive generation is essential for production data pipelines because text generation is an iterative, memory-intensive inference workload. Processing prompts in batches improves throughput across hardware with only a small cost to latency and memory.\n\nOperational performance and response quality depend directly on generation parameters. By configuring settings such as `max_new_tokens`, `do_sample`, and `temperature`, engineers control inference compute bounds and tune whether the generation strategy is deterministic (greedy or beam search) or non-deterministic (multinomial sampling).",
+  "example": "```python\n# Batch generation with left-padding and 4-bit quantization\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig\n\n# Configure 4-bit quantization and automatic device placement\nquant_config = BitsAndBytesConfig(load_in_4bit=True)\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"mistralai/Mistral-7B-v0.1\",\n    device_map=\"auto\",\n    quantization_config=quant_config\n)\n\n# Left-pad inputs so the model generates directly from valid trailing tokens\ntokenizer = AutoTokenizer.from_pretrained(\"mistralai/Mistral-7B-v0.1\", padding_side=\"left\")\ntokenizer.pad_token = tokenizer.eos_token\n\ninputs = tokenizer([\"A list of colors: red, blue\", \"1, 2, 3\"], padding=True, return_tensors=\"pt\").to(model.device)\n\n# Autoregressively generate up to 50 new tokens using sampling\ngenerated_ids = model.generate(\n    **inputs,\n    max_new_tokens=50,\n    do_sample=True,\n    temperature=0.7\n)\n\nresults = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)\nprint(results[0])\n```",
+  "when_not_to_use": "Do not use non-deterministic sampling (`do_sample=True` with high temperature) on input-grounded tasks like translation or transcription, where greedy search or beam search (`num_beams > 1`) provides more accurate, grounded outputs. Furthermore, never pad inputs on the right (`padding_side='right'`) during autoregressive batch generation, as LLMs cannot continue generation from padding tokens.",
+  "azure_aws_mapping": {
+    "azure": "Deployable on Microsoft Azure compute instances using Hugging Face Transformers with Accelerate (`device_map='auto'`) and Bitsandbytes quantization backends.",
+    "aws": "Deployable on AWS compute options, including specialized AWS Trainium & Inferentia accelerators or standard GPU instances using Transformers and Accelerate."
+  },
+  "deeper": "Several critical failure modes exist during autoregressive execution:\n- **Default Length Truncation**: By default, `generate()` returns only up to 20 tokens unless overridden by `max_new_tokens` or a model's `GenerationConfig`.\n- **Padding Degradation**: If `padding_side='right'` is used, state-space and hybrid models continue updating their recurrent state over trailing pad tokens, causing the cache to no longer match the end of the prompt and producing degenerate sequences (e.g., repeated digits or characters).\n- **Prompt Formatting**: Chat models require structured formatting (e.g., using `tokenizer.apply_chat_template` with `role` and `content`). Passing raw unformatted strings leads to suboptimal outputs.\n- **Extension Points**: The next-token probability distribution can be modified via custom `LogitsProcessor` classes using `logits_processor`, and generation can be stopped dynamically using custom `StoppingCriteria` classes.",
+  "diagram": {
+    "title": "Autoregressive Next-Token Prediction Loop",
+    "layout": "cycle",
+    "nodes": [
+      {
+        "id": "prompt_in",
+        "label": "Prompt Input",
+        "sublabel": "Tokenized with left padding",
+        "role": "start"
+      },
+      {
+        "id": "predict_token",
+        "label": "Predict Next Token",
+        "sublabel": "Greedy search or sampling",
+        "role": "process"
+      },
+      {
+        "id": "eval_stop",
+        "label": "Check Stopping Criteria",
+        "sublabel": "EOS token or max_new_tokens",
+        "role": "decision"
+      },
+      {
+        "id": "decode_out",
+        "label": "Batch Decode",
+        "sublabel": "Convert IDs to text",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "prompt_in",
+        "to": "predict_token",
+        "label": "input IDs"
+      },
+      {
+        "from": "predict_token",
+        "to": "eval_stop",
+        "label": "next token"
+      },
+      {
+        "from": "eval_stop",
+        "to": "predict_token",
+        "label": "append & continue"
+      },
+      {
+        "from": "eval_stop",
+        "to": "decode_out",
+        "label": "EOS / max reached"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Why must the tokenizer's padding_side be set to 'left' when batching inputs for LLM generation?",
+      "options": [
+        "LLMs are trained to only read text in reverse order.",
+        "LLMs are not trained to continue generation from pad tokens, and trailing pad tokens corrupt the cache in state-space and hybrid models.",
+        "Right padding requires double the GPU memory during model dispatching.",
+        "Left padding is required to enable 4-bit quantization in Bitsandbytes."
+      ],
+      "answer_index": 1,
+      "explanation": "LLMs are not trained to continue generating text after padding tokens. In state-space and hybrid models, right padding causes recurrent states to update over trailing pad tokens, making the cache mismatch the prompt end."
+    },
+    {
+      "question": "What is the default decoding behavior of the Hugging Face generate() function if no generation config is supplied?",
+      "options": [
+        "Multinomial sampling with temperature 1.0.",
+        "Beam search with num_beams set to 4.",
+        "Greedy search, returning up to 20 tokens unless specified otherwise.",
+        "Constrained grammar generation with Outlines."
+      ],
+      "answer_index": 2,
+      "explanation": "Unless specified in a model's GenerationConfig, generate() defaults to greedy search (picking the most likely next token) and generates up to 20 tokens."
+    },
+    {
+      "question": "Which parameter combination should be used when configuring generate() for creative, non-deterministic text generation?",
+      "options": [
+        "num_beams=4 and do_sample=False",
+        "do_sample=True and temperature > 0.8",
+        "do_sample=False and repetition_penalty=1.0",
+        "temperature < 0.4 and do_sample=False"
+      ],
+      "answer_index": 1,
+      "explanation": "High temperature values (>0.8) paired with `do_sample=True` enable unpredictable, creative token generation, whereas greedy search or low temperatures are suited for grounded or thinking tasks."
+    }
+  ],
+  "source_urls": [
+    "https://huggingface.co/docs/transformers/llm_tutorial"
+  ],
+  "published_on": "2026-12-28",
+  "version": "1.1",
+  "diagram_path": "diagrams/genai/genai__autoregressive-next-token-prediction__2026-12-28.svg"
+}

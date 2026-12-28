@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "agentic-ai",
-  "generated_at": "2026-12-26T23:56:21.196448+00:00",
-  "count": 16,
+  "generated_at": "2026-12-28T00:19:39.108602+00:00",
+  "count": 17,
   "lessons": [
     {
       "id": "agentic-ai__dry-run-and-confirmation-gates__2026-12-26",
@@ -48,6 +48,15 @@
       "title": "Orchestrator-Workers Pattern",
       "published_on": "2026-12-26",
       "path": "lessons/agentic-ai/agentic-ai__orchestrator-workers-pattern__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__parallel-tool-calling__2026-12-28",
+      "concept_id": "parallel-tool-calling",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Function Calling with the Gemini API",
+      "published_on": "2026-12-28",
+      "path": "lessons/agentic-ai/agentic-ai__parallel-tool-calling__2026-12-28.json"
     },
     {
       "id": "agentic-ai__parallelization-pattern__2026-12-26",

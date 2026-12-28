@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-27T00:17:37.916094+00:00",
+  "generated_at": "2026-12-28T00:36:13.913132+00:00",
   "tracks": [
     "agentic-ai",
     "ai-models",
@@ -3220,6 +3220,16 @@
       "diagram_path": "diagrams/agentic-ai/agentic-ai__orchestrator-workers-pattern__2026-12-26.svg"
     },
     {
+      "id": "agentic-ai__parallel-tool-calling__2026-12-28",
+      "concept_id": "parallel-tool-calling",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Function Calling with the Gemini API",
+      "published_on": "2026-12-28",
+      "path": "lessons/agentic-ai/agentic-ai__parallel-tool-calling__2026-12-28.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__parallel-tool-calling__2026-12-28.svg"
+    },
+    {
       "id": "agentic-ai__parallelization-pattern__2026-12-26",
       "concept_id": "parallelization-pattern",
       "track": "agentic-ai",
@@ -3330,6 +3340,16 @@
       "diagram_path": "diagrams/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.svg"
     },
     {
+      "id": "ai-models__encoder-decoder-vs-decoder-only__2026-12-28",
+      "concept_id": "encoder-decoder-vs-decoder-only",
+      "track": "ai-models",
+      "type": "concept",
+      "title": "Encoder-Only, Encoder-Decoder, and Decoder-Only Models",
+      "published_on": "2026-12-28",
+      "path": "lessons/ai-models/ai-models__encoder-decoder-vs-decoder-only__2026-12-28.json",
+      "diagram_path": "diagrams/ai-models/ai-models__encoder-decoder-vs-decoder-only__2026-12-28.svg"
+    },
+    {
       "id": "ai-models__positional-encodings-rope-alibi__2026-12-26",
       "concept_id": "positional-encodings-rope-alibi",
       "track": "ai-models",
@@ -3360,6 +3380,16 @@
       "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26.svg"
     },
     {
+      "id": "azure-aws-data-ai__cross-region-inference-and-spillover__2026-12-28",
+      "concept_id": "cross-region-inference-and-spillover",
+      "track": "azure-aws-data-ai",
+      "type": "concept",
+      "title": "Amazon Bedrock Cross-Region Inference Routing",
+      "published_on": "2026-12-28",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__cross-region-inference-and-spillover__2026-12-28.json",
+      "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__cross-region-inference-and-spillover__2026-12-28.svg"
+    },
+    {
       "id": "azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26",
       "concept_id": "iam-and-managed-identity-for-ai",
       "track": "azure-aws-data-ai",
@@ -3388,6 +3418,16 @@
       "published_on": "2026-12-27",
       "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__ptu-vs-paygo-and-provisioned-throughput__2026-12-27.json",
       "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__ptu-vs-paygo-and-provisioned-throughput__2026-12-27.svg"
+    },
+    {
+      "id": "genai__autoregressive-next-token-prediction__2026-12-28",
+      "concept_id": "autoregressive-next-token-prediction",
+      "track": "genai",
+      "type": "concept",
+      "title": "Autoregressive Next-Token Prediction in LLMs",
+      "published_on": "2026-12-28",
+      "path": "lessons/genai/genai__autoregressive-next-token-prediction__2026-12-28.json",
+      "diagram_path": "diagrams/genai/genai__autoregressive-next-token-prediction__2026-12-28.svg"
     },
     {
       "id": "genai__context-window-mechanics__2026-12-26",
