@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "genai",
-  "generated_at": "2026-12-28T00:12:07.883250+00:00",
-  "count": 3,
+  "generated_at": "2026-12-29T03:10:48.666280+00:00",
+  "count": 4,
   "lessons": [
     {
       "id": "genai__autoregressive-next-token-prediction__2026-12-28",
@@ -21,6 +21,15 @@
       "title": "Understanding and Counting Tokens in the Gemini API",
       "published_on": "2026-12-26",
       "path": "lessons/genai/genai__context-window-mechanics__2026-12-26.json"
+    },
+    {
+      "id": "genai__news-46068__2026-12-29",
+      "concept_id": "news-46068",
+      "track": "genai",
+      "type": "news",
+      "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D World Generation and Animation",
+      "published_on": "2026-12-29",
+      "path": "lessons/genai/genai__news-46068__2026-12-29.json"
     },
     {
       "id": "genai__tokenization-and-bpe__2026-12-26",

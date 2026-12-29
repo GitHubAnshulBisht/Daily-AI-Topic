@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-28T00:36:13.913132+00:00",
+  "generated_at": "2026-12-29T03:13:49.146829+00:00",
   "tracks": [
     "agentic-ai",
     "ai-models",
@@ -3210,6 +3210,16 @@
       "diagram_path": "diagrams/agentic-ai/agentic-ai__multi-turn-message-history__2026-12-26.svg"
     },
     {
+      "id": "agentic-ai__news-46068__2026-12-29",
+      "concept_id": "news-46068",
+      "track": "agentic-ai",
+      "type": "news",
+      "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D World Generation and Animation",
+      "published_on": "2026-12-29",
+      "path": "lessons/agentic-ai/agentic-ai__news-46068__2026-12-29.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__news-46068__2026-12-29.svg"
+    },
+    {
       "id": "agentic-ai__orchestrator-workers-pattern__2026-12-26",
       "concept_id": "orchestrator-workers-pattern",
       "track": "agentic-ai",
@@ -3350,6 +3360,16 @@
       "diagram_path": "diagrams/ai-models/ai-models__encoder-decoder-vs-decoder-only__2026-12-28.svg"
     },
     {
+      "id": "ai-models__news-46068__2026-12-29",
+      "concept_id": "news-46068",
+      "track": "ai-models",
+      "type": "news",
+      "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D Animation and Simulation",
+      "published_on": "2026-12-29",
+      "path": "lessons/ai-models/ai-models__news-46068__2026-12-29.json",
+      "diagram_path": "diagrams/ai-models/ai-models__news-46068__2026-12-29.svg"
+    },
+    {
       "id": "ai-models__positional-encodings-rope-alibi__2026-12-26",
       "concept_id": "positional-encodings-rope-alibi",
       "track": "ai-models",
@@ -3400,6 +3420,16 @@
       "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__iam-and-managed-identity-for-ai__2026-12-26.svg"
     },
     {
+      "id": "azure-aws-data-ai__news-51372__2026-12-29",
+      "concept_id": "news-51372",
+      "track": "azure-aws-data-ai",
+      "type": "news",
+      "title": "Building an Identity-Aware MCP Gateway with Amazon Bedrock AgentCore",
+      "published_on": "2026-12-29",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__news-51372__2026-12-29.json",
+      "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__news-51372__2026-12-29.svg"
+    },
+    {
       "id": "azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26",
       "concept_id": "private-networking-privatelink-for-ai",
       "track": "azure-aws-data-ai",
@@ -3438,6 +3468,16 @@
       "published_on": "2026-12-26",
       "path": "lessons/genai/genai__context-window-mechanics__2026-12-26.json",
       "diagram_path": "diagrams/genai/genai__context-window-mechanics__2026-12-26.svg"
+    },
+    {
+      "id": "genai__news-46068__2026-12-29",
+      "concept_id": "news-46068",
+      "track": "genai",
+      "type": "news",
+      "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D World Generation and Animation",
+      "published_on": "2026-12-29",
+      "path": "lessons/genai/genai__news-46068__2026-12-29.json",
+      "diagram_path": "diagrams/genai/genai__news-46068__2026-12-29.svg"
     },
     {
       "id": "genai__tokenization-and-bpe__2026-12-26",

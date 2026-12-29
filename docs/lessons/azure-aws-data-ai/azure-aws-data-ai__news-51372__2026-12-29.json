@@ -1,0 +1,127 @@
+{
+  "id": "azure-aws-data-ai__news-51372__2026-12-29",
+  "concept_id": "news-51372",
+  "track": "azure-aws-data-ai",
+  "type": "news",
+  "updates_lesson_id": null,
+  "title": "Building an Identity-Aware MCP Gateway with Amazon Bedrock AgentCore",
+  "what": "An identity-aware Model Context Protocol (MCP) Gateway provides a centralized, governed architectural control plane that sits between client callers (such as developers in IDEs, web assistants, and automated AI agents) and enterprise downstream targets (like Jira, GitHub, Workday, and Snowflake). Developed by WEX in collaboration with AWS Professional Services, the architecture leverages Amazon Bedrock AgentCore gateway and AgentCore identity to ensure every tool call executes under a verified enterprise identity rather than unmanaged personal access tokens or shared service bot accounts.\n\nThe system standardizes inbound authentication using enterprise identity providers like Okta via OpenID Connect (OIDC), Proof Key for Code Exchange (PKCE), and OAuth 2.0 token exchange. A fundamental architectural pattern of the gateway is decoupling inbound caller identity from downstream target credentials. While an inbound JSON Web Token (JWT) authenticates the caller to the gateway, AgentCore identity retrieves and attaches the appropriate downstream scoped credential (such as OAuth 2.0 user tokens stored in a per-user vault or solution-managed credentials in AWS Secrets Manager).\n\nAdditionally, the gateway incorporates fine-grained authorization and routing before executing any tool code. AWS Lambda-based request interceptors map verified claims to headers and strip unverified client headers, AgentCore policy evaluates Cedar policies on each tool invocation, and traffic is routed across dedicated service-domain gateways through Amazon CloudFront, AWS WAF, and Amazon VPC Lattice.",
+  "why": "As AI assistants and autonomous agents shift from merely answering questions to executing real actions across enterprise systems, unregulated tool execution introduces significant governance and security risks. Traditional patterns rely on shared service accounts or developers saving personal access tokens on local laptops. In regulated domains such as financial technology, security and compliance teams require full auditability: every write, search, or modification across external APIs must be directly attributable to a specific person or an explicitly authenticated agent identity.\n\nCentralizing access via AgentCore gateway eliminates duplicated integration work across disparate engineering teams. Instead of having every application team implement authentication, consent flows, token refreshes, and observability, these controls are managed centrally as code using Terraform. Furthermore, splitting gateways across dedicated service domains isolates operational failures, scopes tool definitions, and enables gradual rollout of Cedar authorization policies in log-only mode prior to active enforcement.",
+  "example": "To audit and govern tool calls across downstream systems like Snowflake or internal databases, audit logs emitted by AgentCore gateways into Amazon CloudWatch provide visibility into who made each call and whether it was authorized.",
+  "when_not_to_use": "Do not implement a multi-gateway MCP architecture when building small, single-tenant internal scripts, read-only assistants, or prototypes where all tools reside within a single microservice boundary. Deploying dedicated gateways, Lambda interceptors, Cedar policies, and an identity vault adds deployment and latency overhead. In simple environments where user-level delegation is unnecessary and service-to-service IAM roles or simple API keys suffice, a centralized MCP gateway is architectural over-engineering.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific architecture, but conceptually maps to using Azure API Management (APIM) with Microsoft Entra ID (formerly Azure AD) OAuth 2.0 on-behalf-of (OBO) flow, Azure Key Vault for credential management, and Azure Functions for request/response transformations.",
+    "aws": "Amazon Bedrock AgentCore (AgentCore gateway, AgentCore identity, AgentCore runtime, and AWS Agent Registry), Amazon CloudFront, AWS WAF, AWS Lambda / Lambda@Edge, Amazon VPC Lattice, AWS Secrets Manager, Amazon CloudWatch, and Amazon EventBridge."
+  },
+  "deeper": "The WEX architecture implements several detailed production design choices:\n- Domain Isolation: Dedicated gateways are deployed per service domain (e.g., Atlassian, GitHub, Google Workspace, Splunk, Workday). This keeps tool lists small, isolates failure domains, and enables independent deployments while sharing a single CloudFront distribution and Okta audience per environment.\n- Interceptor Pipeline: Lambda-based REQUEST interceptors strip client-supplied identity headers and inject trusted headers derived directly from validated Okta claims (e.g., Okta subject). If a tool requires user authorization on first use, AgentCore identity issues a consent URL that a RESPONSE interceptor surfaces back to the client; subsequent requests reuse tokens stored and refreshed automatically in the per-user token vault.\n- Policy Governance: Tool calls are evaluated outside agent logic using Cedar policies via AgentCore policy. In production, policies run initially in 'log-only mode' to observe traffic before enforcing blocking rules based on Okta custom scopes.\n- Service Discovery via AI Directory: When tools are registered into AWS Agent Registry, Amazon EventBridge triggers ingestion into a central 'WEX AI Directory' (a registry of registries), which enforces enterprise qualification reviews before tools are made discoverable to callers.",
+  "diagram": {
+    "title": "Governed Tool Call Execution Flow",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "caller",
+        "label": "Client / Agent",
+        "sublabel": "Authenticates via Okta",
+        "role": "start"
+      },
+      {
+        "id": "cloudfront",
+        "label": "CloudFront & WAF",
+        "sublabel": "Routes by hostname",
+        "role": "process"
+      },
+      {
+        "id": "gateway_auth",
+        "label": "AgentCore Gateway",
+        "sublabel": "Validates JWT & Cedar",
+        "role": "decision"
+      },
+      {
+        "id": "interceptor",
+        "label": "Lambda Interceptor",
+        "sublabel": "Maps trusted claims",
+        "role": "process"
+      },
+      {
+        "id": "identity_vault",
+        "label": "AgentCore Identity",
+        "sublabel": "Fetches target credential",
+        "role": "store"
+      },
+      {
+        "id": "target_call",
+        "label": "Downstream System",
+        "sublabel": "Jira, GitHub, Snowflake",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "caller",
+        "to": "cloudfront",
+        "label": "tools/call + JWT"
+      },
+      {
+        "from": "cloudfront",
+        "to": "gateway_auth",
+        "label": "Forward request"
+      },
+      {
+        "from": "gateway_auth",
+        "to": "interceptor",
+        "label": "Inspect claims"
+      },
+      {
+        "from": "interceptor",
+        "to": "identity_vault",
+        "label": "Request credential"
+      },
+      {
+        "from": "identity_vault",
+        "to": "target_call",
+        "label": "Execute with user scope"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What is the primary rationale for decoupling inbound gateway identity from downstream credentials?",
+      "options": [
+        "It prevents agents from executing write operations on external databases",
+        "A token accepted by the gateway (e.g., from Okta) is not directly accepted by downstream systems like Jira or GitHub",
+        "It eliminates the need for any OAuth 2.0 authentication flows",
+        "It allows CloudFront to encrypt traffic without inspecting headers"
+      ],
+      "answer_index": 1,
+      "explanation": "Decoupling ensures that inbound identity (proving who is calling via Okta) is separate from downstream credentials (supplied by AgentCore identity), allowing one architecture to serve developers, web apps, and agents across various APIs."
+    },
+    {
+      "question": "Why does WEX deploy dedicated AgentCore gateways per service domain rather than a single monolithic gateway?",
+      "options": [
+        "To bypass AWS WAF inspection rules",
+        "Because AgentCore only supports one tool per gateway instance",
+        "To isolate failures, keep tool lists focused, and allow independent policy rollouts per domain",
+        "To avoid integrating with Amazon CloudWatch"
+      ],
+      "answer_index": 2,
+      "explanation": "Dedicated gateways for domains such as GitHub, Atlassian, and Splunk isolate failure domains, keep tool definitions scoped, and allow individual domain teams to deploy and update policies independently."
+    },
+    {
+      "question": "How does the WEX AI Directory discover new resources published to AWS Agent Registry?",
+      "options": [
+        "Through scheduled batch polling via AWS Glue every 24 hours",
+        "Using an Amazon EventBridge event that triggers an ingest function to post to the Directory API",
+        "Directly querying the CloudFront edge cache on every user prompt",
+        "By inspecting personal access tokens stored on developer laptops"
+      ],
+      "answer_index": 1,
+      "explanation": "When an agent or tool is published to AWS Agent Registry, an Amazon EventBridge event triggers an ingest Lambda function that registers the canonical record in the WEX AI Directory."
+    }
+  ],
+  "source_urls": [
+    "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/"
+  ],
+  "published_on": "2026-12-29",
+  "version": "1.1",
+  "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__news-51372__2026-12-29.svg"
+}

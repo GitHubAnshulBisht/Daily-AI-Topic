@@ -1,0 +1,116 @@
+{
+  "id": "agentic-ai__news-46068__2026-12-29",
+  "concept_id": "news-46068",
+  "track": "agentic-ai",
+  "type": "news",
+  "updates_lesson_id": null,
+  "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D World Generation and Animation",
+  "what": "OpenAI introduced a preview of its Voyager program, granting select enterprise and research partners early access to advanced AI models designed for creative production. A primary model featured in this program is GPT-Ada, an AI system that writes code (such as Python and C++) and operates professional 3D tools to create, choreograph, and animate entire 3D scenes, characters, camera trajectories, and environments.\n\nUnlike direct-to-pixel video generators that output flattened, non-editable frames, GPT-Ada generates fully editable 3D scenes where geometry, materials, lighting, physics, and camera controls remain independent layers. Artists can modify individual parameters conversationally through follow-up prompts or directly take over the underlying code and 3D meshes to edit details by hand.\n\nBeyond visual modeling, the system reasons about physical interactions and acoustics. It performs high-fidelity physics simulations—ranging from fabric aerodynamics to multi-million-cell fluid dynamics—and applies scene understanding to sound design, matching audio effects to the exact timing and physical dynamics of on-screen movements.",
+  "why": "For AI architects and data engineers building generative media pipelines, GPT-Ada represents a paradigm shift from opaque diffusion rendering to programmatic, procedural asset generation. Because every component is expressed as modular code and 3D meshes, production teams maintain deterministic control over scene state, camera mathematics, and shader pipelines without losing previous work when tweaking a single asset.\n\nFurthermore, code-driven world generation enables cross-medium reusability. An underlying 3D world constructed for an animated film can be directly adapted into interactive software, such as turning an animated environment into an explorable, playable 3D game. This bridges the gap between static content generation and interactive 3D simulation.",
+  "example": "GPT-Ada drives production by writing procedural script modules for 3D meshes, physics simulations, and camera rigs. Below is a Python script illustrating the programmatic scene definition pattern demonstrated in the source data (such as camera tracking, mesh rigging, and fluid placement):",
+  "when_not_to_use": "Avoid code-driven 3D generation pipelines when rapid, low-fidelity concept drafting or standard 2D video generation is sufficient, as running multi-physics simulations (e.g., millions of fluid cells or ray paths) requires significantly more compute and pipeline tooling than standard diffusion. It is also unnecessary if your production does not require downstream editing of meshes, camera rigs, or cross-platform asset reuse.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; in production architectures, GPT-Ada code execution and rendering pipelines typically run on Azure Batch, Azure CycleCloud, or GPU-enabled Azure Virtual Machines (NC/ND-series) executing underlying 3D engines and physics scripts.",
+    "aws": "Not cloud-specific; parallel simulation and rendering workloads can be scheduled across AWS Batch, Amazon EC2 GPU instances (e.g., G5/P5), and managed container services like Amazon ECS or EKS."
+  },
+  "deeper": "GPT-Ada executes complex mathematical and physical simulations at granular scales across diverse scene domains:\n- **Fluid and Atmospheric Dynamics:** In underwater sequences, the model simulated currents across 9 million grid cells to model wake bubbles, while tracing light refraction and reflection across glass surfaces. In planetary scenes, it simulated over 12 million light paths to calculate lightning diffusion through cloud layers.\n- **Micro-Scale Physics:** For fine fluid behaviors, such as a raindrop detaching from a leaf, the model simulated surface tension and gravity at a resolution of 0.14 millimeters while factoring in aerodynamic leaf bending. In structural nesting scenes, it modeled four distinct fiber materials with independent stiffness and drag metrics.\n- **Camera and Coordinate Mechanics:** Camera rigs are driven mathematically via functions evaluating zoom, boom, head angles, lens millimeters, apertures, and focal planes over time `t` (e.g., `az, el = np.radians(_head(t))` and `lens = zoom_at(t) * breathing`).\n- **Iterative State Management:** Scene elements can be modified incrementally via dialogue—altering weather, lighting conditions, or dinosaur morphology (e.g., adding a feathered crest, copper spines, or mechanical plating) without corrupting existing mesh structures.",
+  "diagram": {
+    "title": "GPT-Ada Code-to-Screen Animation Workflow",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "prompt",
+        "label": "Creative Direction",
+        "sublabel": "Natural language prompt",
+        "role": "start"
+      },
+      {
+        "id": "gpt_ada",
+        "label": "GPT-Ada Model",
+        "sublabel": "Generates Python/C++ code",
+        "role": "process"
+      },
+      {
+        "id": "sim_tools",
+        "label": "3D Tools & Physics",
+        "sublabel": "Fluid, light & cloth simulation",
+        "role": "process"
+      },
+      {
+        "id": "editable_scene",
+        "label": "Editable 3D World",
+        "sublabel": "Independent mesh, lighting & camera",
+        "role": "store"
+      },
+      {
+        "id": "outputs",
+        "label": "Multi-Medium Output",
+        "sublabel": "Animated film or playable game",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "prompt",
+        "to": "gpt_ada",
+        "label": "user input"
+      },
+      {
+        "from": "gpt_ada",
+        "to": "sim_tools",
+        "label": "executes code"
+      },
+      {
+        "from": "sim_tools",
+        "to": "editable_scene",
+        "label": "renders scene"
+      },
+      {
+        "from": "editable_scene",
+        "to": "outputs",
+        "label": "exports"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What primary capability distinguishes GPT-Ada from standard generative video models?",
+      "options": [
+        "It generates compressed 2D pixel rasters that cannot be decomposed",
+        "It writes code and operates professional 3D tools to create independently editable scene assets",
+        "It operates strictly as a text-only scriptwriting assistant for storyboard artists",
+        "It eliminates the need for camera parameters and lighting calculations"
+      ],
+      "answer_index": 1,
+      "explanation": "GPT-Ada writes code (in languages like Python and C++) and uses professional 3D tools, allowing environments, characters, lighting, and camera paths to be independently edited and refined."
+    },
+    {
+      "question": "According to the source, how can an underlying 3D world created with GPT-Ada be repurposed?",
+      "options": [
+        "It can be converted into a playable video game",
+        "It can only be exported as a flat 1080p MP4 file",
+        "It is restricted to non-commercial static image prints",
+        "It automatically degrades into a low-resolution storyboard"
+      ],
+      "answer_index": 0,
+      "explanation": "The source notes that the underlying 3D world can be adapted for other projects, such as using GPT-Ada to turn the world of an animated film into a playable game."
+    },
+    {
+      "question": "How did GPT-Ada simulate the physics of a falling raindrop breaking free from a leaf?",
+      "options": [
+        "By applying a 2D post-processing blur filter",
+        "By simulating gravity and surface tension at a 0.14-millimeter resolution",
+        "By approximating droplet volume across 9 million grid cells",
+        "By tracing 12 million light paths through the water droplet"
+      ],
+      "answer_index": 1,
+      "explanation": "The source specifies that the model simulated gravity and surface tension at a resolution of 0.14 millimeters, while accounting for wind effects on the leaf's bend."
+    }
+  ],
+  "source_urls": [
+    "https://openai.com/index/animating-worlds"
+  ],
+  "published_on": "2026-12-29",
+  "version": "1.1",
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__news-46068__2026-12-29.svg"
+}

@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "agentic-ai",
-  "generated_at": "2026-12-28T00:19:39.108602+00:00",
-  "count": 17,
+  "generated_at": "2026-12-29T03:11:26.546488+00:00",
+  "count": 18,
   "lessons": [
     {
       "id": "agentic-ai__dry-run-and-confirmation-gates__2026-12-26",
@@ -39,6 +39,15 @@
       "title": "Multi-Turn Conversation and State History",
       "published_on": "2026-12-26",
       "path": "lessons/agentic-ai/agentic-ai__multi-turn-message-history__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__news-46068__2026-12-29",
+      "concept_id": "news-46068",
+      "track": "agentic-ai",
+      "type": "news",
+      "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D World Generation and Animation",
+      "published_on": "2026-12-29",
+      "path": "lessons/agentic-ai/agentic-ai__news-46068__2026-12-29.json"
     },
     {
       "id": "agentic-ai__orchestrator-workers-pattern__2026-12-26",

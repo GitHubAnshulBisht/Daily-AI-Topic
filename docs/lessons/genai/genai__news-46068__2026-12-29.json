@@ -1,0 +1,116 @@
+{
+  "id": "genai__news-46068__2026-12-29",
+  "concept_id": "news-46068",
+  "track": "genai",
+  "type": "news",
+  "updates_lesson_id": null,
+  "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D World Generation and Animation",
+  "what": "OpenAI has previewed early research capabilities under the OpenAI Voyager program, which grants select partner companies and research organizations early access to advanced AI models designed for animation. At the center of this preview is GPT-Ada, a model that writes code and operates professional 3D tools to generate characters, environments, and camera trajectories for animated films.\n\nUnlike traditional generative video models that output flat, uneditable pixels, GPT-Ada constructs fully editable 3D worlds. Every element—including mesh geometry, camera tracks, lighting setups, and materials—remains independently accessible. This structure allows artists to guide scene creation via conversational prompting, review intermediate results, and either refine specific attributes with follow-up instructions or take over and modify the underlying assets and code by hand.",
+  "why": "From an AI systems and pipeline perspective, GPT-Ada represents a shift toward programmatic scene generation. Because the model drives 3D tools through code, it can simulate physical interactions—ranging from clothing movement and fluid dynamics to light propagation.\n\nThis architecture creates highly reusable digital assets. For instance, the same underlying 3D world created for an animated sequence can be adapted for other creative projects, such as game development, giving players the freedom to explore environments beyond the original story. Furthermore, the model maintains an understanding of physical scene events, helping match sound effects to the action on screen down to the timing and physics of each movement.",
+  "example": "GPT-Ada interfaces with 3D engines and physics modules via procedural code, defining camera positions, materials, and mesh transformations:\n\n```python\n# Procedural scene and camera definition derived from GPT-Ada tool execution\nimport numpy as np\n\ndef eye(t: float):\n    \"\"\"Calculates camera boom position, head rotation, and focal length over time.\"\"\"\n    at = _boom(t)\n    az, el = np.radians(_head(t))\n    focal = _zoom(t) / 36.0\n    return at, az, el, focal\n\ndef draw(scene, times: list):\n    \"\"\"Generates dynamic cloth simulation mesh for animated garments.\"\"\"\n    p, q = map(cloth, times)\n    n, m = normals(p), normals(q)\n    # Places editable mesh with specified UV mapping and dual-time normals\n    scene.mesh(p, TRI, mat, end=q, normal=n, normal_end=m, uv=UV)\n```",
+  "when_not_to_use": "This approach is unnecessary when simple rasterized 2D video generation is sufficient and post-generation scene manipulation is not required. It introduces unnecessary complexity and compute overhead if your pipeline does not require editable 3D geometry, rigorous physical simulations, or multi-purpose asset reuse in downstream gaming or interactive engines.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; procedural 3D generation workloads using GPT-Ada and custom rendering engines would deploy on Azure HPC/GPU virtual machines (e.g., ND-series), orchestrating rendering tasks via Azure Batch and storing mesh assets in Azure Data Lake Storage.",
+    "aws": "Not cloud-specific; pipelines orchestrating procedural 3D generation and simulation code would run across Amazon EC2 GPU instances (e.g., G5/P4de), batch rendering through AWS Batch, and persisting asset files and scene descriptions in Amazon S3."
+  },
+  "deeper": "GPT-Ada's simulation capabilities handle complex physical phenomena through multi-scale numerical modeling across different visual studies:\n- **Fluid and Wake Dynamics**: In underwater scenes, the model simulated currents across 9 million grid cells to model how bubbles move through a lift's wake, while concurrently tracing how light bends and reflects at both surfaces of a glass window.\n- **Micro-Scale Surface Tension**: For liquid droplets breaking free from vegetation, GPT-Ada simulated gravity and surface tension at a resolution of 0.14 millimeters while factoring in how wind impacts the leaf's bend.\n- **Structural and Optical Scale**: Cloud lightning studies incorporated over 12 million simulated light paths, combined with calculations for a sail's speed and spin at the instant it broke loose.\n- **Multi-Fiber Materials**: Nesting structures were modeled across four types of simulated fibers, each with its own stiffness and air resistance.",
+  "diagram": {
+    "title": "GPT-Ada Procedural Animation Pipeline",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "prompt_input",
+        "label": "Creative Direction",
+        "sublabel": "Prompts & visual designs",
+        "role": "start"
+      },
+      {
+        "id": "gpt_ada",
+        "label": "GPT-Ada Model",
+        "sublabel": "Code generation & reasoning",
+        "role": "process"
+      },
+      {
+        "id": "tools_sim",
+        "label": "3D Tools & Physics",
+        "sublabel": "Meshes, fluids, light paths",
+        "role": "process"
+      },
+      {
+        "id": "editable_scene",
+        "label": "Editable 3D World",
+        "sublabel": "Independently editable assets",
+        "role": "store"
+      },
+      {
+        "id": "downstream",
+        "label": "Multi-Use Output",
+        "sublabel": "Film render & playable games",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "prompt_input",
+        "to": "gpt_ada",
+        "label": "Instructions"
+      },
+      {
+        "from": "gpt_ada",
+        "to": "tools_sim",
+        "label": "Executes Code"
+      },
+      {
+        "from": "tools_sim",
+        "to": "editable_scene",
+        "label": "Constructs"
+      },
+      {
+        "from": "editable_scene",
+        "to": "downstream",
+        "label": "Renders/Exports"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What core characteristic differentiates GPT-Ada's animation process from traditional generative video?",
+      "options": [
+        "It outputs uncompressed 8K MP4 video files directly from transformer layers.",
+        "It writes code and drives 3D tools to generate fully editable scenes, meshes, and camera tracks.",
+        "It only generates static background paintings for 2D cell animation.",
+        "It relies exclusively on neural radiance fields without using underlying code or simulation."
+      ],
+      "answer_index": 1,
+      "explanation": "GPT-Ada writes code and uses professional 3D tools, allowing artists to independently edit geometry, lighting, timing, and cameras."
+    },
+    {
+      "question": "At what spatial resolution did the model simulate surface tension and gravity when animating a raindrop breaking free?",
+      "options": [
+        "1.4 centimeters",
+        "0.14 millimeters",
+        "9.0 millimeters",
+        "12.0 micrometers"
+      ],
+      "answer_index": 1,
+      "explanation": "The source explicitly states that the model simulated gravity and surface tension at a resolution of 0.14 millimeters."
+    },
+    {
+      "question": "Which partner program is OpenAI using to grant early access to advanced models like GPT-Ada?",
+      "options": [
+        "OpenAI Foundry",
+        "OpenAI Canvas",
+        "OpenAI Voyager",
+        "OpenAI Studio"
+      ],
+      "answer_index": 2,
+      "explanation": "According to the source, early access to these capabilities is provided to select companies and research organizations through OpenAI Voyager."
+    }
+  ],
+  "source_urls": [
+    "https://openai.com/index/animating-worlds"
+  ],
+  "published_on": "2026-12-29",
+  "version": "1.1",
+  "diagram_path": "diagrams/genai/genai__news-46068__2026-12-29.svg"
+}

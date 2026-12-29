@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "ai-models",
-  "generated_at": "2026-12-28T00:34:47.812882+00:00",
-  "count": 3,
+  "generated_at": "2026-12-29T03:12:12.442279+00:00",
+  "count": 4,
   "lessons": [
     {
       "id": "ai-models__encoder-decoder-vs-decoder-only__2026-12-28",
@@ -12,6 +12,15 @@
       "title": "Encoder-Only, Encoder-Decoder, and Decoder-Only Models",
       "published_on": "2026-12-28",
       "path": "lessons/ai-models/ai-models__encoder-decoder-vs-decoder-only__2026-12-28.json"
+    },
+    {
+      "id": "ai-models__news-46068__2026-12-29",
+      "concept_id": "news-46068",
+      "track": "ai-models",
+      "type": "news",
+      "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D Animation and Simulation",
+      "published_on": "2026-12-29",
+      "path": "lessons/ai-models/ai-models__news-46068__2026-12-29.json"
     },
     {
       "id": "ai-models__positional-encodings-rope-alibi__2026-12-26",
