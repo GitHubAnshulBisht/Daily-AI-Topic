@@ -42,6 +42,8 @@ allowed_domains:
   - rss.arxiv.org
   - huggingface.co
   - github.com
+  - cleandataengineering.ai
+  - www.cleandataengineering.ai
 
 feeds:
   # Vendor blogs
