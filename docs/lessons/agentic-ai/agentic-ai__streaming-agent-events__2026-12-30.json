@@ -1,0 +1,132 @@
+{
+  "id": "agentic-ai__streaming-agent-events__2026-12-30",
+  "concept_id": "streaming-agent-events",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Streaming Agent Events and Intermediate Steps",
+  "what": "Streaming agent execution allows applications to subscribe to real-time updates as an agent processes input, calls tools, performs handoffs, and generates messages. Initiated via `Runner.run_streamed()`, it produces a `RunResultStreaming` instance whose events are consumed asynchronously via `result.stream_events()`. The stream yields different categories of events, ranging from low-level token deltas (`RawResponsesStreamEvent`) to high-level lifecycle steps (`RunItemStreamEvent` and `AgentUpdatedStreamEvent`).\n\nA streaming run is not considered complete until the async iterator exhausts completely. Crucially, background post-processing tasks—such as session persistence, approval bookkeeping, and history compaction—often finish after the last visible token is emitted. The consumer application must drain the iterator to guarantee that the final state (reflected in `result.is_complete`, `result.checkpoint_reason`, or `result.interruptions`) is accurately established.",
+  "why": "In production systems, streaming intermediate steps enables responsive user interfaces and operational visibility without exposing raw internal mechanics. Without streaming, multi-turn tool calling and handoffs appear stalled until the final response is generated. By handling higher-level events like `tool_called` or `message_output_created`, applications can provide user-facing progress updates while keeping raw tool inputs, outputs, and sensitive model tokens securely contained on the server.\n\nFrom an operational and reliability perspective, streaming facilitates human-in-the-loop workflows and lifecycle management. Pauses for tool approvals or reasoning deadline expirations surface directly as interruptions while streaming. Additionally, decoupling the event consumer from the background execution loop requires explicit lifecycle controls, such as graceful cancellation (`result.cancel(mode=\"after_turn\")`) and supervised cleanup to prevent orphaned model calls and unhandled background tasks.",
+  "example": "```python\nimport asyncio\nfrom agents import Agent, Runner\nfrom openai.types.responses import ResponseTextDeltaEvent\n\nasync def stream_agent_execution(agent: Agent, prompt: str):\n    # Initiate streaming run\n    result = Runner.run_streamed(agent, input=prompt)\n    events = result.stream_events()\n    exhausted = False\n    \n    try:\n        async for event in events:\n            # Handle low-level raw token deltas\n            if event.type == \"raw_response_event\" and isinstance(event.data, ResponseTextDeltaEvent):\n                print(event.data.delta, end=\"\", flush=True)\n            \n            # Handle semantic higher-level lifecycle items\n            elif event.type == \"run_item_stream_event\":\n                if event.name == \"tool_output\":\n                    # Sanitize updates sent to the client; do not expose raw arguments/results\n                    print(\"\\n[Progress] Tool execution completed.\")\n                elif event.name == \"message_output_created\":\n                    print(\"\\n[Progress] Intermediate message finalized.\")\n            \n            # Track handoffs across agents\n            elif event.type == \"agent_updated_stream_event\":\n                print(f\"\\n[Handoff] Active agent updated to: {event.new_agent.name}\")\n        else:\n            exhausted = True\n    finally:\n        # Ensure run cancellation and stream draining if consumer exits early\n        if not exhausted:\n            result.cancel()\n            await events.aclose()\n            async for _ in result.stream_events():\n                pass\n                \n    # Check final state after stream finishes draining\n    if result.interruptions:\n        print(\"\\nRun paused for required tool approval.\")\n    elif result.checkpoint_reason:\n        print(f\"\\nCheckpoint reached: {result.checkpoint_reason}\")\n    else:\n        print(f\"\\nFinal Output: {result.final_output}\")\n```",
+  "when_not_to_use": "Avoid streaming when consumers only require batch-oriented final outputs and cannot maintain an active async connection. In scenarios where immediate intermediate updates are not displayed to an end-user, `Runner.run()` provides a simpler synchronous lifecycle without the overhead of event loop drainage, explicit iterator cancellation handling, and multi-event sanitization. Additionally, do not rely on raw streaming deltas for client-side structured JSON consumption, as text deltas split JSON fields across chunks; wait for validated structured output items instead.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; handles the client-side consumption loop of OpenAI Agents SDK runs deployed on compute services such as Azure App Service, Azure Container Apps, or Azure Functions via async streams.",
+    "aws": "Not cloud-specific; implements SDK-level async event streaming within backend compute layers such as AWS ECS, AWS EKS, or AWS Lambda using async event-driven consumers."
+  },
+  "deeper": "Consuming streamed events requires careful state and security management. \n\n1. **Event Exposure & Security**: Raw events contain model deltas and fragments of tool arguments, while run items contain full arguments and execution results. Setting `trace_include_sensitive_data=False` does not strip sensitive data from the stream itself. Applications must keep raw SDK stream events on the server and filter/sanitize messages before forwarding updates to clients.\n\n2. **Run Lifetimes and Early Exits**: The background agent run and the async event consumer have decoupled lifecycles. Simply breaking out of an `async for` loop or calling `aclose()` does not terminate the underlying run; it waits for it. To abort execution, consumers must call `result.cancel()`, followed by draining a fresh `result.stream_events()` iterator to execute SDK cleanup. Cancellations can also be staged gracefully using `result.cancel(mode=\"after_turn\")`.\n\n3. **Event Semantic Nuances**: A handoff emits `handoff_requested` (and updates via `AgentUpdatedStreamEvent`), but it explicitly does not emit `tool_called`. For computer-use tools, preview versions stream single `computer_call` actions while models like `gpt-5.5` stream batched `actions[]`, though higher-level events normalize both to `tool_called` and `tool_output` wrapping `computer_call_output`.\n\n4. **Approvals and Resumption**: If a tool requires human approval, `stream_events()` finishes while pending approvals populate `result.interruptions`. The run state must be extracted via `result.to_state()`, approved or rejected, and resumed using `Runner.run_streamed(agent, state)` without treating the paused tool execution as a fresh turn.",
+  "diagram": {
+    "title": "Agent Streaming Lifecycle and Cleanup",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "start_stream",
+        "label": "Runner.run_streamed()",
+        "sublabel": "Returns RunResultStreaming",
+        "role": "start"
+      },
+      {
+        "id": "consume_events",
+        "label": "Iterate stream_events()",
+        "sublabel": "Deltas, run items, agent updates",
+        "role": "process"
+      },
+      {
+        "id": "check_exit",
+        "label": "Normal Loop Exit?",
+        "sublabel": "Consumer finished or interrupted",
+        "role": "decision"
+      },
+      {
+        "id": "cancel_cleanup",
+        "label": "cancel() and Drain",
+        "sublabel": "Call aclose() and drain stream",
+        "role": "process"
+      },
+      {
+        "id": "evaluate_state",
+        "label": "Inspect Final State",
+        "sublabel": "Check interruptions or checkpoint",
+        "role": "process"
+      },
+      {
+        "id": "run_completed",
+        "label": "Run Complete",
+        "sublabel": "Session & history persisted",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "start_stream",
+        "to": "consume_events",
+        "label": "Yields events"
+      },
+      {
+        "from": "consume_events",
+        "to": "check_exit",
+        "label": "Loop terminates"
+      },
+      {
+        "from": "check_exit",
+        "to": "cancel_cleanup",
+        "label": "Early exit / error"
+      },
+      {
+        "from": "check_exit",
+        "to": "evaluate_state",
+        "label": "Exhausted"
+      },
+      {
+        "from": "cancel_cleanup",
+        "to": "evaluate_state",
+        "label": "Drained"
+      },
+      {
+        "from": "evaluate_state",
+        "to": "run_completed",
+        "label": "is_complete evaluated"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What happens if a consumer breaks out of an 'async for event in result.stream_events()' loop without calling result.cancel()?",
+      "options": [
+        "The model and tool execution terminates automatically on the next token.",
+        "The background run continues making model and tool calls; calling aclose() only waits for it to complete.",
+        "An exception is immediately thrown by the Runner, rolling back all intermediate tool actions.",
+        "The stream transitions to paused state and saves a checkpoint automatically."
+      ],
+      "answer_index": 1,
+      "explanation": "The background run and event consumer have separate lifetimes. Breaking out of the loop or calling aclose() does not cancel the agent run; it can continue executing tool and model calls in the background unless cancel() is explicitly invoked."
+    },
+    {
+      "question": "How does the OpenAI Agents SDK handle event naming when an agent initiates a handoff to another agent?",
+      "options": [
+        "It emits both a tool_called event and a handoff_requested event.",
+        "It only emits an agent_updated_stream_event and suppresses run item events.",
+        "It emits handoff_requested, but does not emit tool_called.",
+        "It emits handoff_occured exclusively after the specialist agent answers."
+      ],
+      "answer_index": 2,
+      "explanation": "A handoff call is emitted only as handoff_requested; it is explicitly not emitted as tool_called, unlike ordinary function tool calls."
+    },
+    {
+      "question": "When a tool requires human approval during a streamed execution, how should the application resume the agent?",
+      "options": [
+        "Drain the stream, call result.to_state(), approve the interruption, and call Runner.run_streamed(agent, state).",
+        "Append a fresh user message confirming approval into result.to_input_list().",
+        "Call result.cancel(mode='after_turn') and re-run with the original prompt.",
+        "Use local context callbacks to push an approval event while stream_events() is running."
+      ],
+      "answer_index": 0,
+      "explanation": "When an approval is required, stream_events() ends and approvals appear in result.interruptions. The application converts the result to a state via result.to_state(), marks the interruption approved, and resumes with Runner.run_streamed(agent, state)."
+    }
+  ],
+  "source_urls": [
+    "https://openai.github.io/openai-agents-python/streaming/"
+  ],
+  "published_on": "2026-12-30",
+  "version": "1.1",
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__streaming-agent-events__2026-12-30.svg"
+}

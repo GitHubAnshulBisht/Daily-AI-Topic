@@ -1,0 +1,94 @@
+{
+  "id": "genai__temperature-top-k-top-p__2026-12-30",
+  "concept_id": "temperature-top-k-top-p",
+  "track": "genai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Text Generation with Gemini API in Google AI Studio",
+  "what": "The source documentation references text generation within the context of the Gemini API and Google AI Studio. In this ecosystem, text generation represents the core capability provided by the Gemini API.\n\nSpecific configuration controls such as temperature, top-k, and top-p are not described in the provided source text, which consists strictly of the text generation reference under Google AI Studio.",
+  "why": "Text generation services form the baseline interface for interacting with foundational models in Gemini API workflows. However, production configurations and decoding parameter options are omitted from the available source data.",
+  "example": "-- The source data provides only the title: 'Text generation - Gemini API | Google AI Studio'\n-- No explicit parameters or code snippets are provided in the source text.",
+  "when_not_to_use": "Do not attempt to implement or configure decoding parameters such as temperature, top-k, or top-p relying solely on this source text, as no parameter definitions, limits, or default behaviors are documented.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; the source text only identifies Google AI Studio and the Gemini API.",
+    "aws": "Not cloud-specific; the source text only identifies Google AI Studio and the Gemini API."
+  },
+  "deeper": "The provided source document is limited to the header 'Text generation - Gemini API | Google AI Studio'. Deeper mechanics, parameter interactions, error handling, and runtime behavior are not documented in the provided material.",
+  "diagram": {
+    "title": "Gemini API Text Generation Entry Point",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "studio",
+        "label": "Google AI Studio",
+        "sublabel": "Platform environment",
+        "role": "start"
+      },
+      {
+        "id": "api",
+        "label": "Gemini API",
+        "sublabel": "API service",
+        "role": "process"
+      },
+      {
+        "id": "text_gen",
+        "label": "Text Generation",
+        "sublabel": "Output capability",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "studio",
+        "to": "api",
+        "label": "hosts"
+      },
+      {
+        "from": "api",
+        "to": "text_gen",
+        "label": "provides"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What primary capability is named in the source document title?",
+      "options": [
+        "Text generation",
+        "Speech synthesis",
+        "Image segmentation",
+        "Embedding retrieval"
+      ],
+      "answer_index": 0,
+      "explanation": "The source document title explicitly states 'Text generation - Gemini API | Google AI Studio'."
+    },
+    {
+      "question": "Which platform or developer environment is associated with the Gemini API in the source text?",
+      "options": [
+        "AWS Bedrock Console",
+        "Google AI Studio",
+        "Azure AI Studio",
+        "Databricks Workspace"
+      ],
+      "answer_index": 1,
+      "explanation": "The source document identifies 'Google AI Studio' alongside the Gemini API."
+    },
+    {
+      "question": "Which API is specified for text generation in the source text?",
+      "options": [
+        "Vertex Search API",
+        "Claude API",
+        "Gemini API",
+        "PaLM 1 Legacy API"
+      ],
+      "answer_index": 2,
+      "explanation": "The source text directly specifies the 'Gemini API'."
+    }
+  ],
+  "source_urls": [
+    "https://ai.google.dev/gemini-api/docs/text-generation"
+  ],
+  "published_on": "2026-12-30",
+  "version": "1.1",
+  "diagram_path": "diagrams/genai/genai__temperature-top-k-top-p__2026-12-30.svg"
+}

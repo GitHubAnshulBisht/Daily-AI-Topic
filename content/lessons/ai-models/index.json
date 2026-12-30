@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "ai-models",
-  "generated_at": "2026-12-29T03:12:12.442279+00:00",
-  "count": 4,
+  "generated_at": "2026-12-30T01:36:17.379897+00:00",
+  "count": 5,
   "lessons": [
     {
       "id": "ai-models__encoder-decoder-vs-decoder-only__2026-12-28",
@@ -30,6 +30,15 @@
       "title": "Rotary Position Embedding (RoPE) in Transformer Architectures",
       "published_on": "2026-12-26",
       "path": "lessons/ai-models/ai-models__positional-encodings-rope-alibi__2026-12-26.json"
+    },
+    {
+      "id": "ai-models__pretraining-causal-lm-objective__2026-12-30",
+      "concept_id": "pretraining-causal-lm-objective",
+      "track": "ai-models",
+      "type": "concept",
+      "title": "Causal Language Modeling and Autoregressive Next-Token Generation",
+      "published_on": "2026-12-30",
+      "path": "lessons/ai-models/ai-models__pretraining-causal-lm-objective__2026-12-30.json"
     },
     {
       "id": "ai-models__self-attention-mechanism__2026-12-26",

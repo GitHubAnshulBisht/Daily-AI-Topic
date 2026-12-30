@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "genai",
-  "generated_at": "2026-12-29T03:10:48.666280+00:00",
-  "count": 4,
+  "generated_at": "2026-12-30T01:29:07.946170+00:00",
+  "count": 5,
   "lessons": [
     {
       "id": "genai__autoregressive-next-token-prediction__2026-12-28",
@@ -30,6 +30,15 @@
       "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D World Generation and Animation",
       "published_on": "2026-12-29",
       "path": "lessons/genai/genai__news-46068__2026-12-29.json"
+    },
+    {
+      "id": "genai__temperature-top-k-top-p__2026-12-30",
+      "concept_id": "temperature-top-k-top-p",
+      "track": "genai",
+      "type": "concept",
+      "title": "Text Generation with Gemini API in Google AI Studio",
+      "published_on": "2026-12-30",
+      "path": "lessons/genai/genai__temperature-top-k-top-p__2026-12-30.json"
     },
     {
       "id": "genai__tokenization-and-bpe__2026-12-26",

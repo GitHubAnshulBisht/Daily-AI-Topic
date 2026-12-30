@@ -1,0 +1,121 @@
+{
+  "id": "azure-aws-data-ai__ai-gateway-apim-vs-bedrock-gateway__2026-12-30",
+  "concept_id": "ai-gateway-apim-vs-bedrock-gateway",
+  "track": "azure-aws-data-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "AI Gateway Capabilities in Azure API Management",
+  "what": "The AI gateway in Azure API Management is a set of capabilities designed to secure, scale, monitor, and govern AI backends, agents, and tools. Rather than being a separate standalone offering, it directly extends the existing API Management gateway. It supports language model APIs conforming to schemas such as OpenAI Chat Completions or Responses API, Anthropic Messages API (in v2 tiers), and Google Vertex AI API, whether hosted in Microsoft Foundry, self-hosted, or on non-Microsoft providers like Amazon Bedrock.\n\nBeyond basic API passthrough, the gateway introduces a unified model API (in preview) that exposes multiple model backends through a single OpenAI-compatible endpoint. This handles format translation across different providers automatically and allows centralized governance. It also provides native capabilities to expose REST APIs as Model Context Protocol (MCP) servers, pass through to remote MCP servers, and import Agent-to-Agent (A2A) agent APIs.\n\nIn addition to gateway-centric deployments, the AI gateway integrates directly into the Microsoft Foundry control plane (preview), enabling operators to govern models, register custom agents running across any cloud, and manage MCP tools directly within Foundry.",
+  "why": "As organizations mature from evaluating models to deploying AI workloads across multiple enterprise applications, unmanaged access causes token quota exhaustion, vendor lock-in, and operational blind spots. When multiple applications share pay-as-you-go or Provisioned Throughput Unit (PTU) deployments, a single runaway client can consume the deployment's tokens per minute (TPM) quota, starving other critical services.\n\nThe AI gateway addresses these challenges by enforcing granular token rate limits and quotas per consumer key (such as subscription IDs or IPs) before requests hit the backend. It also reduces latency and token costs through semantic caching, distributes load across model endpoints with priority and session-aware balancing, and prevents cascade failures using circuit breakers that automatically honor backend retry headers.",
+  "example": "To prevent token starvation across applications consuming shared LLM deployments, Azure API Management uses the `llm-token-limit` policy. It tracks consumption, calculates prompt tokens locally, and enforces TPM limits per subscriber. Token usage metrics can simultaneously be pushed to monitoring platforms using `llm-emit-token-metric`.\n\n```xml\n<policies>\n  <inbound>\n    <base />\n    <!-- Limit each subscription to 500 TPM and track remaining tokens -->\n    <llm-token-limit counter-key=\"@(context.Subscription.Id)\"\n                     tokens-per-minute=\"500\"\n                     estimate-prompt-tokens=\"false\"\n                     remaining-tokens-variable-name=\"remainingTokens\" />\n  </inbound>\n  <outbound>\n    <base />\n    <!-- Emit usage metrics with custom dimensions for auditing -->\n    <llm-emit-token-metric namespace=\"llm-metrics\">\n      <dimension name=\"Client IP\" value=\"@(context.Request.IpAddress)\" />\n      <dimension name=\"API ID\" value=\"@(context.Api.Id)\" />\n      <dimension name=\"User ID\" value=\"@(context.Request.Headers.GetValueOrDefault(\"x-user-id\", \"N/A\"))\" />\n    </llm-emit-token-metric>\n  </outbound>\n</policies>\n```",
+  "when_not_to_use": "Avoid introducing an AI gateway if you only have a single client application interacting with a single AI model backend where basic TPM limits configured directly on the model deployment are sufficient. Adding an intermediary gateway adds unnecessary infrastructure and management overhead if your architecture does not require multi-backend load balancing, semantic caching, centralized credential handling, MCP server translation, or multi-tenant token governance.",
+  "azure_aws_mapping": {
+    "azure": "Azure API Management (providing AI gateway capabilities, LLM token policies, and unified model API), Microsoft Foundry (for unified governance of models, agents, and tools), Azure Managed Redis (for semantic caching with RediSearch), and Azure AI Content Safety.",
+    "aws": "The source identifies Amazon Bedrock as an external non-Microsoft provider whose model endpoints can be governed, mediated, and load-balanced behind Azure API Management's AI gateway capabilities."
+  },
+  "deeper": "Resiliency in the AI gateway is built on advanced backend load balancing and dynamic circuit breaking. Load balancers support round-robin, weighted, session-aware, and priority-based configurations—enabling architects to direct normal traffic to dedicated PTU deployments and overflow to pay-as-you-go backends. The circuit breaker includes dynamic trip duration that reads and applies values from the backend's `Retry-After` header, ensuring endpoints recover at the exact cadence dictated by the downstream AI service.\n\nFor performance optimization, semantic caching uses the Embeddings API in combination with Azure Managed Redis (or another external cache compatible with RediSearch). The `llm-semantic-cache-lookup` and `llm-semantic-cache-store` policies compare the vector proximity of incoming prompts against prior requests. When a prompt matches an existing vector within a defined threshold, the gateway returns the cached completion directly, bypassing the backend model to eliminate token consumption and lower latency.",
+  "diagram": {
+    "title": "AI Gateway Request Mediation and Protection Flow",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "client_req",
+        "label": "Client Application",
+        "sublabel": "Sends AI Prompt",
+        "role": "start"
+      },
+      {
+        "id": "apim_inbound",
+        "label": "AI Gateway Inbound",
+        "sublabel": "Token Limit & Semantic Cache",
+        "role": "process"
+      },
+      {
+        "id": "backend_router",
+        "label": "Backend Routing",
+        "sublabel": "Load Balancer & Circuit Breaker",
+        "role": "decision"
+      },
+      {
+        "id": "ai_backend",
+        "label": "AI Model Backend",
+        "sublabel": "Foundry or Bedrock Endpoint",
+        "role": "process"
+      },
+      {
+        "id": "apim_outbound",
+        "label": "AI Gateway Outbound",
+        "sublabel": "Emit Metrics & Cache Store",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "client_req",
+        "to": "apim_inbound",
+        "label": "Inbound call"
+      },
+      {
+        "from": "apim_inbound",
+        "to": "backend_router",
+        "label": "Cache miss & quota OK"
+      },
+      {
+        "from": "backend_router",
+        "to": "ai_backend",
+        "label": "Forward request"
+      },
+      {
+        "from": "ai_backend",
+        "to": "apim_outbound",
+        "label": "Return completion"
+      },
+      {
+        "from": "apim_outbound",
+        "to": "client_req",
+        "label": "Response to client"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "How does the AI gateway's circuit breaker determine dynamic trip duration when an AI backend fails or throttles?",
+      "options": [
+        "It queries the Azure Monitor metric threshold",
+        "It uses values from the Retry-After header sent by the backend",
+        "It defaults to a static 60-second backoff period",
+        "It calculates vector proximity using the Embeddings API"
+      ],
+      "answer_index": 1,
+      "explanation": "The backend circuit breaker features dynamic trip duration by applying values directly from the Retry-After header provided by the backend service."
+    },
+    {
+      "question": "Which technology is required by Azure API Management to enable semantic caching for LLM APIs?",
+      "options": [
+        "Azure Cosmos DB vector indexes",
+        "Azure Blob Storage cold tier",
+        "Azure Managed Redis or an external cache compatible with RediSearch",
+        "Azure SQL Database with columnstore indexing"
+      ],
+      "answer_index": 2,
+      "explanation": "Semantic caching in Azure API Management requires Azure Managed Redis or another external cache compatible with RediSearch, which works with the Embeddings API to compare vector proximity."
+    },
+    {
+      "question": "What is the primary function of the unified model API (preview) in Azure API Management?",
+      "options": [
+        "It forces all model deployments into a single Azure region",
+        "It serves as a standalone alternative gateway separate from API Management",
+        "It exposes multiple backends via one OpenAI-compatible endpoint and automates format translation",
+        "It converts streaming responses into batch SQL queries"
+      ],
+      "answer_index": 2,
+      "explanation": "The unified model API (preview) exposes multiple LLM backends through a single OpenAI-compatible endpoint, handles format translation automatically, and consolidates policy governance across models from different providers."
+    }
+  ],
+  "source_urls": [
+    "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities"
+  ],
+  "published_on": "2026-12-30",
+  "version": "1.1",
+  "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__ai-gateway-apim-vs-bedrock-gateway__2026-12-30.svg"
+}

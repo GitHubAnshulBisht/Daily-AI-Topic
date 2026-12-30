@@ -1,0 +1,121 @@
+{
+  "id": "ai-models__pretraining-causal-lm-objective__2026-12-30",
+  "concept_id": "pretraining-causal-lm-objective",
+  "track": "ai-models",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Causal Language Modeling and Autoregressive Next-Token Generation",
+  "what": "In causal language modeling, a large language model (LLM) is trained to generate the next word (token) given an initial text prompt along with its own previously generated outputs. This autoregressive process repeats sequentially until the output reaches a predefined maximum length or encounters an end-of-sequence (`EOS`) token.\n\nIn generative frameworks such as Hugging Face Transformers, causal models are loaded using classes like `AutoModelForCausalLM`. Because causal architectures are decoder-only models trained to continue a text sequence forward from preceding tokens, calling `generate()` returns the initial prompt tokens combined with the newly produced continuation tokens.\n\nCrucially, causal LLMs are not trained to continue generation from padding tokens. When batching prompts of unequal lengths, input sequences must be left-padded (`padding_side=\"left\"`). This ensures all padding tokens precede the actual prompt and the model continues generation strictly from the real terminal tokens of the prompt.",
+  "why": "Understanding the causal next-token generation mechanism is essential for building robust LLM inference pipelines. If inputs in a batch are padded on the right instead of the left, causal models fail because they attempt to predict what follows pad tokens, resulting in degraded or repetitive text outputs (such as repeating a single token indefinitely).\n\nAdditionally, state-space and hybrid architectures suffer severe internal state corruption under right-padding: their recurrent state continues updating across trailing pad tokens, causing the cache to no longer match the true prompt end. Batching prompts with left padding maximizes GPU throughput while maintaining proper causal state and generation fidelity.",
+  "example": "from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig\n\n# Configure 4-bit quantization and load the causal language model\nquantization_config = BitsAndBytesConfig(load_in_4bit=True)\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"mistralai/Mistral-7B-v0.1\",\n    device_map=\"auto\",\n    quantization_config=quantization_config\n)\n\n# Set left-padding so the model generates after the prompt, not after padding\ntokenizer = AutoTokenizer.from_pretrained(\"mistralai/Mistral-7B-v0.1\", padding_side=\"left\")\ntokenizer.pad_token = tokenizer.eos_token\n\n# Batch inputs to increase throughput\nprompts = [\"1, 2, 3\", \"A, B, C, D, E\"]\nmodel_inputs = tokenizer(prompts, padding=True, return_tensors=\"pt\").to(model.device)\n\n# Autoregressively generate next tokens up to max_new_tokens\ngenerated_ids = model.generate(**model_inputs, max_new_tokens=50, do_sample=True)\nresults = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)\nprint(results[0])",
+  "when_not_to_use": "Do not rely on the default greedy decoding strategy (`do_sample=False`) for creative tasks or conversational applications, as it only picks the next single most likely token and lacks diversity. Conversely, do not use high temperature sampling (`temperature > 0.8`) when performing input-grounded tasks like transcription or translation, where greedy search or beam search (`num_beams > 1`) provides more accurate, grounded completions.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; Hugging Face documentation references deployment integrations for Microsoft Azure alongside dedicated inference endpoints.",
+    "aws": "Not cloud-specific; supported across AWS infrastructure including specialized hardware targets documented by Hugging Face such as AWS Trainium & Inferentia."
+  },
+  "deeper": "Causal generation can be tuned and constrained using `GenerationConfig`. Default configurations usually restrict output to 20 tokens unless `max_new_tokens` is specified. Generation stops when reaching an `eos_token_id` or when custom `stopping_criteria` (`StoppingCriteria`) triggers. Repetitive loops can be mitigated by configuring `repetition_penalty > 1.0`. Next-token probability distributions can also be manipulated before sampling via `logits_processor` instances (`LogitsProcessor`), while structured chat interactions require formatting prompts with explicit conversation roles (`role` and `content`) using `apply_chat_template` rather than raw strings.",
+  "diagram": {
+    "title": "Causal LM Next-Token Generation Flow",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "input_batch",
+        "label": "Batch Prompts",
+        "sublabel": "Apply left padding",
+        "role": "start"
+      },
+      {
+        "id": "model_forward",
+        "label": "Causal Model",
+        "sublabel": "Compute next-token logits",
+        "role": "process"
+      },
+      {
+        "id": "decode_strategy",
+        "label": "Token Selection",
+        "sublabel": "Greedy, sample, or beam",
+        "role": "decision"
+      },
+      {
+        "id": "stop_check",
+        "label": "Check Stopping Criteria",
+        "sublabel": "EOS token or max_new_tokens",
+        "role": "decision"
+      },
+      {
+        "id": "output_tokens",
+        "label": "Batch Decode",
+        "sublabel": "Prompt + generated tokens",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "input_batch",
+        "to": "model_forward",
+        "label": "input_ids + attention_mask"
+      },
+      {
+        "from": "model_forward",
+        "to": "decode_strategy",
+        "label": "logits"
+      },
+      {
+        "from": "decode_strategy",
+        "to": "stop_check",
+        "label": "append next token"
+      },
+      {
+        "from": "stop_check",
+        "to": "model_forward",
+        "label": "if not EOS and < max length"
+      },
+      {
+        "from": "stop_check",
+        "to": "output_tokens",
+        "label": "EOS reached"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Why must the tokenizer's padding_side be configured to 'left' when batching inputs for causal LLMs?",
+      "answer_index": 2,
+      "explanation": "Causal LLMs are not trained to continue text generation from padding tokens. Left-padding ensures that padding appears before the prompt so generation proceeds directly from the real input tokens.",
+      "options": [
+        "Right-padding increases model GPU memory consumption by 4x.",
+        "Left-padding is required only when using 4-bit quantization with bitsandbytes.",
+        "Causal LLMs are not trained to generate after pad tokens, which causes repetition or corrupted cache states.",
+        "The generate() function throws an unhandled exception if right-padding is passed."
+      ]
+    },
+    {
+      "question": "What is the default generation behavior of Hugging Face generate() if max_new_tokens is not specified?",
+      "answer_index": 0,
+      "explanation": "Unless otherwise specified in a model's GenerationConfig, generate() returns up to 20 tokens by default.",
+      "options": [
+        "It returns up to 20 tokens.",
+        "It generates continuously until GPU memory is exhausted.",
+        "It generates exactly 512 tokens.",
+        "It stops only when it encounters an EOS token."
+      ]
+    },
+    {
+      "question": "What failure mode occurs in state-space and hybrid models if inputs are right-padded during generation?",
+      "answer_index": 1,
+      "explanation": "In state-space and hybrid models, the recurrent state continues to update over trailing pad tokens, causing the cache to no longer match the actual end of the prompt.",
+      "options": [
+        "The model automatically reverts to greedy search regardless of settings.",
+        "The recurrent state keeps updating over trailing pad tokens, invalidating the prompt-end cache.",
+        "Quantization backends fail to dispatch weights to CUDA-based GPUs.",
+        "The tokenizer rejects the chat template and throws a decoding error."
+      ]
+    }
+  ],
+  "source_urls": [
+    "https://huggingface.co/docs/transformers/llm_tutorial"
+  ],
+  "published_on": "2026-12-30",
+  "version": "1.1",
+  "diagram_path": "diagrams/ai-models/ai-models__pretraining-causal-lm-objective__2026-12-30.svg"
+}

@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-29T03:13:49.146829+00:00",
+  "generated_at": "2026-12-30T01:36:47.573780+00:00",
   "tracks": [
     "agentic-ai",
     "ai-models",
@@ -3300,6 +3300,16 @@
       "diagram_path": "diagrams/agentic-ai/agentic-ai__stop-conditions-and-budgets__2026-12-25.svg"
     },
     {
+      "id": "agentic-ai__streaming-agent-events__2026-12-30",
+      "concept_id": "streaming-agent-events",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Streaming Agent Events and Intermediate Steps",
+      "published_on": "2026-12-30",
+      "path": "lessons/agentic-ai/agentic-ai__streaming-agent-events__2026-12-30.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__streaming-agent-events__2026-12-30.svg"
+    },
+    {
       "id": "agentic-ai__structured-outputs__2026-12-25",
       "concept_id": "structured-outputs",
       "track": "agentic-ai",
@@ -3380,6 +3390,16 @@
       "diagram_path": "diagrams/ai-models/ai-models__positional-encodings-rope-alibi__2026-12-26.svg"
     },
     {
+      "id": "ai-models__pretraining-causal-lm-objective__2026-12-30",
+      "concept_id": "pretraining-causal-lm-objective",
+      "track": "ai-models",
+      "type": "concept",
+      "title": "Causal Language Modeling and Autoregressive Next-Token Generation",
+      "published_on": "2026-12-30",
+      "path": "lessons/ai-models/ai-models__pretraining-causal-lm-objective__2026-12-30.json",
+      "diagram_path": "diagrams/ai-models/ai-models__pretraining-causal-lm-objective__2026-12-30.svg"
+    },
+    {
       "id": "ai-models__self-attention-mechanism__2026-12-26",
       "concept_id": "self-attention-mechanism",
       "track": "ai-models",
@@ -3388,6 +3408,16 @@
       "published_on": "2026-12-26",
       "path": "lessons/ai-models/ai-models__self-attention-mechanism__2026-12-26.json",
       "diagram_path": "diagrams/ai-models/ai-models__self-attention-mechanism__2026-12-26.svg"
+    },
+    {
+      "id": "azure-aws-data-ai__ai-gateway-apim-vs-bedrock-gateway__2026-12-30",
+      "concept_id": "ai-gateway-apim-vs-bedrock-gateway",
+      "track": "azure-aws-data-ai",
+      "type": "concept",
+      "title": "AI Gateway Capabilities in Azure API Management",
+      "published_on": "2026-12-30",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__ai-gateway-apim-vs-bedrock-gateway__2026-12-30.json",
+      "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__ai-gateway-apim-vs-bedrock-gateway__2026-12-30.svg"
     },
     {
       "id": "azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26",
@@ -3478,6 +3508,16 @@
       "published_on": "2026-12-29",
       "path": "lessons/genai/genai__news-46068__2026-12-29.json",
       "diagram_path": "diagrams/genai/genai__news-46068__2026-12-29.svg"
+    },
+    {
+      "id": "genai__temperature-top-k-top-p__2026-12-30",
+      "concept_id": "temperature-top-k-top-p",
+      "track": "genai",
+      "type": "concept",
+      "title": "Text Generation with Gemini API in Google AI Studio",
+      "published_on": "2026-12-30",
+      "path": "lessons/genai/genai__temperature-top-k-top-p__2026-12-30.json",
+      "diagram_path": "diagrams/genai/genai__temperature-top-k-top-p__2026-12-30.svg"
     },
     {
       "id": "genai__tokenization-and-bpe__2026-12-26",

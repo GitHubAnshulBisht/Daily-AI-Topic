@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "agentic-ai",
-  "generated_at": "2026-12-29T03:11:26.546488+00:00",
-  "count": 18,
+  "generated_at": "2026-12-30T01:30:17.294379+00:00",
+  "count": 19,
   "lessons": [
     {
       "id": "agentic-ai__dry-run-and-confirmation-gates__2026-12-26",
@@ -120,6 +120,15 @@
       "title": "Controlling Autonomous Agent Loops with Stop Conditions and Step Budgets",
       "published_on": "2026-12-25",
       "path": "lessons/agentic-ai/agentic-ai__stop-conditions-and-budgets__2026-12-25.json"
+    },
+    {
+      "id": "agentic-ai__streaming-agent-events__2026-12-30",
+      "concept_id": "streaming-agent-events",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Streaming Agent Events and Intermediate Steps",
+      "published_on": "2026-12-30",
+      "path": "lessons/agentic-ai/agentic-ai__streaming-agent-events__2026-12-30.json"
     },
     {
       "id": "agentic-ai__structured-outputs__2026-12-25",
