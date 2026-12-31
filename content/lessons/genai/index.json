@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "genai",
-  "generated_at": "2026-12-30T01:29:07.946170+00:00",
-  "count": 5,
+  "generated_at": "2026-12-31T01:24:08.277180+00:00",
+  "count": 6,
   "lessons": [
     {
       "id": "genai__autoregressive-next-token-prediction__2026-12-28",
@@ -30,6 +30,15 @@
       "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D World Generation and Animation",
       "published_on": "2026-12-29",
       "path": "lessons/genai/genai__news-46068__2026-12-29.json"
+    },
+    {
+      "id": "genai__stop-sequences-and-max-tokens__2026-12-31",
+      "concept_id": "stop-sequences-and-max-tokens",
+      "track": "genai",
+      "type": "concept",
+      "title": "Text Generation with the Gemini API",
+      "published_on": "2026-12-31",
+      "path": "lessons/genai/genai__stop-sequences-and-max-tokens__2026-12-31.json"
     },
     {
       "id": "genai__temperature-top-k-top-p__2026-12-30",

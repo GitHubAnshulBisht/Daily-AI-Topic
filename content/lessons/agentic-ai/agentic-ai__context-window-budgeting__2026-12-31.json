@@ -1,0 +1,126 @@
+{
+  "id": "agentic-ai__context-window-budgeting__2026-12-31",
+  "concept_id": "context-window-budgeting",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Context Window Budgeting for AI Agents",
+  "what": "Context engineering is the practice of curating and maintaining an optimal set of tokens during LLM inference. In agentic workflows, an agent runs in an autonomous loop across multiple turns, generating instructions, tool definitions, tool outputs, external data, and message history. Rather than simply optimizing the phrasing of a prompt, context engineering treats the context window as a finite workspace that must be cyclically curated and budgeted.\n\nEvery token passed to a large language model consumes a portion of its finite attention budget. As context grows, models experience 'context rot'—a phenomenon where an LLM's ability to accurately recall and reason over information degrades as total token volume increases. Transformer architectures compute pairwise relationships across all tokens ($n^2$ relationships for $n$ tokens), causing attention to stretch thin over long sequences.\n\nContext window budgeting means finding the smallest possible set of high-signal tokens that maximize the likelihood of achieving the desired outcome. This involves structuring system prompts at the right altitude, maintaining minimal viable tool definitions, retrieving context dynamically, and pruning or compacting message histories before attention degrades.",
+  "why": "Unchecked context growth degrades agent steerability, accuracy, and task completion. When building agents for long-horizon tasks—such as multi-hour codebase migrations or continuous data investigations—simply waiting for larger context windows does not eliminate context pollution or information relevance degradation.\n\nBudgeting context ensures agents do not waste their limited attention on redundant tool payloads, exhaustive datasets, or edge-case-stuffed prompts. By enforcing token efficiency across system prompts, tool interfaces, and historical messages, engineers protect the model's ability to maintain long-range reasoning, avoid confusion, and operate reliably across extended action loops.",
+  "example": "Instead of executing full table dumps that flood the context window, an agent uses targeted queries and lightweight CLI utilities (like head or tail) to inspect subsets just-in-time, followed by tool result clearing to reclaim tokens:\n\n```python\n# Pattern: Just-In-Time inspection + tool result clearing\n\ndef run_agent_query(db_conn, table_name: str, sample_rows: int = 5):\n    # Return targeted metadata and samples rather than full datasets\n    query = f\"SELECT * FROM {table_name} LIMIT {sample_rows}\"\n    sample_data = db_conn.execute(query).fetchall()\n    return {\"table\": table_name, \"sample\": sample_data}\n\n# Context message history management during multi-turn agent loop\ndef prune_history_budget(messages: list[dict], max_tool_retention: int = 2) -> list[dict]:\n    \"\"\"Clears older, redundant raw tool results to preserve attention budget.\"\"\"\n    tool_count = 0\n    pruned = []\n    for msg in reversed(messages):\n        if msg.get(\"role\") == \"tool\":\n            tool_count += 1\n            if tool_count > max_tool_retention:\n                # Clear raw tool output while retaining tool invocation record\n                pruned.append({\"role\": \"tool\", \"content\": \"[cleared: tool result pruned]\"})\n                continue\n        pruned.append(msg)\n    return list(reversed(pruned))\n```",
+  "when_not_to_use": "Do not employ dynamic runtime search, autonomous exploration, or complex compaction mechanics when a simpler approach suffices. For workflows with static, less dynamic content (such as fixed legal or financial document checks), pre-computing embedding retrievals up front is faster and avoids the runtime latency of multi-step exploratory tool calls. If a discrete, one-shot prompt or basic prompt engineering solves the problem, 'do the simplest thing that works' and avoid over-engineering agentic context loops.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; applies conceptually when orchestrating agent loops via Azure OpenAI Service or Azure AI Foundry, persisting structured notes in Azure Blob Storage or Cosmos DB, and monitoring token limits during tool use.",
+    "aws": "Not cloud-specific; applies conceptually when managing conversational state with Amazon Bedrock Converse or SageMaker agent runtimes, storing external scratchpad notes in Amazon S3 or DynamoDB, and pruning tool message blocks."
+  },
+  "deeper": "Context degradation stems from core LLM architectural constraints: pairwise token attention scales quadratically ($n^2$), and models are primarily trained on distributions with shorter sequences, giving them fewer specialized parameters for full-context dependencies. Position encoding interpolation allows models to handle longer contexts, but with a performance gradient where precision for information retrieval and long-range reasoning declines.\n\nTo counter this in long-horizon tasks, three primary techniques are used:\n1. Compaction: When conversation history approaches context limits, summarize contents to reinitiate a fresh context window. A safe, high-leverage compaction lever is 'tool result clearing,' stripping raw historical tool outputs that are no longer needed.\n2. Structured note-taking (agentic memory): The agent regularly writes progress notes, to-do lists, or maps persisted outside the context window (such as a NOTES.md file), reading them back into context after resets to preserve state across hours of operation.\n3. Progressive disclosure via lightweight references: Instead of bulk pre-loading, agents hold lightweight identifiers (file paths, URIs, query handles) and use tools to inspect only what is strictly necessary on demand.",
+  "diagram": {
+    "title": "Agent Context Budgeting and Maintenance Loop",
+    "layout": "cycle",
+    "nodes": [
+      {
+        "id": "step_turn",
+        "label": "Agent Inference Turn",
+        "sublabel": "Model consumes context",
+        "role": "start"
+      },
+      {
+        "id": "step_eval",
+        "label": "Attention Budget Check",
+        "sublabel": "Monitor token accumulation",
+        "role": "decision"
+      },
+      {
+        "id": "step_prune",
+        "label": "Context Compaction",
+        "sublabel": "Clear tool outputs / summarize",
+        "role": "process"
+      },
+      {
+        "id": "step_notes",
+        "label": "External Structured Notes",
+        "sublabel": "Persist state outside window",
+        "role": "store"
+      },
+      {
+        "id": "step_jit",
+        "label": "Just-In-Time Tool Fetch",
+        "sublabel": "Progressive disclosure",
+        "role": "process"
+      }
+    ],
+    "edges": [
+      {
+        "from": "step_turn",
+        "to": "step_eval",
+        "label": "turn tokens"
+      },
+      {
+        "from": "step_eval",
+        "to": "step_prune",
+        "label": "nearing limit"
+      },
+      {
+        "from": "step_prune",
+        "to": "step_notes",
+        "label": "write state"
+      },
+      {
+        "from": "step_notes",
+        "to": "step_turn",
+        "label": "reseed memory"
+      },
+      {
+        "from": "step_eval",
+        "to": "step_jit",
+        "label": "within budget"
+      },
+      {
+        "from": "step_jit",
+        "to": "step_turn",
+        "label": "lightweight payload"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What is 'context rot' in large language models?",
+      "options": [
+        "A hardware malfunction in transformer memory caches during batch decoding.",
+        "The decrease in an LLM's ability to accurately recall information as token count in the context window increases.",
+        "The permanent corruption of base weights caused by processing low-quality tool outputs.",
+        "A tokenization error that occurs exclusively during one-shot classification tasks."
+      ],
+      "answer_index": 1,
+      "explanation": "Studies show that as the number of tokens in the context window increases, the model's ability to accurately recall information decreases—a phenomenon termed context rot."
+    },
+    {
+      "question": "Why does attention focus get stretched thin as context length increases in transformer-based LLMs?",
+      "options": [
+        "Transformers create n² pairwise relationships for n tokens across the context.",
+        "Transformers dynamically delete positional encodings once context exceeds 4,000 tokens.",
+        "System prompts are forcibly re-ingested on every attention head calculation.",
+        "Embedding retrieval systems overwrite the attention heads during inference."
+      ],
+      "answer_index": 0,
+      "explanation": "Because transformer architecture enables every token to attend to every other token, it results in n² pairwise relationships for n tokens, stretching attention thin as context expands."
+    },
+    {
+      "question": "Which compaction strategy is highlighted as one of the safest and lightest-touch mechanisms for saving context?",
+      "options": [
+        "Deleting the agent's base system prompt instructions between turns.",
+        "Truncating all canonical examples from the initial instruction block.",
+        "Clearing historical raw tool calls and tool results deep in the message history.",
+        "Restricting the agent to pre-computed static embeddings exclusively."
+      ],
+      "answer_index": 2,
+      "explanation": "One of the safest, lightest-touch forms of compaction is clearing redundant tool calls and results once they have already served their purpose deep in the message history."
+    }
+  ],
+  "source_urls": [
+    "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  ],
+  "published_on": "2026-12-31",
+  "version": "1.1",
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__context-window-budgeting__2026-12-31.svg"
+}

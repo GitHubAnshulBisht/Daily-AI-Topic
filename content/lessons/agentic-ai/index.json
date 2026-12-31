@@ -1,9 +1,18 @@
 {
   "version": "1.0",
   "track": "agentic-ai",
-  "generated_at": "2026-12-30T01:30:17.294379+00:00",
-  "count": 19,
+  "generated_at": "2026-12-31T01:29:50.941997+00:00",
+  "count": 20,
   "lessons": [
+    {
+      "id": "agentic-ai__context-window-budgeting__2026-12-31",
+      "concept_id": "context-window-budgeting",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Context Window Budgeting for AI Agents",
+      "published_on": "2026-12-31",
+      "path": "lessons/agentic-ai/agentic-ai__context-window-budgeting__2026-12-31.json"
+    },
     {
       "id": "agentic-ai__dry-run-and-confirmation-gates__2026-12-26",
       "concept_id": "dry-run-and-confirmation-gates",

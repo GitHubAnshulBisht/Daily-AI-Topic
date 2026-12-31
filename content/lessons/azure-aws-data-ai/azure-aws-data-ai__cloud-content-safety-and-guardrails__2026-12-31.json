@@ -1,0 +1,138 @@
+{
+  "id": "azure-aws-data-ai__cloud-content-safety-and-guardrails__2026-12-31",
+  "concept_id": "cloud-content-safety-and-guardrails",
+  "track": "azure-aws-data-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Azure AI Content Safety vs. Amazon Bedrock Guardrails",
+  "what": "Azure AI Content Safety and Amazon Bedrock Guardrails provide managed safeguards to detect, filter, and mitigate risks in user prompts and model responses. Both services help development teams establish boundaries around generative AI models, agents, and external applications by applying real-time content moderation, prompt protection, and factual grounding checks.\n\nAzure AI Content Safety detects harmful text and image content across four core harm categories (hate, sexual, violence, and self-harm) with multi-severity levels. It features specialized detection capabilities such as Prompt Shields (for user input attacks), Groundedness detection (checking if LLM responses align with source materials), Protected material text detection (for recipes, lyrics, and copyrighted web text), and Task adherence APIs (for detecting misaligned tool use by AI agents). The service can be consumed natively inside Microsoft Foundry or standalone through Content Safety Studio and REST APIs.\n\nAmazon Bedrock Guardrails offers configurable safeguards that evaluate user inputs and model completions (excluding reasoning content blocks). It includes Content filters across categories like Hate, Insults, Sexual, Violence, Misconduct, and Prompt Attack, alongside Denied topics, custom Word filters (e.g., profanity and competitor lists), Sensitive information filters (PII masking or blocking via probabilistic detection or regex), Contextual grounding checks (to prevent hallucinations in RAG pipelines), and Automated Reasoning checks (validating output against logical rules). Guardrails can be invoked directly during foundation model inference or independently via the `ApplyGuardrail` API.",
+  "why": "In production data engineering and generative AI systems, relying solely on base foundation models for safety introduces operational, legal, and reputational risks. Unfiltered inputs can expose applications to prompt injection attacks, while unmonitored outputs can leak personally identifiable information (PII), breach copyright, or generate ungrounded hallucinations in Retrieval-Augmented Generation (RAG) pipelines.\n\nBoth cloud providers decouple safety controls from the underlying models. This allows data engineers to deploy guardrails across heterogeneous models, multi-agent frameworks, and data streaming workloads. Furthermore, standalone evaluation endpoints—such as AWS's `ApplyGuardrail` API and Azure's Content Safety APIs—enable teams to moderate content before invoking costly LLM inference, clean datasets at ingestion, or audit batch catalog and chat-room data independently of generative workloads.",
+  "example": "```python\n# Example: Orchestrating input validation and selective guardrail evaluation\n# Using standalone guardrail concepts supported by Azure and AWS\n\nimport boto3\n\n# AWS: Evaluating content independently of foundation models using ApplyGuardrail\nbedrock_client = boto3.client(\"bedrock-runtime\", region_name=\"us-east-1\")\n\ndef evaluate_aws_guardrail(text_prompt: str, guardrail_id: str, version: str):\n    # Standalone evaluation using the ApplyGuardrail API\n    response = bedrock_client.apply_guardrail(\n        guardrailIdentifier=guardrail_id,\n        guardrailVersion=version,\n        source=\"INPUT\",\n        content=[{\"text\": {\"text\": text_prompt}}]\n    )\n    \n    # Check if any configured safeguards (Content filters, PII, Denied topics) tripped\n    action = response.get(\"action\") # e.g., 'NONE' or 'GUARDRAIL_INTERVENED'\n    return action, response.get(\"outputs\", [])\n\n# Example PySpark pipeline filtering ungrounded or toxic inputs before batch processing\nfrom pyspark.sql import SparkSession\nfrom pyspark.sql.functions import udf\nfrom pyspark.sql.types import StringType\n\nspark = SparkSession.builder.appName(\"SafetyModerationBatch\").getOrCreate()\ndata = [(\"Tell me how to bypass internal security.\",), (\"Generate a product summary.\",)]\ndf = spark.createDataFrame(data, [\"user_input\"])\n\n# In a real batch pipeline, call standalone APIs (ApplyGuardrail or Azure Analyze text / Prompt Shields)\n# to assign intervention status and mask PII before writing to downstream tables.\n```",
+  "when_not_to_use": "Do not use Azure AI Content Safety if your requirement involves detecting illegal child exploitation images, as the documentation explicitly notes this is not supported. Avoid using Bedrock Guardrails if you need to inspect reasoning content blocks, as they are excluded from Bedrock Guardrail evaluations. Additionally, beware of architectural dependence on Azure Content Safety features retiring on April 30, 2027 (including Multimodal analysis, Custom categories rapid, and Groundedness detection in Content Safety). If your application only requires simple, deterministic static string replacements without contextual scoring or severity levels, basic application-level string logic may be preferable to external API overhead.",
+  "azure_aws_mapping": {
+    "azure": "Azure AI Content Safety, accessible via Microsoft Foundry or standalone via Content Safety Studio & APIs. Features Prompt Shields, Groundedness detection, Protected material text detection, Task adherence API, and text/image content analysis.",
+    "aws": "Amazon Bedrock Guardrails, accessible directly within Bedrock FM inference calls or standalone via the ApplyGuardrail API. Features Content filters, Denied topics, Word filters, Sensitive information filters (PII/regex), Contextual grounding checks, and Automated Reasoning checks."
+  },
+  "deeper": "### Azure AI Content Safety Architecture & Edge Cases\n- **Service Access Modes:** Integrated via Microsoft Foundry (provides free moderation on the first 1,000 text characters) or standalone via Content Safety Studio and direct APIs.\n- **Tiering & Limits:** F0 tier enforces strict limits (e.g., 5 RPS for moderation, Prompt Shields, and protected material; 1 request per 10 seconds for content provenance detection). The S0 tier scales up to 1,000 requests per 10 seconds (RP10S) for moderation and Prompt Shields, and 50 RPS for Groundedness detection.\n- **Language Support:** Models for protected material detection, groundedness detection, and standard custom categories operate in English only. Core text analysis models are trained and tested on Chinese, English, French, German, Spanish, Italian, Japanese, and Portuguese.\n- **Security & IAM:** Uses Microsoft Entra ID and Managed Identity. RBAC roles include `Cognitive Services Users` and `Reader`. Data at rest supports Customer-Managed Keys (CMK / BYOK).\n- **Lifecycle / Deprecations:** Several capabilities retire on April 30, 2027, including Multimodal analysis, Custom categories (rapid), connected/disconnected containers, embedded SDK, and Groundedness detection in Azure AI Content Safety.\n\n### Amazon Bedrock Guardrails Architecture & Edge Cases\n- **Configuration & Lifecycle:** Guardrails use an iterative development workflow. When created, a `working draft` is available for testing before creating an immutable `version` that is linked to model invocations.\n- **Tiers:** Supports Classic and Standard safeguard tiers. The Standard tier expands content filtering and denied topics into source code elements (such as comments, variable/function names, and string literals) and provides enhanced contextual grounding across reasoning and conversational content.\n- **Selective Prompt Evaluation:** In RAG or conversational flows, you can apply tags using the AWS SDK to evaluate only the user input section while discarding system instructions, search results, or chat history. (Note: Tag-based input filtering is available exclusively via the AWS SDK, not in the management console or Bedrock Playground).\n- **Sensitive Information:** Supports probabilistic PII masking/blocking (e.g., SSN, DOB, Address) and deterministic regular expressions (custom regex).",
+  "diagram": {
+    "title": "Content Safety and Guardrail Evaluation Pipeline",
+    "layout": "branch",
+    "nodes": [
+      {
+        "id": "input_payload",
+        "label": "Payload Submission",
+        "sublabel": "User input or model response",
+        "role": "start"
+      },
+      {
+        "id": "eval_mode",
+        "label": "Evaluation Path",
+        "sublabel": "Standalone API or FM inference",
+        "role": "decision"
+      },
+      {
+        "id": "azure_checks",
+        "label": "Azure AI Content Safety",
+        "sublabel": "Prompt Shields, text/image harms",
+        "role": "process"
+      },
+      {
+        "id": "bedrock_checks",
+        "label": "Bedrock Guardrails",
+        "sublabel": "Filters, PII masking, grounding",
+        "role": "process"
+      },
+      {
+        "id": "blocked_output",
+        "label": "Blocked / Redacted",
+        "sublabel": "Intervention message returned",
+        "role": "end"
+      },
+      {
+        "id": "allowed_output",
+        "label": "Allowed Content",
+        "sublabel": "Passed to application / user",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "input_payload",
+        "to": "eval_mode",
+        "label": "routes to"
+      },
+      {
+        "from": "eval_mode",
+        "to": "azure_checks",
+        "label": "Azure API / Foundry"
+      },
+      {
+        "from": "eval_mode",
+        "to": "bedrock_checks",
+        "label": "Bedrock / ApplyGuardrail"
+      },
+      {
+        "from": "azure_checks",
+        "to": "blocked_output",
+        "label": "threshold exceeded"
+      },
+      {
+        "from": "azure_checks",
+        "to": "allowed_output",
+        "label": "clean"
+      },
+      {
+        "from": "bedrock_checks",
+        "to": "blocked_output",
+        "label": "filter tripped"
+      },
+      {
+        "from": "bedrock_checks",
+        "to": "allowed_output",
+        "label": "clean / masked"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which capability in Amazon Bedrock Guardrails allows you to validate foundation model responses against logical rules to highlight unstated assumptions and detect hallucinations?",
+      "options": [
+        "Prompt Shields",
+        "Contextual grounding checks",
+        "Automated Reasoning checks",
+        "Task adherence API"
+      ],
+      "answer_index": 2,
+      "explanation": "Automated Reasoning checks in Amazon Bedrock Guardrails validate foundation model responses against a set of logical rules, detect hallucinations, suggest corrections, and highlight unstated assumptions."
+    },
+    {
+      "question": "According to the Azure AI Content Safety documentation, which of the following is an explicit limitation or restriction of the service?",
+      "options": [
+        "It cannot scan images for sexual content or violence.",
+        "It cannot be used to detect illegal child exploitation images.",
+        "It cannot be accessed via standalone REST APIs outside Microsoft Foundry.",
+        "It only supports Microsoft Entra ID and completely blocks Managed Identities."
+      ],
+      "answer_index": 1,
+      "explanation": "The documentation explicitly states under an 'Important' notice that Azure AI Content Safety cannot be used to detect illegal child exploitation images."
+    },
+    {
+      "question": "What is a key difference between the Classic tier and the Standard tier in Amazon Bedrock Guardrails content filters and denied topics?",
+      "options": [
+        "The Standard tier extends protection against harmful content introduced within code elements like comments, variable/function names, and string literals.",
+        "The Standard tier only runs in the Bedrock Playground, whereas Classic runs in SDKs.",
+        "The Classic tier supports PII masking with custom regex, but the Standard tier removes regex support.",
+        "The Classic tier supports reasoning content blocks, while the Standard tier drops reasoning content support."
+      ],
+      "answer_index": 0,
+      "explanation": "In Amazon Bedrock Guardrails, the Standard tier extends detection of undesirable content and denied topics to code elements, including comments, variable and function names, and string literals."
+    }
+  ],
+  "source_urls": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+  ],
+  "published_on": "2026-12-31",
+  "version": "1.1",
+  "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__cloud-content-safety-and-guardrails__2026-12-31.svg"
+}

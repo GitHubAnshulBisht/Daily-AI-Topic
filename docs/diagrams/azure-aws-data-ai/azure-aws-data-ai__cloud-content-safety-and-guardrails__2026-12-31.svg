@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 543" width="760" height="543" role="img" aria-label="Content Safety and Guardrail Evaluation Pipeline">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-loop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="541" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  <text x="380.0" y="34" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Content Safety and Guardrail Evaluation Pipeline</text>
+  <line x1="28" y1="48" x2="732" y2="48" stroke="#F1F5F9" stroke-width="1.5" />
+  <path d="M 380.0 131.0 L 380.0 157.0 L 147.3 157.0 L 147.3 183.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="106.0" y="146.0" width="82.6" height="21" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" /><text x="147.3" y="161.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">routes to</text>
+  <path d="M 380.0 131.0 L 380.0 157.0 L 380.0 157.0 L 380.0 183.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 380.0 131.0 L 380.0 157.0 L 612.7 157.0 L 612.7 183.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 380.0 131.0 L 380.0 220.0 L 380.0 220.0 L 380.0 309.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 147.3 287.0 L 147.3 365.5 L 380.0 365.5 L 380.0 444.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 380.0 287.0 L 380.0 365.5 L 380.0 365.5 L 380.0 444.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 612.7 287.0 L 612.7 365.5 L 380.0 365.5 L 380.0 444.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 380.0 392.0 L 380.0 418.0 L 380.0 418.0 L 380.0 444.0" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="170.0" y="66.0" width="420.0" height="65.0" rx="22" fill="#EEF2FF" stroke="#6366F1" stroke-width="2" />
+  <text x="380.0" y="94.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#312E81">Payload Submission</text>
+  <text x="380.0" y="117.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">User input or model response</text>
+  <rect x="40.0" y="185.0" width="214.7" height="102.0" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+  <rect x="41.0" y="186.0" width="6" height="100.0" rx="3" fill="#D97706" />
+  <text x="147.3" y="223.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#78350F">Evaluation Path</text>
+  <text x="147.3" y="246.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Standalone API or FM</text>
+  <text x="147.3" y="262.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">inference</text>
+  <rect x="272.7" y="185.0" width="214.7" height="102.0" rx="12" fill="#F8FAFC" stroke="#3B82F6" stroke-width="2" />
+  <text x="380.0" y="213.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">Azure AI Content</text>
+  <text x="380.0" y="234.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">Safety</text>
+  <text x="380.0" y="257.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Prompt Shields,</text>
+  <text x="380.0" y="273.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">text/image harms</text>
+  <rect x="505.3" y="185.0" width="214.7" height="102.0" rx="12" fill="#F8FAFC" stroke="#3B82F6" stroke-width="2" />
+  <text x="612.7" y="223.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">Bedrock Guardrails</text>
+  <text x="612.7" y="246.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Filters, PII masking,</text>
+  <text x="612.7" y="262.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">grounding</text>
+  <rect x="272.7" y="311.0" width="214.7" height="81.0" rx="22" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+  <text x="380.0" y="339.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#134E4A">Blocked / Redacted</text>
+  <text x="380.0" y="362.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Intervention message</text>
+  <text x="380.0" y="378.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">returned</text>
+  <rect x="170.0" y="446.0" width="420.0" height="65.0" rx="22" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+  <text x="380.0" y="474.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#134E4A">Allowed Content</text>
+  <text x="380.0" y="497.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Passed to application / user</text>
+</svg>

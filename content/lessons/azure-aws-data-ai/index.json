@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "azure-aws-data-ai",
-  "generated_at": "2026-12-30T01:36:47.375595+00:00",
-  "count": 7,
+  "generated_at": "2026-12-31T01:38:12.274522+00:00",
+  "count": 8,
   "lessons": [
     {
       "id": "azure-aws-data-ai__ai-gateway-apim-vs-bedrock-gateway__2026-12-30",
@@ -21,6 +21,15 @@
       "title": "Azure AI Foundry vs. Amazon Bedrock Architecture",
       "published_on": "2026-12-26",
       "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26.json"
+    },
+    {
+      "id": "azure-aws-data-ai__cloud-content-safety-and-guardrails__2026-12-31",
+      "concept_id": "cloud-content-safety-and-guardrails",
+      "track": "azure-aws-data-ai",
+      "type": "concept",
+      "title": "Azure AI Content Safety vs. Amazon Bedrock Guardrails",
+      "published_on": "2026-12-31",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__cloud-content-safety-and-guardrails__2026-12-31.json"
     },
     {
       "id": "azure-aws-data-ai__cross-region-inference-and-spillover__2026-12-28",

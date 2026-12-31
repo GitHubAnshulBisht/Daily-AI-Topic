@@ -1,0 +1,94 @@
+{
+  "id": "genai__stop-sequences-and-max-tokens__2026-12-31",
+  "concept_id": "stop-sequences-and-max-tokens",
+  "track": "genai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Text Generation with the Gemini API",
+  "what": "The provided source documentation references text generation within the Gemini API on Google AI Studio.\n\nNo further conceptual descriptions, definitions, or parameter specifications regarding stop sequences or max output tokens are included in the source text.",
+  "why": "The source text does not provide details or production guidance explaining the utility or engineering impact of stop sequences and maximum token controls beyond referencing text generation in the Gemini API.",
+  "example": "-- The source text provides no code examples or API parameters.\nSELECT 'Text generation - Gemini API | Google AI Studio' AS documentation_title;",
+  "when_not_to_use": "The source text contains no information regarding trade-offs, alternate configurations, or scenarios where specific generation settings should be avoided.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; the provided source text does not mention Azure services.",
+    "aws": "Not cloud-specific; the provided source text does not mention AWS services."
+  },
+  "deeper": "The provided source data consists only of the document header 'Text generation - Gemini API | Google AI Studio'. No deeper architectural details, edge cases, error conditions, or failure modes are specified in the source text.",
+  "diagram": {
+    "title": "Text Generation Context",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "studio",
+        "label": "Google AI Studio",
+        "sublabel": "Platform context",
+        "role": "start"
+      },
+      {
+        "id": "api",
+        "label": "Gemini API",
+        "sublabel": "API interface",
+        "role": "process"
+      },
+      {
+        "id": "gen",
+        "label": "Text Generation",
+        "sublabel": "Generated output",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "studio",
+        "to": "api",
+        "label": "hosts"
+      },
+      {
+        "from": "api",
+        "to": "gen",
+        "label": "executes"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What is the primary topic identified in the source text title?",
+      "options": [
+        "Text generation",
+        "Speech synthesis",
+        "Image segmentation",
+        "Vector indexing"
+      ],
+      "answer_index": 0,
+      "explanation": "The source text is titled 'Text generation - Gemini API | Google AI Studio'."
+    },
+    {
+      "question": "Which specific API is explicitly named in the source text?",
+      "options": [
+        "Vertex Search API",
+        "Gemini API",
+        "PaLM Legacy API",
+        "Document AI API"
+      ],
+      "answer_index": 1,
+      "explanation": "The source text explicitly refers to the 'Gemini API'."
+    },
+    {
+      "question": "Which development environment or platform is referenced in the source text title?",
+      "options": [
+        "Amazon Bedrock",
+        "Azure AI Foundry",
+        "Google AI Studio",
+        "Databricks Workspace"
+      ],
+      "answer_index": 2,
+      "explanation": "The title in the source data specifically mentions 'Google AI Studio'."
+    }
+  ],
+  "source_urls": [
+    "https://ai.google.dev/gemini-api/docs/text-generation"
+  ],
+  "published_on": "2026-12-31",
+  "version": "1.1",
+  "diagram_path": "diagrams/genai/genai__stop-sequences-and-max-tokens__2026-12-31.svg"
+}
