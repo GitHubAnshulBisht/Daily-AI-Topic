@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "ai-models",
-  "generated_at": "2026-12-31T01:33:54.576864+00:00",
-  "count": 6,
+  "generated_at": "2027-01-01T01:49:51.268746+00:00",
+  "count": 7,
   "lessons": [
     {
       "id": "ai-models__encoder-decoder-vs-decoder-only__2026-12-28",
@@ -21,6 +21,15 @@
       "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D Animation and Simulation",
       "published_on": "2026-12-29",
       "path": "lessons/ai-models/ai-models__news-46068__2026-12-29.json"
+    },
+    {
+      "id": "ai-models__news-5431__2027-01-01",
+      "concept_id": "news-5431",
+      "track": "ai-models",
+      "type": "news",
+      "title": "Code-Driven 3D World Generation with GPT-Ada",
+      "published_on": "2027-01-01",
+      "path": "lessons/ai-models/ai-models__news-5431__2027-01-01.json"
     },
     {
       "id": "ai-models__normalization-layernorm-rmsnorm__2026-12-31",

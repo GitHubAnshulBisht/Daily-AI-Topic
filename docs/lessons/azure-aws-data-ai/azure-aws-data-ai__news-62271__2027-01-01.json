@@ -1,0 +1,127 @@
+{
+  "id": "azure-aws-data-ai__news-62271__2027-01-01",
+  "concept_id": "news-62271",
+  "track": "azure-aws-data-ai",
+  "type": "news",
+  "updates_lesson_id": null,
+  "title": "Reduce Block Storage Costs with Amazon EBS Adaptive Volumes and AWS Transform",
+  "what": "Amazon EBS Adaptive Volumes (gp3a and io2a) are SSD-backed block storage volumes that bill storage on the actual data stored rather than the full provisioned volume size. They match the performance and durability characteristics of standard gp3 and io2 volumes, allowing enterprises migrating on-premises workloads to retain original disk sizes without paying for unused empty capacity.\n\nWhile standard gp3 volumes bundle baseline performance (3,000 IOPS and 125 MBps) into their provisioned storage rate, gp3a decouples storage from performance. gp3a bills performance independently (starting at a minimum of 1,000 IOPS and 125 MBps) and uses tiered storage pricing: $0.08 per GiB-month for the first 500 GiB of used capacity per volume, and $0.06 per GiB-month for used capacity above 500 GiB. Similarly, io2a mirrors io2 IOPS pricing while billing used capacity on a tier of $0.125 per GiB-month up to 500 GiB and $0.09 per GiB-month thereafter.\n\nAWS Transform integrates automated storage assessments to evaluate inventory and performance metrics (from tools like NetApp DII, RVTools, Migration Evaluator, or Cloudamize). The assessment identifies zombie volumes, isolates sequential HDD workloads, and prices qualifying SSD volumes on both provisioned capacity (gp3/io2) and used capacity (gp3a/io2a) to recommend the most cost-effective option before executing migrations via AWS Transform MGN.",
+  "why": "On-premises enterprise arrays are typically sized upfront for peak multi-year lifecycle demands, leaving large amounts of storage capacity idle. Standard cloud block storage volumes (like gp3 or io2) bill on provisioned capacity, making unadjusted migrations expensive across large server fleets.\n\nEBS Adaptive Volumes eliminate the operational burden of right-sizing volume disks before cloud migration. By charging only for used data, gp3a and io2a allow teams to maintain provisioned headroom for future growth without paying for it in advance.\n\nAdditionally, gp3a and io2a support operating system TRIM commands by default. Unlike gp3 and io2—where TRIM only decreases snapshot sizes—TRIM on adaptive volumes directly reduces the active storage billing footprint whenever the OS deallocates deleted files.",
+  "example": "The AWS Transform evaluation logic compares monthly costs between gp3 and gp3a based on provisioned capacity, used capacity, and required IOPS/throughput to recommend the optimal volume type automatically.",
+  "when_not_to_use": "Do not choose gp3a for small, right-sized volumes holding under 1.5 TiB of data where unused capacity is less than ~250 GiB (or ~125 GiB if the workload only requires 1,000 IOPS), as gp3's bundled performance baseline makes it cheaper. Avoid adaptive volumes for inactive 'zombie' disks (which should route to Cold HDD sc1) or large, sequential throughput workloads (which route to sc1 or st1). Furthermore, gp3a/io2a provide no storage reclamation benefit for workloads where databases preallocate large data files and do not release deleted space via OS TRIM.",
+  "azure_aws_mapping": {
+    "azure": "Not mentioned in the source data.",
+    "aws": "Amazon EBS (gp3, gp3a, io2, io2a, st1, sc1), AWS Transform (Storage Assessment, AWS Transform discovery tool, AWS Transform MGN)."
+  },
+  "deeper": "The AWS Transform Storage Assessment evaluates three workload signals per volume: capacity (provisioned vs. used), performance (peak/average IOPS, throughput, latency, average IO size), and activity (presence of any IO). Inactive volumes with no measured activity are classified as zombies and routed to Cold HDD (sc1, subject to its 125 GiB minimum size) to preserve data at minimal cost while awaiting deletion review.\n\nFor transactional and SSD-bound volumes, the assessment offers two analysis views: 'Cost Optimized' (chooses the cheapest type meeting capacity/performance) and 'Performance Optimized' (places volumes with sub-millisecond average latency onto io2 or io2a). For migrations, AWS Transform MGN directly targets the recommended types and automatically initiates a background TRIM operation upon test or cutover launch to reset the billing meter to the real filesystem footprint immediately.",
+  "diagram": {
+    "title": "AWS Transform EBS Recommendation and Migration Flow",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "collect_data",
+        "label": "Collect Discovery Data",
+        "sublabel": "Capacity, IOPS, IO Activity",
+        "role": "start"
+      },
+      {
+        "id": "check_activity",
+        "label": "Evaluate IO Activity",
+        "sublabel": "Detect Zombie Disks",
+        "role": "decision"
+      },
+      {
+        "id": "route_sc1",
+        "label": "Route to sc1 HDD",
+        "sublabel": "Lowest-cost Cold Storage",
+        "role": "store"
+      },
+      {
+        "id": "eval_ssd",
+        "label": "Compare SSD Pricing",
+        "sublabel": "gp3 vs gp3a / io2 vs io2a",
+        "role": "decision"
+      },
+      {
+        "id": "migrate_mgn",
+        "label": "Migrate with MGN",
+        "sublabel": "Direct launch target",
+        "role": "process"
+      },
+      {
+        "id": "auto_trim",
+        "label": "Execute Background TRIM",
+        "sublabel": "Billing drops to used data",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "collect_data",
+        "to": "check_activity",
+        "label": "Analyze signals"
+      },
+      {
+        "from": "check_activity",
+        "to": "route_sc1",
+        "label": "No IO activity"
+      },
+      {
+        "from": "check_activity",
+        "to": "eval_ssd",
+        "label": "Active transactional"
+      },
+      {
+        "from": "eval_ssd",
+        "to": "migrate_mgn",
+        "label": "Pick lower cost"
+      },
+      {
+        "from": "migrate_mgn",
+        "to": "auto_trim",
+        "label": "Post-cutover launch"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "How does EBS gp3a bill for storage compared to standard gp3?",
+      "options": [
+        "gp3a bills on the total provisioned capacity with a discounted base rate.",
+        "gp3a bills on used data capacity using tiered pricing, and bills performance separately.",
+        "gp3a bills on provisioned capacity, but provides free snapshots via automatic TRIM.",
+        "gp3a includes 3,000 IOPS and 125 MBps in the base storage rate while billing provisioned size."
+      ],
+      "answer_index": 1,
+      "explanation": "gp3a bills storage only on used data using tiered pricing ($0.08/GiB for the first 500 GiB, $0.06/GiB above 500 GiB) and unbundles performance, billing IOPS and throughput separately."
+    },
+    {
+      "question": "Under what condition is gp3a recommended over gp3 even if the volume is 100% fully utilized?",
+      "options": [
+        "When the volume requires sub-millisecond average latency.",
+        "When the volume requires less than 1,000 IOPS.",
+        "When the volume holds more than approximately 1.5 TiB of data.",
+        "When the volume runs sequential batch workloads."
+      ],
+      "answer_index": 2,
+      "explanation": "Because gp3a offers a lower second-tier rate ($0.06/GiB-month) for used data exceeding 500 GiB, the storage savings outweigh the standalone performance cost on volumes holding more than ~1.5 TiB, even with zero unused capacity."
+    },
+    {
+      "question": "What effect does the TRIM command have on gp3a and io2a volumes compared to gp3 and io2?",
+      "options": [
+        "It directly reduces the monthly storage billing footprint on gp3a/io2a, whereas on gp3/io2 it only reduces snapshot sizes.",
+        "It reduces IOPS provisioning charges on gp3a/io2a but has no effect on gp3/io2.",
+        "It converts unallocated space into Cold HDD (sc1) storage tiers.",
+        "It automatically defragments preallocated database files to release table-level whitespace."
+      ],
+      "answer_index": 0,
+      "explanation": "On gp3 and io2, monthly volume charges are fixed to provisioned size, so TRIM only shrinks snapshot footprints. On gp3a and io2a, TRIM deallocates blocks from the used capacity metric, directly lowering the monthly storage bill."
+    }
+  ],
+  "source_urls": [
+    "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/"
+  ],
+  "published_on": "2027-01-01",
+  "version": "1.1",
+  "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__news-62271__2027-01-01.svg"
+}

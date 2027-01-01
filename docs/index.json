@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "generated_at": "2026-12-31T01:38:12.417498+00:00",
+  "generated_at": "2027-01-01T01:50:29.343484+00:00",
   "tracks": [
     "agentic-ai",
     "ai-models",
@@ -3230,6 +3230,16 @@
       "diagram_path": "diagrams/agentic-ai/agentic-ai__news-46068__2026-12-29.svg"
     },
     {
+      "id": "agentic-ai__news-5431__2027-01-01",
+      "concept_id": "news-5431",
+      "track": "agentic-ai",
+      "type": "news",
+      "title": "Animating Worlds with GPT-Ada and OpenAI Voyager",
+      "published_on": "2027-01-01",
+      "path": "lessons/agentic-ai/agentic-ai__news-5431__2027-01-01.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__news-5431__2027-01-01.svg"
+    },
+    {
       "id": "agentic-ai__orchestrator-workers-pattern__2026-12-26",
       "concept_id": "orchestrator-workers-pattern",
       "track": "agentic-ai",
@@ -3390,6 +3400,16 @@
       "diagram_path": "diagrams/ai-models/ai-models__news-46068__2026-12-29.svg"
     },
     {
+      "id": "ai-models__news-5431__2027-01-01",
+      "concept_id": "news-5431",
+      "track": "ai-models",
+      "type": "news",
+      "title": "Code-Driven 3D World Generation with GPT-Ada",
+      "published_on": "2027-01-01",
+      "path": "lessons/ai-models/ai-models__news-5431__2027-01-01.json",
+      "diagram_path": "diagrams/ai-models/ai-models__news-5431__2027-01-01.svg"
+    },
+    {
       "id": "ai-models__normalization-layernorm-rmsnorm__2026-12-31",
       "concept_id": "normalization-layernorm-rmsnorm",
       "track": "ai-models",
@@ -3490,6 +3510,16 @@
       "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__news-51372__2026-12-29.svg"
     },
     {
+      "id": "azure-aws-data-ai__news-62271__2027-01-01",
+      "concept_id": "news-62271",
+      "track": "azure-aws-data-ai",
+      "type": "news",
+      "title": "Reduce Block Storage Costs with Amazon EBS Adaptive Volumes and AWS Transform",
+      "published_on": "2027-01-01",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__news-62271__2027-01-01.json",
+      "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__news-62271__2027-01-01.svg"
+    },
+    {
       "id": "azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26",
       "concept_id": "private-networking-privatelink-for-ai",
       "track": "azure-aws-data-ai",
@@ -3538,6 +3568,16 @@
       "published_on": "2026-12-29",
       "path": "lessons/genai/genai__news-46068__2026-12-29.json",
       "diagram_path": "diagrams/genai/genai__news-46068__2026-12-29.svg"
+    },
+    {
+      "id": "genai__news-5431__2027-01-01",
+      "concept_id": "news-5431",
+      "track": "genai",
+      "type": "news",
+      "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D Animation and World Simulation",
+      "published_on": "2027-01-01",
+      "path": "lessons/genai/genai__news-5431__2027-01-01.json",
+      "diagram_path": "diagrams/genai/genai__news-5431__2027-01-01.svg"
     },
     {
       "id": "genai__stop-sequences-and-max-tokens__2026-12-31",

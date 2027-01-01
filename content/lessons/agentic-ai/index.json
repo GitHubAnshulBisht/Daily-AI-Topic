@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "agentic-ai",
-  "generated_at": "2026-12-31T01:29:50.941997+00:00",
-  "count": 20,
+  "generated_at": "2027-01-01T01:49:19.237976+00:00",
+  "count": 21,
   "lessons": [
     {
       "id": "agentic-ai__context-window-budgeting__2026-12-31",
@@ -57,6 +57,15 @@
       "title": "OpenAI Voyager and GPT-Ada: Code-Driven 3D World Generation and Animation",
       "published_on": "2026-12-29",
       "path": "lessons/agentic-ai/agentic-ai__news-46068__2026-12-29.json"
+    },
+    {
+      "id": "agentic-ai__news-5431__2027-01-01",
+      "concept_id": "news-5431",
+      "track": "agentic-ai",
+      "type": "news",
+      "title": "Animating Worlds with GPT-Ada and OpenAI Voyager",
+      "published_on": "2027-01-01",
+      "path": "lessons/agentic-ai/agentic-ai__news-5431__2027-01-01.json"
     },
     {
       "id": "agentic-ai__orchestrator-workers-pattern__2026-12-26",

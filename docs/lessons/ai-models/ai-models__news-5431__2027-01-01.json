@@ -1,0 +1,121 @@
+{
+  "id": "ai-models__news-5431__2027-01-01",
+  "concept_id": "news-5431",
+  "track": "ai-models",
+  "type": "news",
+  "updates_lesson_id": null,
+  "title": "Code-Driven 3D World Generation with GPT-Ada",
+  "what": "OpenAI previewed an approach to generating fully editable animations through the OpenAI Voyager program using advanced AI models, headlined by GPT-Ada. Rather than generating flattened video frames directly, GPT-Ada writes programmatic code (such as Python and C++) and drives professional 3D tools to construct characters, environments, lighting, and camera paths from natural language instructions.\n\nBecause the model outputs structured 3D scenes and programmatic assets, creators can independently inspect and modify individual scene components—such as mesh geometry, shaders, camera focal lengths, and physics parameters. Artists can iteratively refine scenes through follow-up conversational prompts or directly step in to edit the underlying code and 3D files by hand.\n\nIn addition to visual rendering, the same underlying 3D world definitions can be adapted across production targets. For example, scenes generated for an animated film can be re-targeted into playable game environments where players interact with characters and explore spaces beyond the original narrative.",
+  "why": "Traditional generative video pipelines output static raster pixels, making targeted post-generation adjustments (such as changing a camera angle, altering lighting, or modifying an object's texture) costly or impossible without full regeneration. GPT-Ada shifts the pipeline architecture to code-defined 3D assets, giving engineers and artists granular control over discrete layers of the scene.\n\nThis paradigm introduces fine-grained multi-modal reasoning into the pipeline. The model calculates continuous physics simulations—such as tension, air resistance, and fluid motion—and synchronizes sound effects to the precise timing and physical mechanics of visual actions on screen.",
+  "example": "# Example pattern showing GPT-Ada's generated Python scripts for camera control\n# and procedural mesh generation as detailed in production studies.\n\nimport numpy as np\n\n# Dynamic camera tracking definition (e.g., shot.py / camera.py)\ndef eye(t):\n    boom_pos = _boom(t)\n    azimuth, elevation = np.radians(_head(t))\n    focal_length = _zoom(t) / 36.0\n    return Camera(track=boom_pos, az=azimuth, el=elevation, focal=focal_length)\n\n# Procedural mesh and material binding (e.g., costume.py)\ndef draw_cloth(scene, times):\n    p, q = map(cloth_sim, times)\n    n, m = normals(p), normals(q)\n    # Generates fully editable geometry and material binding\n    scene.mesh(p, TRI, mat=\"ikat_fabric\", end=q, normal=n, normal_end=m, uv=UV)",
+  "when_not_to_use": "Do not use this approach when simple 2D video generation is sufficient and post-generation editability of individual assets is not required. Generating code to simulate complex physical phenomena—such as tracing 12 million light paths or resolving fluid dynamics across 9 million grid cells—incurs significant computational and rendering overhead compared to end-to-end pixel generation.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; GPT-Ada is an OpenAI Voyager preview model, requiring external integration between OpenAI API endpoints and rendering/simulation infrastructure deployed on Azure compute instances.",
+    "aws": "Not cloud-specific; running GPT-Ada generated 3D pipelines requires orchestrating render nodes and physics execution workloads on custom compute clusters (such as EC2 GPU instances) rather than standard managed services."
+  },
+  "deeper": "GPT-Ada executes high-precision physical and optical simulations through code generation:\n- Fluid simulation: Calculated underwater currents across 9 million grid cells to simulate bubble movements within a vehicle wake.\n- Optical rendering: Traced more than 12 million simulated light paths through atmospheric lightning and computed dual-surface refraction across glass.\n- Micro-scale mechanics: Simulated surface tension and gravity on liquid droplets at 0.14-millimeter resolution while factoring in wind force on flexible geometry.\n- Material dynamics: Modeled structural assemblies containing four distinct fiber types, assigning unique stiffness and air resistance to each.\n\nA known limitation noted by animators participating in the research is that models still fall short in specific creative and technical workflows, necessitating a hybrid loop where humans review results, refine via prompts, or take over code directly.",
+  "diagram": {
+    "title": "GPT-Ada 3D Scene Generation and Editing Workflow",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "prompt",
+        "label": "Natural Language Direction",
+        "sublabel": "Artist creative instructions",
+        "role": "start"
+      },
+      {
+        "id": "model",
+        "label": "GPT-Ada Code Generation",
+        "sublabel": "Outputs Python, C++, and 3D tool commands",
+        "role": "process"
+      },
+      {
+        "id": "sim",
+        "label": "Physics and Optics Engine",
+        "sublabel": "Simulates grids, light paths, and fibers",
+        "role": "process"
+      },
+      {
+        "id": "edit",
+        "label": "Layered Scene Review",
+        "sublabel": "Prompt refactoring or manual code tweaks",
+        "role": "decision"
+      },
+      {
+        "id": "output",
+        "label": "Editable Film or Game",
+        "sublabel": "Rendered animation or playable world",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "prompt",
+        "to": "model",
+        "label": "prompts"
+      },
+      {
+        "from": "model",
+        "to": "sim",
+        "label": "executes code"
+      },
+      {
+        "from": "sim",
+        "to": "edit",
+        "label": "generates assets"
+      },
+      {
+        "from": "edit",
+        "to": "output",
+        "label": "finalizes"
+      },
+      {
+        "from": "edit",
+        "to": "model",
+        "label": "refines prompt"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What primary mechanism allows GPT-Ada to create editable 3D animated scenes rather than fixed video frames?",
+      "options": [
+        "Direct pixel inpainting and frame-by-frame diffusion",
+        "Writing code and driving professional 3D tools to produce independent scene elements",
+        "Converting static 2D images directly into vector graphics without physics",
+        "Pre-rendering video clips from a fixed database of stock footage"
+      ],
+      "answer_index": 1,
+      "explanation": "GPT-Ada generates code (such as Python and C++) and uses professional 3D tools to create characters, environments, and cameras that can be edited independently."
+    },
+    {
+      "question": "According to the source, how did GPT-Ada simulate the underwater lift wake?",
+      "options": [
+        "By animating 2D texture overlays on flat geometry",
+        "By rendering pre-baked fluid smoke simulations",
+        "By simulating underwater currents across 9 million grid cells",
+        "By tracking particle points using optical flow algorithms"
+      ],
+      "answer_index": 2,
+      "explanation": "The source specifies that GPT-Ada simulated underwater currents across 9 million grid cells to calculate bubble movements in the wake."
+    },
+    {
+      "question": "How can the 3D worlds generated by GPT-Ada be reused outside of animated films?",
+      "options": [
+        "They can be transformed directly into playable games with interactive characters",
+        "They can only be converted into static PDF storyboards",
+        "They are permanently tied to a single video render format and cannot be repurposed",
+        "They can only be used as synthetic training sets for text models"
+      ],
+      "answer_index": 0,
+      "explanation": "The source mentions using GPT-Ada to turn the world of an animated film into a playable game, allowing players to explore environments and interact with characters."
+    }
+  ],
+  "source_urls": [
+    "https://openai.com/index/animating-worlds"
+  ],
+  "published_on": "2027-01-01",
+  "version": "1.1",
+  "diagram_path": "diagrams/ai-models/ai-models__news-5431__2027-01-01.svg"
+}

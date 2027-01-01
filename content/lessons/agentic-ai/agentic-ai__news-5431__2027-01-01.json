@@ -1,0 +1,121 @@
+{
+  "id": "agentic-ai__news-5431__2027-01-01",
+  "concept_id": "news-5431",
+  "track": "agentic-ai",
+  "type": "news",
+  "updates_lesson_id": null,
+  "title": "Animating Worlds with GPT-Ada and OpenAI Voyager",
+  "what": "OpenAI announced a preview of AI-driven animation capabilities accessed through a program called OpenAI Voyager, which provides select companies and research organizations early access to advanced AI models. One of the first models introduced in this program is GPT-Ada, an AI model designed to write code and operate professional 3D tools to build characters, environments, and camera movements for animated films.\n\nRather than outputting non-editable, static video frames, GPT-Ada produces procedural code (such as Python and C++) that defines meshes, materials, and physics. Because each asset and parameter is defined independently, artists can revisit creative decisions, preserve specific details, and alter scene attributes like lighting, camera framing, and materials without regenerating the entire scene from scratch.\n\nBeyond visual animation, the underlying 3D environments created by the model are adaptable across different mediums. For instance, assets and environments created for an animated film can be exported or converted into playable video games where users interact with characters and navigate 3D worlds directly.",
+  "why": "Traditional generative video pipelines output flat pixel matrices, making post-generation modifications, lighting adjustments, and asset reusability difficult or impossible. In production graphics and agentic AI architectures, generating programmatic representations (code-defined geometry, materials, and motion paths) bridges the gap between neural generation and established 3D rendering pipelines.\n\nBy leveraging advanced tool use and code synthesis, GPT-Ada simulates complex physical phenomena—such as continuous fabric dynamics, multi-fiber nest construction, and fluid dynamics—directly through code. This programmatic control provides granular editability, allowing human creators to iteratively refine specific objects or hand off the code to downstream graphics engines and game runtimes.",
+  "example": "GPT-Ada generates modular Python and C++ scripts to construct 3D scenes, camera paths, and physical meshes. Below is an example pattern reflecting the generated code architecture from the release:\n\n```python\nimport numpy as np\n\n# Defining procedural cloth mesh deformation (costume.py)\ndef draw_cloth(scene, times):\n    p, q = map(cloth_sim, times)\n    n, m = compute_normals(p), compute_normals(q)\n    scene.mesh(p, TRIANGLES, material, end=q, normal=n, normal_end=m, uv=UV_COORDS)\n\n# Defining procedural camera positioning and focal tracking (shot.py)\ndef eye_camera(t):\n    at = boom_track(t)\n    azimuth, elevation = np.radians(head_rotation(t))\n    focal_length = zoom_curve(t) / 36.0\n    return Camera(position=at, angles=(azimuth, elevation), focal=focal_length)\n```",
+  "when_not_to_use": "Do not use code-generating 3D agent workflows like GPT-Ada when simple 2D generative video or static renders are sufficient for the target use case. Operating full 3D simulation and mesh code requires substantial computational infrastructure (such as running multi-million grid cell physics solvers or path-tracing millions of light rays) and specialized 3D rendering tools, making it overly complex for lightweight video drafts or quick concept storyboards.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; GPT-Ada is available exclusively through OpenAI's Voyager program, though downstream Python and C++ code execution can be hosted on Azure Virtual Machines with GPU rendering clusters or Azure Batch.",
+    "aws": "Not cloud-specific; access is managed via the OpenAI Voyager preview program, while generated 3D simulation scripts and rendering workloads can run on AWS EC2 G-instance GPU clusters or AWS Thinkbox Deadline."
+  },
+  "deeper": "GPT-Ada handles physical and optical simulations at high numerical precision:\n- Fluid and aerodynamic simulations: In one preview, the model simulated underwater currents across 9 million grid cells to model bubble movements in a lift's wake, and simulated surface tension and gravity down to a resolution of 0.14 millimeters for detaching raindrops.\n- Optical paths: To calculate illumination from lightning across clouds, GPT-Ada calculated over 12 million simulated light paths, as well as tracing dual-surface light refraction and reflection on glass.\n- Multi-material physics: It simulated four distinct fiber types simultaneously—each with customized stiffness and air drag—for bird nesting materials, and handled rigid-body tumble dynamics by calculating instantaneous speed and spin during mechanical failures.\n- Sound synthesis: GPT-Ada pairs scene reasoning with audio timeline synthesis, matching sound effect timing and physical properties to on-screen movements, with manual audio timeline override options.",
+  "diagram": {
+    "title": "GPT-Ada Procedural Animation Pipeline",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "prompt",
+        "label": "Artist Prompt",
+        "sublabel": "Direction & design input",
+        "role": "start"
+      },
+      {
+        "id": "gpt_ada",
+        "label": "GPT-Ada Code Engine",
+        "sublabel": "Writes Python/C++ tool code",
+        "role": "process"
+      },
+      {
+        "id": "sim_engine",
+        "label": "Physics & Optics Solver",
+        "sublabel": "Grid cells, light paths, cloth",
+        "role": "process"
+      },
+      {
+        "id": "scene_mesh",
+        "label": "Editable 3D World",
+        "sublabel": "Independent scene elements",
+        "role": "store"
+      },
+      {
+        "id": "refinement",
+        "label": "Interactive Editing",
+        "sublabel": "Follow-up prompts or manual hand edit",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "prompt",
+        "to": "gpt_ada",
+        "label": "Describes scene"
+      },
+      {
+        "from": "gpt_ada",
+        "to": "sim_engine",
+        "label": "Generates tool code"
+      },
+      {
+        "from": "sim_engine",
+        "to": "scene_mesh",
+        "label": "Renders & meshes"
+      },
+      {
+        "from": "scene_mesh",
+        "to": "refinement",
+        "label": "Independent review"
+      },
+      {
+        "from": "refinement",
+        "to": "gpt_ada",
+        "label": "Iterative loop"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What is the primary role of the GPT-Ada model within the OpenAI Voyager program?",
+      "options": [
+        "Directly generating uneditable MP4 video files via latent diffusion",
+        "Writing code and using professional 3D tools to create editable animated scenes",
+        "Transcribing multi-language subtitles for animated feature films",
+        "Serving as a static asset library for pre-rendered textures"
+      ],
+      "answer_index": 1,
+      "explanation": "GPT-Ada is designed to write code and interact with professional 3D tools to generate editable characters, environments, and camera paths."
+    },
+    {
+      "question": "To what scale did GPT-Ada run simulations to track underwater currents and bubble movements in the ice city study?",
+      "options": [
+        "100 thousand particles",
+        "1.5 million voxels",
+        "9 million grid cells",
+        "50 million polygon faces"
+      ],
+      "answer_index": 2,
+      "explanation": "The source explicitly notes that GPT-Ada simulated underwater currents across 9 million grid cells to calculate bubble trajectories in the lift's wake."
+    },
+    {
+      "question": "How do creators refine scenes and assets produced by GPT-Ada?",
+      "options": [
+        "Only by completely regenerating the scene using an entirely new random seed",
+        "Either by continuing conversational follow-up prompts or by manually editing the code and assets by hand",
+        "Exclusively by retraining the foundational model weights on custom textures",
+        "Scenes cannot be edited once rendered"
+      ],
+      "answer_index": 1,
+      "explanation": "Artists can iteratively refine individual scene details through conversational follow-up prompts or directly take over and edit the scene assets by hand."
+    }
+  ],
+  "source_urls": [
+    "https://openai.com/index/animating-worlds"
+  ],
+  "published_on": "2027-01-01",
+  "version": "1.1",
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__news-5431__2027-01-01.svg"
+}

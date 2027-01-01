@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "azure-aws-data-ai",
-  "generated_at": "2026-12-31T01:38:12.274522+00:00",
-  "count": 8,
+  "generated_at": "2027-01-01T01:50:29.170720+00:00",
+  "count": 9,
   "lessons": [
     {
       "id": "azure-aws-data-ai__ai-gateway-apim-vs-bedrock-gateway__2026-12-30",
@@ -57,6 +57,15 @@
       "title": "Building an Identity-Aware MCP Gateway with Amazon Bedrock AgentCore",
       "published_on": "2026-12-29",
       "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__news-51372__2026-12-29.json"
+    },
+    {
+      "id": "azure-aws-data-ai__news-62271__2027-01-01",
+      "concept_id": "news-62271",
+      "track": "azure-aws-data-ai",
+      "type": "news",
+      "title": "Reduce Block Storage Costs with Amazon EBS Adaptive Volumes and AWS Transform",
+      "published_on": "2027-01-01",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__news-62271__2027-01-01.json"
     },
     {
       "id": "azure-aws-data-ai__private-networking-privatelink-for-ai__2026-12-26",
