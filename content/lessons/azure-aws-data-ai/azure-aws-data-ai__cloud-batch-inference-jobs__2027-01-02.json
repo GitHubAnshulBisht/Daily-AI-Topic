@@ -1,0 +1,117 @@
+{
+  "id": "azure-aws-data-ai__cloud-batch-inference-jobs__2027-01-02",
+  "concept_id": "cloud-batch-inference-jobs",
+  "track": "azure-aws-data-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Cloud Batch Inference in Azure OpenAI and Amazon Bedrock",
+  "what": "Cloud batch inference enables asynchronous processing of large-scale foundation model workloads. Instead of dispatching requests one by one over synchronous HTTP endpoints, batch processing allows data engineers to submit a massive collection of prompts packaged inside structured files (typically JSON Lines) to be processed in parallel by managed AI services.\n\nIn Azure OpenAI, batch jobs are submitted via the Batch API targeting either `/v1/chat/completions` or `/v1/responses`. Azure provisions batch workloads through dedicated deployment types—Global Batch (`GlobalBatch`) or Data Zone Batch (`DataZoneBatch`). These jobs draw from a separate enqueued token quota to avoid consuming online interactive capacity, targeting a 24-hour turnaround at a 50% cost reduction compared to global standard deployments.\n\nIn Amazon Bedrock, batch inference operates by ingesting input prompt files directly from an Amazon S3 bucket and writing the generated inference outputs back to S3. Bedrock supports formatting batch prompts via either the `InvokeModel` or `Converse` API structures, as well as the OpenAI Batch API format.",
+  "why": "Synchronous real-time inference endpoints create operational friction when handling high-volume workloads such as full-dataset summarization, catalog content generation, and entity extraction. Real-time endpoints risk quota exhaustion (HTTP 429 errors), disruptive competition with customer-facing applications, and higher costs.\n\nBoth Azure and AWS solve this through asynchronous batching. Azure OpenAI batch decouples token usage via an independent enqueued token quota and provides a 50% price discount. Amazon Bedrock simplifies big data pipelines by orchestrating directly with Amazon S3 for inputs and outputs, emitting job lifecycle transitions to Amazon EventBridge so data platforms can automate downstream data lake ingestion without continuous polling.",
+  "example": "```python\n# PySpark snippet: Structuring records into the Azure OpenAI JSONL batch schema\nfrom pyspark.sql import functions as F\n\n# Source dataframe containing records needing text summarization\nraw_df = spark.table(\"lakehouse.unprocessed_documents\")\n\n# Construct the required JSONL schema with custom_id, method, url, and body\nbatch_payload_df = raw_df.select(\n    F.col(\"document_id\").alias(\"custom_id\"),\n    F.lit(\"POST\").alias(\"method\"),\n    F.lit(\"/v1/chat/completions\").alias(\"url\"),\n    F.struct(\n        # Every record in a batch file must specify the exact same deployment name\n        F.lit(\"gpt-4o-batch-deployment\").alias(\"model\"),\n        F.array(\n            F.struct(F.lit(\"system\").alias(\"role\"), F.lit(\"Extract key entities.\").alias(\"content\")),\n            F.struct(F.lit(\"user\").alias(\"role\"), F.col(\"text_content\").alias(\"content\"))\n        ).alias(\"messages\")\n    ).alias(\"body\")\n)\n\n# Write out as JSON Lines for Azure OpenAI upload or Bedrock S3 ingestion\nbatch_payload_df.write.mode(\"overwrite\").json(\"abfss://batch@datalake.dfs.core.windows.net/inputs/\")\n```",
+  "when_not_to_use": "Do not use cloud batch inference for interactive or low-latency applications, as providers optimize for throughput rather than immediate response times (e.g., Azure's target SLA is up to 24 hours). Avoid Azure OpenAI Batch if your application requires the Assistants API or Azure OpenAI 'On Your Data' integrations, as neither feature is currently supported. Do not use Amazon Bedrock batch inference with provisioned models, which are unsupported. Finally, avoid mixing multiple distinct model deployments within a single Azure batch file; every line in the file must reference the identical model deployment.",
+  "azure_aws_mapping": {
+    "azure": "Azure OpenAI Batch API with Global Batch or Data Zone Batch deployments. Inputs uploaded directly to the resource or Azure Blob Storage; outputs retrieved as output and error JSONL files.",
+    "aws": "Amazon Bedrock Batch Inference. Inputs and generated outputs reside in Amazon S3 buckets; jobs run against supported on-demand models using InvokeModel or Converse formats and integrate with Amazon EventBridge."
+  },
+  "deeper": "Operational differences and constraints between the two services include:\n\n- **Azure Quota and Resilience**: Azure uses a dedicated enqueued token quota. Microsoft recommends enabling dynamic quota to allow deployments to opportunistically leverage surplus capacity beyond initial limits. In certain regions, exponential backoff automatically queues subsequent batch files when hitting token limits. While Azure targets completion within 24 hours, jobs do not expire after 24 hours. When a user issues a cancel command, the job remains in a `cancelling` status for up to 10 minutes before changing to `cancelled`; partial results are retained, and the tenant is billed for completed work.\n- **Data Residency vs. Processing**: In Azure Global Batch, data stored at rest remains within the designated Azure geography, but inference execution can route to any Azure OpenAI region. Data Zone Batch restricts data to designated regional zones.\n- **Bedrock Tool Calling Limitations**: In Amazon Bedrock, batch jobs using the `Converse` invocation format do not support tool calling (function calling); supplying `toolConfig` results in a 400 error. Tool calling in Bedrock batch requires using the `InvokeModel` API format with model-native schemas. Structured outputs (JSON schema enforcement) are supported across both `Converse` and `InvokeModel`.\n- **Response Non-Determinism**: Azure OpenAI batch responses are returned out of order relative to the input file, making the unique `custom_id` field mandatory for matching responses to inputs.",
+  "diagram": {
+    "title": "Cloud Batch Inference Lifecycle",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "prep",
+        "label": "Prepare JSONL Data",
+        "sublabel": "Format inputs with custom_id",
+        "role": "start"
+      },
+      {
+        "id": "stage",
+        "label": "Stage Input Files",
+        "sublabel": "Upload to S3 or Azure Storage",
+        "role": "store"
+      },
+      {
+        "id": "submit",
+        "label": "Submit Batch Job",
+        "sublabel": "Azure Batch API / Bedrock Job",
+        "role": "process"
+      },
+      {
+        "id": "execute",
+        "label": "Async Inference",
+        "sublabel": "Separate quota / up to 24hr target",
+        "role": "process"
+      },
+      {
+        "id": "collect",
+        "label": "Retrieve Output & Errors",
+        "sublabel": "Output files in S3 or Azure",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "prep",
+        "to": "stage",
+        "label": "Serialize"
+      },
+      {
+        "from": "stage",
+        "to": "submit",
+        "label": "Target URI"
+      },
+      {
+        "from": "submit",
+        "to": "execute",
+        "label": "Queue"
+      },
+      {
+        "from": "execute",
+        "to": "collect",
+        "label": "Write output"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What is a key financial and quota benefit of using Azure OpenAI Global Batch over standard global deployments?",
+      "options": [
+        "It provides a 50% cost reduction and uses a separate enqueued token quota.",
+        "It provides free processing if executed within 24 hours.",
+        "It shares real-time TPM quotas but gives 80% cost savings.",
+        "It eliminates token limits entirely through dedicated hardware."
+      ],
+      "answer_index": 0,
+      "explanation": "Azure OpenAI Batch offers a 24-hour target turnaround at 50% less cost than global standard, utilizing a separate enqueued token quota so real-time workloads are not disrupted."
+    },
+    {
+      "question": "How is tool calling (function calling) handled in Amazon Bedrock Batch Inference?",
+      "options": [
+        "Tool calling is supported exclusively when using the Converse invocation format.",
+        "Tool calling is not supported in Converse (returns a 400 error); it requires InvokeModel in native format.",
+        "Tool calling is supported across all invocation formats without restrictions.",
+        "Tool calling is only available when using Bedrock provisioned models."
+      ],
+      "answer_index": 1,
+      "explanation": "Bedrock batch inference does not support tool calling for jobs using the Converse invocation type (records with toolConfig fail with a 400 error). It requires the InvokeModel type using the model's native request format."
+    },
+    {
+      "question": "What requirement must be met regarding the 'model' field in an Azure OpenAI JSONL batch file?",
+      "options": [
+        "The model field can alternate between different deployments as long as they are in the same region.",
+        "The model field is optional if specified in the API request header.",
+        "The same Global Batch model deployment name must be present on every line in the file.",
+        "The model field must specify the base OpenAI foundation model name rather than a deployment name."
+      ],
+      "answer_index": 2,
+      "explanation": "Azure OpenAI Batch requires the model attribute to match the deployment name, and the exact same Global Batch model deployment name must be present on each line of the batch file."
+    }
+  ],
+  "source_urls": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/batch",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+  ],
+  "published_on": "2027-01-02",
+  "version": "1.1",
+  "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__cloud-batch-inference-jobs__2027-01-02.svg"
+}

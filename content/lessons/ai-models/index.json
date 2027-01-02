@@ -1,9 +1,18 @@
 {
   "version": "1.0",
   "track": "ai-models",
-  "generated_at": "2027-01-01T01:49:51.268746+00:00",
-  "count": 7,
+  "generated_at": "2027-01-02T01:31:18.652901+00:00",
+  "count": 8,
   "lessons": [
+    {
+      "id": "ai-models__activation-functions-swiglu-gelu__2027-01-02",
+      "concept_id": "activation-functions-swiglu-gelu",
+      "track": "ai-models",
+      "type": "concept",
+      "title": "Gated Linear Unit (GLU) Variants in Transformer Feed-Forward Sublayers",
+      "published_on": "2027-01-02",
+      "path": "lessons/ai-models/ai-models__activation-functions-swiglu-gelu__2027-01-02.json"
+    },
     {
       "id": "ai-models__encoder-decoder-vs-decoder-only__2026-12-28",
       "concept_id": "encoder-decoder-vs-decoder-only",

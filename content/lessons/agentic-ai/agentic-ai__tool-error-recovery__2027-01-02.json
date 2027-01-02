@@ -1,0 +1,132 @@
+{
+  "id": "agentic-ai__tool-error-recovery__2027-01-02",
+  "concept_id": "tool-error-recovery",
+  "track": "agentic-ai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Tool Error Recovery and Self-Correction: Designing Robust Agent Interfaces",
+  "what": "In software engineering, traditional code represents a contract between deterministic systems where a function produces identical output for identical inputs. In agentic AI, tools represent a contract between deterministic systems and non-deterministic Large Language Model (LLM) agents. Because agents are non-deterministic, they can generate varied responses, hallucinate, fail to grasp tool mechanics, call the wrong tools, or supply invalid parameters.\n\nTool error recovery and self-correction is the practice of designing tools, schemas, and feedback mechanisms so agents can avoid, identify, and recover from execution failures. Instead of treating tools as standard developer APIs, engineers build interfaces tailored to agent affordances—how models perceive and take action. When errors occur, agents need informative context to self-correct rather than failing silently or spiraling into repeated invalid tool invocations.\n\nEffective recovery spans both runtime design and evaluation-driven iteration. At runtime, tools return high-signal context and clear error feedback that guide the agent toward valid parameters. During development, developers analyze agent execution transcripts and reasoning traces to uncover contradictory tool descriptions, confusing schemas, and parameter errors, iteratively refining tool ergonomics.",
+  "why": "LLM agents operate under finite context windows and lack human intuition for cryptic identifiers. When an agent encounters tool errors—such as passing invalid parameters or receiving unhandled exceptions—it wastes tokens on redundant retries and degraded reasoning paths. Tracking metrics like tool error counts, invalid parameters, runtime, and token consumption exposes where agents get stumped.\n\nWithout intentional error mitigation, agents frequently fall victim to subtle biases and format traps. For example, during the launch of Claude's web search tool, evaluations revealed Claude was needlessly appending '2025' to the query parameter, biasing results. Diagnosing such issues through evaluation transcripts enables targeted prompt-engineering and schema adjustments that eliminate common failure modes before deployment.",
+  "example": "```python\n# Example of an agentic evaluation loop with interleaved thinking\n# and error telemetry tracking parameter failures for tool self-correction.\n\nclass ToolEvaluationRunner:\n    def __init__(self, client, tools, max_steps=10):\n        self.client = client\n        self.tools = tools\n        self.max_steps = max_steps\n        self.error_metrics = {\"invalid_parameters\": 0, \"total_tool_errors\": 0}\n\n    def run_eval_task(self, task_prompt: str):\n        system_prompt = (\n            \"You are an evaluation agent. Before calling tools or returning final answers, \"\n            \"always output reasoning and feedback blocks. This enables chain-of-thought \"\n            \"to evaluate why specific tools and parameters are selected.\"\n        )\n        messages = [{\"role\": \"user\", \"content\": task_prompt}]\n        transcript = []\n\n        step = 0\n        # Simple agentic while-loop alternating LLM API and tool calls\n        while step < self.max_steps:\n            step += 1\n            response = self.client.messages.create(\n                model=\"claude-3-7-sonnet\",\n                system=system_prompt,\n                messages=messages,\n                tools=self.tools,\n                # Interleaved thinking can be enabled to inspect reasoning off-the-shelf\n            )\n            transcript.append({\"step\": step, \"response\": response})\n\n            if not response.tool_calls:\n                break  # Task completed or final answer reached\n\n            for tool_call in response.tool_calls:\n                result = self.execute_tool(tool_call)\n                if result.get(\"is_error\"):\n                    self.error_metrics[\"total_tool_errors\"] += 1\n                    if \"invalid parameter\" in result.get(\"error_message\", \"\").lower():\n                        self.error_metrics[\"invalid_parameters\"] += 1\n\n                # Return informative error feedback so the agent can self-correct\n                messages.append({\n                    \"role\": \"user\",\n                    \"content\": f\"Tool {tool_call.name} output: {result['content']}\"\n                })\n\n        return transcript, self.error_metrics\n```",
+  "when_not_to_use": "Do not treat tool error recovery as a substitute for thoughtful tool selection and design. Simply catching errors at runtime is ineffective if agents are overwhelmed by dozens of overlapping, granular tools. In such cases, consolidating multiple discrete operations (e.g., replacing separate list_users, list_events, and create_event calls with a single schedule_event tool) prevents errors far better than adding complex recovery logic. Additionally, avoid overly strict evaluation verifiers that fail agents over benign formatting or punctuation variations rather than genuine functional errors.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; the provided source focuses on Model Context Protocol (MCP) servers, Anthropic API calls, and Claude Code tooling without cloud platform references.",
+    "aws": "Not cloud-specific; the provided source focuses on Model Context Protocol (MCP) servers, Anthropic API calls, and Claude Code tooling without cloud platform references."
+  },
+  "deeper": "Analyzing agent error states requires inspecting transcripts beyond high-level success rates. In evaluation setups, prompting agents to output reasoning and feedback blocks before tool call blocks triggers chain-of-thought (CoT) behaviors, or developers can use native interleaved thinking. Reading these traces clarifies why an agent picked an incorrect tool or fabricated a parameter.\n\nA key architectural root cause of agent tool failures is returning cryptic identifiers. Exposing raw UUIDs (e.g., alphanumeric IDs, mime_type, 256px_image_url) often leads to hallucinations during retrieval and downstream invocation. Resolving arbitrary UUIDs to semantically meaningful language, human-readable names, or zero-indexed ID schemes directly reduces hallucinations. When technical IDs (such as Slack thread_ts or channel_id) are strictly necessary for subsequent calls, tools should provide a response_format enum with 'concise' and 'detailed' options, allowing the agent to fetch technical IDs only when needed while saving up to two-thirds of context tokens during general inspection. Furthermore, evaluation transcripts can be concatenated and analyzed directly with Claude Code to automatically refactor conflicting tool descriptions and align implementations across an entire MCP server.",
+  "diagram": {
+    "title": "Agent Tool Error Diagnosis and Refactoring Cycle",
+    "layout": "cycle",
+    "nodes": [
+      {
+        "id": "eval_task",
+        "label": "Evaluation Task",
+        "sublabel": "Real-world prompt",
+        "role": "start"
+      },
+      {
+        "id": "agent_cot",
+        "label": "Chain-of-Thought",
+        "sublabel": "Reasoning & feedback",
+        "role": "process"
+      },
+      {
+        "id": "tool_exec",
+        "label": "Tool Call Execution",
+        "sublabel": "Alternating while-loop",
+        "role": "process"
+      },
+      {
+        "id": "error_metrics",
+        "label": "Telemetry Tracking",
+        "sublabel": "Log invalid parameters",
+        "role": "decision"
+      },
+      {
+        "id": "transcript_review",
+        "label": "Claude Code Refactoring",
+        "sublabel": "Update descriptions & specs",
+        "role": "process"
+      },
+      {
+        "id": "held_out_test",
+        "label": "Held-Out Verification",
+        "sublabel": "Verify generalizability",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "eval_task",
+        "to": "agent_cot",
+        "label": "runs"
+      },
+      {
+        "from": "agent_cot",
+        "to": "tool_exec",
+        "label": "invokes"
+      },
+      {
+        "from": "tool_exec",
+        "to": "error_metrics",
+        "label": "captures errors"
+      },
+      {
+        "from": "error_metrics",
+        "to": "transcript_review",
+        "label": "concatenates transcripts"
+      },
+      {
+        "from": "transcript_review",
+        "to": "held_out_test",
+        "label": "evaluates updates"
+      },
+      {
+        "from": "held_out_test",
+        "to": "eval_task",
+        "label": "iterates"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What is indicated when an evaluation agent produces a high volume of tool errors for invalid parameters?",
+      "answer_index": 1,
+      "explanation": "According to the source, lots of tool errors for invalid parameters suggest that the tools could use clearer descriptions, better examples, or schema corrections to clarify expectations for the agent.",
+      "options": [
+        "The verifier is rejecting valid alternate responses due to punctuation.",
+        "The tool descriptions or examples are unclear or contradictory.",
+        "The agent has exceeded its 25,000-token default truncation limit.",
+        "The tool must be wrapped in a Desktop extension (DXT) instead of an MCP server."
+      ]
+    },
+    {
+      "question": "Why does the source recommend resolving arbitrary alphanumeric UUIDs to semantically meaningful language or a 0-indexed ID scheme?",
+      "answer_index": 2,
+      "explanation": "The text states that resolving arbitrary alphanumeric UUIDs to semantically meaningful language or a 0-indexed ID scheme significantly improves retrieval precision by reducing hallucinations.",
+      "options": [
+        "Traditional software functions require integer indexes to run deterministic API calls.",
+        "LLMs cannot parse strings containing alphanumeric characters.",
+        "It significantly improves the agent's precision in retrieval tasks by reducing hallucinations.",
+        "It guarantees that tool responses always match exact string verifiers."
+      ]
+    },
+    {
+      "question": "What benefit does instructing evaluation agents to output reasoning and feedback blocks before tool calls provide?",
+      "answer_index": 0,
+      "explanation": "Instructing agents to output reasoning and feedback before tool call blocks triggers chain-of-thought (CoT) behaviors, increasing effective intelligence and helping engineers probe why tools were or were not called.",
+      "options": [
+        "It triggers chain-of-thought behaviors and helps engineers probe why agents call or avoid certain tools.",
+        "It enables the MCP server to automatically truncate tool responses over 25,000 tokens.",
+        "It guarantees that agents always select prefix-based namespacing over suffix-based namespacing.",
+        "It forces the agent to use concise response formats rather than detailed response formats."
+      ]
+    }
+  ],
+  "source_urls": [
+    "https://www.anthropic.com/engineering/writing-tools-for-agents"
+  ],
+  "published_on": "2027-01-02",
+  "version": "1.1",
+  "diagram_path": "diagrams/agentic-ai/agentic-ai__tool-error-recovery__2027-01-02.svg"
+}

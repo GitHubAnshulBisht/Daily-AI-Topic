@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "track": "agentic-ai",
-  "generated_at": "2027-01-01T01:49:19.237976+00:00",
-  "count": 21,
+  "generated_at": "2027-01-02T01:30:24.267486+00:00",
+  "count": 22,
   "lessons": [
     {
       "id": "agentic-ai__context-window-budgeting__2026-12-31",
@@ -165,6 +165,15 @@
       "title": "Prompt Engineering, Message Roles, and the Responses API",
       "published_on": "2026-12-26",
       "path": "lessons/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.json"
+    },
+    {
+      "id": "agentic-ai__tool-error-recovery__2027-01-02",
+      "concept_id": "tool-error-recovery",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Tool Error Recovery and Self-Correction: Designing Robust Agent Interfaces",
+      "published_on": "2027-01-02",
+      "path": "lessons/agentic-ai/agentic-ai__tool-error-recovery__2027-01-02.json"
     },
     {
       "id": "agentic-ai__tool-result-handling__2026-12-26",

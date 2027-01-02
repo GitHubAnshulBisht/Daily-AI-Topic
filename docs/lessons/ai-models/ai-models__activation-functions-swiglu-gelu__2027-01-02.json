@@ -1,0 +1,132 @@
+{
+  "id": "ai-models__activation-functions-swiglu-gelu__2027-01-02",
+  "concept_id": "activation-functions-swiglu-gelu",
+  "track": "ai-models",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Gated Linear Unit (GLU) Variants in Transformer Feed-Forward Sublayers",
+  "what": "A Gated Linear Unit (GLU) is an architectural component consisting of the component-wise product of two linear projections, where one of the projections is first passed through a sigmoid function.\n\nVariations on the standard GLU can be constructed by replacing the sigmoid function with different nonlinear or even linear functions. These architectural variants are applied within the feed-forward sublayers of sequence-to-sequence Transformer models.",
+  "why": "In Transformer sequence-to-sequence models, feed-forward sublayers have conventionally utilized activation functions such as ReLU or GELU. Testing GLU variants demonstrates that utilizing these gated structures—substituting alternative nonlinear or linear functions for sigmoid—can yield quality improvements over standard ReLU or GELU activations.",
+  "example": "In python pseudocode representing the GLU mechanism described in the source, two linear projections are computed, one is passed through an activation function, and their component-wise product is returned:\n\n```python\n# GLU variant formulation based on two linear projections\ndef glu_variant_ffn(x, W1, W2, activation_fn):\n    # Two linear projections\n    proj1 = x @ W1\n    proj2 = x @ W2\n    \n    # Component-wise product with one branch passed through activation_fn\n    # (activation_fn can be sigmoid, an alternative nonlinear, or linear function)\n    return proj1 * activation_fn(proj2)\n```",
+  "when_not_to_use": "GLU variants may not be necessary when standard Transformer architectures with baseline ReLU or GELU activations already meet model quality requirements without the architectural modification of taking component-wise products of two projections.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; the source text describes neural network architecture modifications (GLU variants in Transformer feed-forward sublayers) without reference to Azure services.",
+    "aws": "Not cloud-specific; the source text describes neural network architecture modifications (GLU variants in Transformer feed-forward sublayers) without reference to AWS services."
+  },
+  "deeper": "Standard GLUs compute the component-wise product of two distinct linear projections, gating one branch via a sigmoid activation. The variants explore substituting the sigmoid gate with other nonlinear functions or even linear transformations. When evaluated inside the feed-forward sublayers of Transformer sequence-to-sequence architectures, certain variants outperform the typically-used baseline activations (ReLU and GELU).",
+  "diagram": {
+    "title": "GLU Variant Computation in Feed-Forward Sublayers",
+    "layout": "branch",
+    "nodes": [
+      {
+        "id": "input_x",
+        "label": "Input Tensor",
+        "sublabel": "Feed-forward sublayer input",
+        "role": "start"
+      },
+      {
+        "id": "proj_1",
+        "label": "Linear Projection 1",
+        "sublabel": "First linear map",
+        "role": "process"
+      },
+      {
+        "id": "proj_2",
+        "label": "Linear Projection 2",
+        "sublabel": "Second linear map",
+        "role": "process"
+      },
+      {
+        "id": "gate_fn",
+        "label": "Nonlinear/Linear Gate",
+        "sublabel": "Sigmoid or variant function",
+        "role": "process"
+      },
+      {
+        "id": "elementwise_prod",
+        "label": "Component-wise Product",
+        "sublabel": "Combine both paths",
+        "role": "process"
+      },
+      {
+        "id": "output",
+        "label": "Sublayer Output",
+        "sublabel": "Quality improvement over ReLU/GELU",
+        "role": "end"
+      }
+    ],
+    "edges": [
+      {
+        "from": "input_x",
+        "to": "proj_1",
+        "label": "project"
+      },
+      {
+        "from": "input_x",
+        "to": "proj_2",
+        "label": "project"
+      },
+      {
+        "from": "proj_2",
+        "to": "gate_fn",
+        "label": "activate"
+      },
+      {
+        "from": "proj_1",
+        "to": "elementwise_prod",
+        "label": ""
+      },
+      {
+        "from": "gate_fn",
+        "to": "elementwise_prod",
+        "label": ""
+      },
+      {
+        "from": "elementwise_prod",
+        "to": "output",
+        "label": "yields"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What is the structural definition of a Gated Linear Unit (GLU)?",
+      "options": [
+        "A sequence of three linear layers separated by max pooling",
+        "The component-wise product of two linear projections, one of which is first passed through a sigmoid function",
+        "A single linear projection followed strictly by a GELU activation function",
+        "The addition of two linear projections passed through a softmax layer"
+      ],
+      "answer_index": 1,
+      "explanation": "A GLU consists of the component-wise product of two linear projections, where one of the projections is first passed through a sigmoid function."
+    },
+    {
+      "question": "Where are GLU variants evaluated in the Transformer sequence-to-sequence model?",
+      "options": [
+        "In the positional embedding layer",
+        "In the multi-head attention projection matrices",
+        "In the feed-forward sublayers",
+        "In the final softmax classification layer only"
+      ],
+      "answer_index": 2,
+      "explanation": "The variants are tested specifically in the feed-forward sublayers of the Transformer sequence-to-sequence model."
+    },
+    {
+      "question": "How do GLU variants compare to typically-used ReLU or GELU activations according to the paper?",
+      "options": [
+        "They degrade model performance on sequence tasks",
+        "They produce identical mathematical outputs to GELU",
+        "Some GLU variants yield quality improvements over ReLU or GELU",
+        "They eliminate the need for linear projections entirely"
+      ],
+      "answer_index": 2,
+      "explanation": "Testing shows that some GLU variants yield quality improvements over the typically-used ReLU or GELU activations in Transformer feed-forward sublayers."
+    }
+  ],
+  "source_urls": [
+    "https://arxiv.org/abs/2002.05202"
+  ],
+  "published_on": "2027-01-02",
+  "version": "1.1",
+  "diagram_path": "diagrams/ai-models/ai-models__activation-functions-swiglu-gelu__2027-01-02.svg"
+}

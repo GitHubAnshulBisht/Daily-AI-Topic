@@ -1,0 +1,83 @@
+{
+  "id": "genai__logprobs-and-token-probabilities__2027-01-02",
+  "concept_id": "logprobs-and-token-probabilities",
+  "track": "genai",
+  "type": "concept",
+  "updates_lesson_id": null,
+  "title": "Text Generation in the Gemini API",
+  "what": "The provided source documentation references text generation within the Gemini API via Google AI Studio. In generative AI platforms, text generation serves as the primary mechanism for producing natural language outputs from model endpoints.\n\nWhile token probabilities and logprobs are analytical features often associated with inspecting token-level generation, the provided reference text does not document specific API fields, parameters, or behaviors for logprobs beyond noting text generation for the Gemini API.",
+  "why": "Text generation interfaces form the foundational layer for executing model inference against Gemini API endpoints in Google AI Studio.\n\nBecause the provided reference text contains only the document heading for text generation, no production engineering patterns, logprob configurations, or confidence scoring mechanisms are defined in the source material.",
+  "example": "-- The source documentation provides no API syntax, code snippets, or parameters for logprobs.\n-- Text generation reference noted in source: Gemini API | Google AI Studio\nSELECT 'No code or configuration examples provided in source documentation' AS notice;",
+  "when_not_to_use": "The source material does not outline trade-offs, configuration thresholds, or scenarios in which to avoid or select specific text generation settings.",
+  "azure_aws_mapping": {
+    "azure": "Not cloud-specific; the source text references only the Gemini API and Google AI Studio without Azure service mappings.",
+    "aws": "Not cloud-specific; the source text references only the Gemini API and Google AI Studio without AWS service mappings."
+  },
+  "deeper": "The provided source documentation contains solely the title entry 'Text generation - Gemini API | Google AI Studio'. It lacks technical specifications on token probability distributions, log probability outputs, sampling parameters, error handling, or architecture constraints.",
+  "diagram": {
+    "title": "Gemini API Text Generation Entrypoint",
+    "layout": "flow",
+    "nodes": [
+      {
+        "id": "studio_entry",
+        "label": "Google AI Studio",
+        "sublabel": "API documentation",
+        "role": "start"
+      },
+      {
+        "id": "api_endpoint",
+        "label": "Gemini API",
+        "sublabel": "Text generation",
+        "role": "process"
+      }
+    ],
+    "edges": [
+      {
+        "from": "studio_entry",
+        "to": "api_endpoint",
+        "label": "defines"
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Which platform and API are explicitly identified in the provided documentation title?",
+      "options": [
+        "Gemini API and Google AI Studio",
+        "Azure OpenAI Service and AI Studio",
+        "Amazon Bedrock and AWS Console",
+        "Anthropic API and Claude Workbench"
+      ],
+      "answer_index": 0,
+      "explanation": "The source text title explicitly specifies 'Text generation - Gemini API | Google AI Studio'."
+    },
+    {
+      "question": "What primary model capability is titled in the source documentation?",
+      "options": [
+        "Image segmentation",
+        "Text generation",
+        "Speech-to-text",
+        "Object detection"
+      ],
+      "answer_index": 1,
+      "explanation": "The provided document title explicitly references 'Text generation'."
+    },
+    {
+      "question": "What specific logprob configurations are detailed in the provided source material?",
+      "options": [
+        "Top-k logprobs inspection flags",
+        "Per-token linear probability thresholds",
+        "Normalized perplexity calculations",
+        "No logprob configurations are detailed in the source text"
+      ],
+      "answer_index": 3,
+      "explanation": "The source data contains only the document title and provides no specifications or configurations for logprobs."
+    }
+  ],
+  "source_urls": [
+    "https://ai.google.dev/gemini-api/docs/text-generation"
+  ],
+  "published_on": "2027-01-02",
+  "version": "1.1",
+  "diagram_path": "diagrams/genai/genai__logprobs-and-token-probabilities__2027-01-02.svg"
+}

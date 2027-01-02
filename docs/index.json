@@ -1,6 +1,6 @@
 {
   "version": "1.1",
-  "generated_at": "2027-01-01T01:50:29.343484+00:00",
+  "generated_at": "2027-01-02T01:32:04.623350+00:00",
   "tracks": [
     "agentic-ai",
     "ai-models",
@@ -3350,6 +3350,16 @@
       "diagram_path": "diagrams/agentic-ai/agentic-ai__system-prompt-design__2026-12-26.svg"
     },
     {
+      "id": "agentic-ai__tool-error-recovery__2027-01-02",
+      "concept_id": "tool-error-recovery",
+      "track": "agentic-ai",
+      "type": "concept",
+      "title": "Tool Error Recovery and Self-Correction: Designing Robust Agent Interfaces",
+      "published_on": "2027-01-02",
+      "path": "lessons/agentic-ai/agentic-ai__tool-error-recovery__2027-01-02.json",
+      "diagram_path": "diagrams/agentic-ai/agentic-ai__tool-error-recovery__2027-01-02.svg"
+    },
+    {
       "id": "agentic-ai__tool-result-handling__2026-12-26",
       "concept_id": "tool-result-handling",
       "track": "agentic-ai",
@@ -3378,6 +3388,16 @@
       "published_on": "2026-12-25",
       "path": "lessons/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.json",
       "diagram_path": "diagrams/agentic-ai/agentic-ai__workflow-vs-agent__2026-12-25.svg"
+    },
+    {
+      "id": "ai-models__activation-functions-swiglu-gelu__2027-01-02",
+      "concept_id": "activation-functions-swiglu-gelu",
+      "track": "ai-models",
+      "type": "concept",
+      "title": "Gated Linear Unit (GLU) Variants in Transformer Feed-Forward Sublayers",
+      "published_on": "2027-01-02",
+      "path": "lessons/ai-models/ai-models__activation-functions-swiglu-gelu__2027-01-02.json",
+      "diagram_path": "diagrams/ai-models/ai-models__activation-functions-swiglu-gelu__2027-01-02.svg"
     },
     {
       "id": "ai-models__encoder-decoder-vs-decoder-only__2026-12-28",
@@ -3470,6 +3490,16 @@
       "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__azure-ai-foundry-vs-aws-bedrock__2026-12-26.svg"
     },
     {
+      "id": "azure-aws-data-ai__cloud-batch-inference-jobs__2027-01-02",
+      "concept_id": "cloud-batch-inference-jobs",
+      "track": "azure-aws-data-ai",
+      "type": "concept",
+      "title": "Cloud Batch Inference in Azure OpenAI and Amazon Bedrock",
+      "published_on": "2027-01-02",
+      "path": "lessons/azure-aws-data-ai/azure-aws-data-ai__cloud-batch-inference-jobs__2027-01-02.json",
+      "diagram_path": "diagrams/azure-aws-data-ai/azure-aws-data-ai__cloud-batch-inference-jobs__2027-01-02.svg"
+    },
+    {
       "id": "azure-aws-data-ai__cloud-content-safety-and-guardrails__2026-12-31",
       "concept_id": "cloud-content-safety-and-guardrails",
       "track": "azure-aws-data-ai",
@@ -3558,6 +3588,16 @@
       "published_on": "2026-12-26",
       "path": "lessons/genai/genai__context-window-mechanics__2026-12-26.json",
       "diagram_path": "diagrams/genai/genai__context-window-mechanics__2026-12-26.svg"
+    },
+    {
+      "id": "genai__logprobs-and-token-probabilities__2027-01-02",
+      "concept_id": "logprobs-and-token-probabilities",
+      "track": "genai",
+      "type": "concept",
+      "title": "Text Generation in the Gemini API",
+      "published_on": "2027-01-02",
+      "path": "lessons/genai/genai__logprobs-and-token-probabilities__2027-01-02.json",
+      "diagram_path": "diagrams/genai/genai__logprobs-and-token-probabilities__2027-01-02.svg"
     },
     {
       "id": "genai__news-46068__2026-12-29",
